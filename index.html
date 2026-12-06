@@ -2273,7 +2273,7 @@ function snapshotProposal() {
     title: backdrop.title, image: backdrop.image, description: state.form[backdrop.id]?.trim(),
   };
   const otherEventDecor = eventDecor.filter(part => part.key !== "textile-print").map(({ title, options }) => ({
-    title, choices: options.map(option => option.title),
+    title, choices: options.map(({ id, title }) => ({ id, title })),
   }));
   const groups = [
     { key: "ceremony", title: "Церемония", parts: ["ceremony"] },
@@ -2346,7 +2346,7 @@ function loadProposalDependencies() {
       loadPdfScript("vendor/jspdf.umd.min.js", haveJsPdf),
       loadPdfScript("pdf-inflate.local.js", () => typeof window.pako?.inflate === "function"),
       loadPdfScript("pdf-fonts.local.js", haveFonts),
-      loadPdfScript("pdf-selection.local.js?v=event-decor", () => Boolean(window.setDecorProposal?.createPersonalPresentation)),
+      loadPdfScript("pdf-selection.local.js?v=decor-previews", () => Boolean(window.setDecorProposal?.createPersonalPresentation)),
     ]).catch(error => { proposalDependencies = undefined; throw error; });
   }
   return proposalDependencies;
