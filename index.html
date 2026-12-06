@@ -608,6 +608,14 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 .card .card-copy .button::after{content:"";position:absolute;inset:-5px 0}
 .event-print-card .card-visual{aspect-ratio:4/3}
 .event-print-card .button{width:100%}
+.event-ceiling-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:740px}
+.event-ceiling-card .button{width:100%}
+.event-ceiling-card figure{min-width:0;margin:0}
+.event-ceiling-card .card-visual{aspect-ratio:3/2}
+.event-ceiling-card .photo-open{top:4px;right:4px;width:27px;height:27px}
+.event-ceiling-card figcaption{padding:4px 5px;text-align:center;font-size:11px;line-height:1.2;color:var(--muted)}
+.event-ceiling-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px}
+.event-ceiling-examples .card-visual{aspect-ratio:3/4}
 .print-details{max-width:640px;margin-top:10px}
 .recap-event-details{display:grid;gap:8px}
 .field .field-error{margin:0;color:#6c4129}
@@ -914,10 +922,33 @@ const textilePrintBackdrops = [
     alt: "Голубые драпировки с кистями и однотонное светлое полотно с надписью «Место любви»",
   },
 ];
+const ceilingDecorOptions = [
+  {
+    id: "kisea", title: "Кисея", caption: "Шелепаново",
+    image: "assets/ceiling/kisea-shelepanovo.webp",
+    alt: "Белая кисея на потолке в усадьбе Шелепаново",
+  },
+  {
+    id: "ceiling-textile", title: "Драпировка полотнами",
+    examples: [
+      {
+        id: "ceiling-drapery-deep", title: "Глубокий провис",
+        image: "assets/ceiling/drapery-deep.webp",
+        alt: "Бордовые шифоновые полотна на потолке с глубоким провисом",
+      },
+      {
+        id: "ceiling-drapery-longitudinal", title: "Продольные полотна",
+        image: "assets/ceiling/drapery-wood-house.webp",
+        alt: "Продольная укладка полотен на потолке Вуд Хауса",
+      },
+    ],
+  },
+];
+const ceilingPhotos = ceilingDecorOptions.flatMap(option => option.examples || [option]);
 const eventDecorParts = [
   {
-    key: "ceiling", title: "Декор потолка", single: true,
-    options: [{ id: "kisea", title: "Кисея" }, { id: "ceiling-textile", title: "Полотна" }],
+    key: "ceiling", title: "Оформление потолка", single: true,
+    options: ceilingDecorOptions,
   },
   {
     key: "textile-print", title: "Печать на текстиле", single: true,
@@ -974,6 +1005,7 @@ const guestPdfAssets = Object.fromEntries(Object.entries(textilePairsByShape).ma
 ]));
 guestPdfAssets.glisseo = new Set(Object.values(glisseoGroups).flatMap(group => group.variants.map(item => item.image)));
 guestPdfAssets.print = new Set(textilePrintBackdrops.map(option => option.image));
+guestPdfAssets.ceiling = new Set(ceilingPhotos.map(option => option.image));
 const catalogClothPdfAssets = new Set([2852, 3623, 5842, 6457, 6531, 6543, 6548, 6556, 11225, 12368, 29152]
   .map(sku => `assets/guest-textile/catalog/${sku}.jpg`));
 const catalogNapkinPdfPhotos = new Map([
@@ -1022,7 +1054,7 @@ const venuePhotos = Object.values(venueAssets).flatMap(({ layout = [], presidium
 guestPdfAssets.venues = new Set(venuePhotos.map(item => item.image));
 const portfolio = window.SET_DECOR_PORTFOLIO ?? catalog.portfolio;
 const portfolioIndices = new Map(portfolio.map((photo, index) => [photo.id, index]));
-const photos = new Map([hero, ...portfolio, ...venuePhotos, ...Object.values(venueSketches).flat(), ...textilePrintBackdrops]
+const photos = new Map([hero, ...portfolio, ...venuePhotos, ...Object.values(venueSketches).flat(), ...textilePrintBackdrops, ...ceilingPhotos]
   .map(item => [item.id, item]));
 const sectionItems = {
   ceremony: catalog.ceremony.flatMap(group => group.variants),
@@ -1794,28 +1826,41 @@ function eventDecorSelection() {
 
 function recapEventDecor(parts) {
   return parts.map(({ title, options }) => {
-    const previews = options.filter(option => option.image);
-    const labels = options.filter(option => !option.image).map(option => option.title);
+    const previews = options.flatMap(option => option.examples
+      ? option.examples.map(example => recapTile(example, option.title))
+      : option.image ? [recapTile(option, title, "", state.form[option.id]?.trim())] : []);
+    const labels = options.filter(option => !option.image && !option.examples).map(option => option.title);
     return `${labels.length ? `<p class="hint">${escapeHtml(title)} · ${escapeHtml(labels.join(", "))}</p>` : ""}
-      ${previews.length ? `<div class="recap-addon-grid">${previews.map(option =>
-        recapTile(option, title, "", state.form[option.id]?.trim())).join("")}</div>` : ""}`;
+      ${previews.length ? `<div class="recap-addon-grid">${previews.join("")}</div>` : ""}`;
   }).join("");
+}
+
+function eventDecorPhoto(option) {
+  return `<button type="button" class="image-button card-visual" data-photo="${attr(option.id)}" aria-label="Увеличить: ${attr(option.title)}">
+    ${image(option, 'loading="lazy" decoding="async"')}
+    <span class="photo-open">${brandIcon("eye")}</span>
+  </button>`;
 }
 
 function eventDecorScreen() {
   const venue = venueAssets[state.form.venue];
-  const ceilingNote = venue?.ceilingSuspension === "allowed" ? venue.ceilingNote : "Уточним у площадки";
+  const ceilingNote = venue?.ceilingSuspension === "allowed" ? venue.ceilingNote : "Уточним у площадки.";
   return eventDecorParts.map(part => {
     const isPrint = part.key === "textile-print";
+    const isCeiling = part.key === "ceiling";
+    const hasPhotos = isPrint || isCeiling;
     const selectedPrint = isPrint && part.options.find(option => state.eventDecor.includes(option.id));
     const controls = part.options.map(option => {
       const active = state.eventDecor.includes(option.id);
-      if (!isPrint) return `<button type="button" class="button secondary" data-event-decor="${option.id}" ${pressed(active)}>${escapeHtml(option.title)}</button>`;
-      return `<article class="card event-print-card${active ? " selected" : ""}">
-        <button type="button" class="image-button card-visual" data-photo="${attr(option.id)}" aria-label="Увеличить: ${attr(option.title)}">
-          ${image(option, 'loading="lazy" decoding="async"')}
-          <span class="photo-open">${brandIcon("eye")}</span>
-        </button>
+      if (!hasPhotos) return `<button type="button" class="button secondary" data-event-decor="${option.id}" ${pressed(active)}>${escapeHtml(option.title)}</button>`;
+      const media = isPrint ? eventDecorPhoto(option) : `<div${option.examples ? ' class="event-ceiling-examples"' : ""}>
+        ${(option.examples || [option]).map(example => `<figure>
+          ${eventDecorPhoto(example)}
+          <figcaption>${escapeHtml(example.caption || example.title)}</figcaption>
+        </figure>`).join("")}
+      </div>`;
+      return `<article class="card ${isPrint ? "event-print-card" : "event-ceiling-card"}${active ? " selected" : ""}">
+        ${media}
         <div class="card-copy event-decor-options">
           <h3>${escapeHtml(option.title)}</h3>
           <button type="button" class="button secondary" data-event-decor="${option.id}" ${pressed(active)} aria-label="Выбрать: ${attr(option.title)}">
@@ -1824,9 +1869,11 @@ function eventDecorScreen() {
         </div>
       </article>`;
     });
-    const note = part.key === "ceiling" ? ceilingNote : isPrint ? "Надпись согласуем с вами." : "";
+    const note = isCeiling ? "Дополнительная позиция. " + (ceilingNote || "Уточним у площадки.") :
+      isPrint ? "Надпись согласуем с вами." : "";
+    const layout = isCeiling ? "card-grid event-ceiling-grid" : isPrint ? "card-grid" : "event-decor-options";
     return zonePart(part.key, `${note ? `<p class="hint section-hint">${escapeHtml(note)}</p>` : ""}
-      <div class="${isPrint ? "card-grid" : "event-decor-options"}">${controls.join("")}</div>
+      <div class="${layout}">${controls.join("")}</div>
       ${selectedPrint ? `<div class="print-details">${field(selectedPrint.id, "Что напечатать?", {
         multiline: true, placeholder: "Надпись, имена, дата или пожелания к оформлению",
       })}</div>` : ""}`, "h2", part.title);
@@ -2273,7 +2320,7 @@ function snapshotProposal() {
     title: backdrop.title, image: backdrop.image, description: state.form[backdrop.id]?.trim(),
   };
   const otherEventDecor = eventDecor.filter(part => part.key !== "textile-print").map(({ title, options }) => ({
-    title, choices: options.map(({ id, title }) => ({ id, title })),
+    title, choices: options,
   }));
   const groups = [
     { key: "ceremony", title: "Церемония", parts: ["ceremony"] },
@@ -2346,7 +2393,7 @@ function loadProposalDependencies() {
       loadPdfScript("vendor/jspdf.umd.min.js", haveJsPdf),
       loadPdfScript("pdf-inflate.local.js", () => typeof window.pako?.inflate === "function"),
       loadPdfScript("pdf-fonts.local.js", haveFonts),
-      loadPdfScript("pdf-selection.local.js?v=decor-previews", () => Boolean(window.setDecorProposal?.createPersonalPresentation)),
+      loadPdfScript("pdf-selection.local.js?v=ceiling-sketches", () => Boolean(window.setDecorProposal?.createPersonalPresentation)),
     ]).catch(error => { proposalDependencies = undefined; throw error; });
   }
   return proposalDependencies;
@@ -2375,6 +2422,7 @@ async function readGuestPdfPhoto(src) {
     const localPacks = {
       glisseo: "assets/glisseo/pdf.local.js",
       print: "assets/pdf-textile-print.local.js",
+      ceiling: "assets/ceiling/pdf.local.js",
     };
     const pack = venueDirectory ? venueDirectory + "/pdf.local.js?v=layout-photos" :
       localPacks[shape] || `assets/guest-textile/pdf-${shape}.local.js`;

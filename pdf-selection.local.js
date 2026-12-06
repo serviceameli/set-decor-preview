@@ -363,30 +363,6 @@ async function createPersonalPresentation({ jsPDF, selection, terms, tableclothO
     pdf.setLineWidth(0.75);
     pdf.setLineCap("round");
     switch (id) {
-      case "kisea": {
-        pdf.setFillColor("#e9d596");
-        pdf.roundedRect(x + 5, y + 5, 38, 4, 2, 2, "F");
-        const lengths = [17, 21, 24, 22, 25, 23, 24, 20, 17];
-        lengths.forEach((length, index) => {
-          const thread = x + 8 + index * 4;
-          pdf.line(thread, y + 9, thread - 0.7, y + 9 + length);
-        });
-        break;
-      }
-      case "ceiling-textile":
-        for (const offset of [0, 9]) {
-          const fold = y + 6 + offset;
-          pdf.setFillColor(offset ? linen : "#efdca1");
-          pdf.path([
-            { op: "m", c: [x + 4, fold] },
-            { op: "c", c: [x + 13, fold + 4, x + 29, fold + 15, x + 44, fold] },
-            { op: "l", c: [x + 44, fold + 5] },
-            { op: "c", c: [x + 29, fold + 20, x + 13, fold + 9, x + 4, fold + 5] },
-            { op: "h", c: [] },
-          ]);
-          pdf.fillStroke();
-        }
-        break;
       case "seating-plan":
         pdf.line(x + 19, y + 25, x + 15, y + 34);
         pdf.line(x + 29, y + 25, x + 33, y + 34);
@@ -414,17 +390,24 @@ async function createPersonalPresentation({ jsPDF, selection, terms, tableclothO
     pdf.setLineCap("butt");
   }
 
-  function decorCards(groups, top) {
+  async function decorCards(groups, top, height) {
     const width = (CW - rowGap) / 2;
     for (const [index, group] of groups.entries()) {
       const x = M + index * (width + rowGap);
-      panel(x, top, width, decorCardHeight, "#ffffff");
+      panel(x, top, width, height, "#ffffff");
       text(group.title, x + 12, top + 20, 11, "Display");
-      const optionWidth = (width - 24) / group.choices.length;
-      for (const [choiceIndex, choice] of group.choices.entries()) {
+      const [first] = group.choices;
+      const previews = first.examples || group.choices;
+      if (first.examples) text(first.title, x + 12, top + 36, 10, "Body", mid);
+      const previewTop = top + (first.examples ? 45 : 29);
+      const optionWidth = (width - 24) / previews.length;
+      for (const [choiceIndex, choice] of previews.entries()) {
         const left = x + 12 + choiceIndex * optionWidth;
-        const previewTop = top + 29;
-        decorPreview(choice.id, left, previewTop);
+        if (choice.image) {
+          await photo(choice, left, previewTop, decorPreviewWidth, decorPreviewHeight);
+        } else {
+          decorPreview(choice.id, left, previewTop);
+        }
         fitted(choice.title, left + decorPreviewWidth + 9, previewTop + 25,
           optionWidth - decorPreviewWidth - 17, 10, 2, "Body", mid);
       }
@@ -433,10 +416,11 @@ async function createPersonalPresentation({ jsPDF, selection, terms, tableclothO
 
   async function eventDecorPages(backdrop, groups = []) {
     const title = "Дополнительный декор";
+    const groupsHeight = groups.some(group => group.choices[0].examples) ? decorCardHeight + 16 : decorCardHeight;
     sectionPages.push({ title, number: pdf.getNumberOfPages() + 1 });
     if (!backdrop) {
       page("Подборка оформления", title);
-      decorCards(groups, rowTop);
+      await decorCards(groups, rowTop, groupsHeight);
       return;
     }
 
@@ -449,7 +433,7 @@ async function createPersonalPresentation({ jsPDF, selection, terms, tableclothO
     const rows = backdrop.description ? lines(backdrop.description, width, fontSize, "Body") : [];
     for (let offset = 0; offset < Math.max(1, rows.length);) {
       const showGroups = offset === 0 && groups.length > 0;
-      const bottom = rowBottom - (showGroups ? decorCardHeight + rowGap : 0);
+      const bottom = rowBottom - (showGroups ? groupsHeight + rowGap : 0);
       const maxRows = Math.floor((bottom - 15 - descriptionY) / (fontSize * 1.4)) + 1;
       const pageRows = rows.slice(offset, offset + maxRows);
       const descriptionBottom = descriptionY + (pageRows.length - 1) * fontSize * 1.4;
@@ -464,7 +448,7 @@ async function createPersonalPresentation({ jsPDF, selection, terms, tableclothO
         text(offset ? "Что напечатать (продолжение)" : "Что напечатать", x, rowTop + 101, 9, "Display", mid);
         text(pageRows.join("\n"), x, descriptionY, fontSize, "Body");
       }
-      if (showGroups) decorCards(groups, rowTop + height + rowGap);
+      if (showGroups) await decorCards(groups, rowTop + height + rowGap, groupsHeight);
       offset += maxRows;
     }
   }
