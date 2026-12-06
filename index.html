@@ -95,7 +95,7 @@ figcaption{margin-top:9px;font-size:10px;color:var(--muted)}
 .tone-visual{display:block;position:relative;width:100%;aspect-ratio:1;border-radius:50%;background:var(--tone)}
 .tone-copy{display:flex;align-items:center;gap:9px;padding:11px 12px;min-height:46px;font-size:11px;font-weight:500}
 .dot{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--tone);border:1px solid #343c3338;flex:none}
-.dot.two-tone{background:linear-gradient(90deg,var(--tone) 50%,var(--tone-end) 50%)}
+.dot.two-tone{background:linear-gradient(90deg,var(--tone) 50%,var(--tone-end) 50%) border-box no-repeat}
 .palette-options{margin-top:12px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px}
 .selection-hint{border-left:2px solid #879481;padding-left:13px;margin:12px 0 20px}
 .palette-tag{display:inline-flex;align-items:center;gap:6px}
@@ -112,6 +112,7 @@ figcaption{margin-top:9px;font-size:10px;color:var(--muted)}
 .card .shade-list{display:flex;flex-wrap:wrap;gap:1px;margin:0 -3px}
 .swatch{width:37px;height:42px;display:grid;place-items:center;border:1px solid transparent;background:none;border-radius:8px;padding:0}
 .swatch[aria-pressed=true]{border-color:#788574;background:var(--sage)}
+.swatch[data-preview-loading]{border-color:#86795c;border-style:dashed}
 .swatch .dot{width:21px;height:21px}
 .card .choices{display:grid;grid-template-columns:1fr;gap:1px}
 .card .choices .button{min-height:44px;padding:8px 9px}
@@ -1337,37 +1338,39 @@ const backdropSwatchHexes = { olive: "#747650", terracotta: "#A4512E" };
 function groupedCollection(key, models = catalog[key]) {
   const groups = orderByPalette(models, group => group.variants?.length
     ? Math.max(...group.variants.map(paletteRank)) : paletteRank(group));
-  return collectionGrid(groups, group => {
-    const options = group.variants;
-    if (!options?.length) return card(group, { key });
-    const [mainId, alternateId] = selected(key);
-    const item = options.find(option => option.id === state.active[group.id])
-      || options.find(option => option.id === mainId) || options.find(option => option.id === alternateId)
-      || orderByPalette(options)[0];
-    const shadeSwatch = option => {
-      const primary = shades.get(option.color) || (option.hex ? { hex: option.hex } : null);
-      if (key === "presidiumBackdrops") {
-        const colorIds = group.fixedSwatchColor ? [group.fixedSwatchColor, option.color] : option.colors || [];
-        const [left, right] = colorIds.map(id =>
-          shades.get(id)?.hex || (id === option.color && option.hex) || backdropSwatchHexes[id]
-        );
-        if (left && right && left !== right) return dot({ hex: left }, right);
-      }
-      return dot(primary);
-    };
-    const swatchLabel = option => {
-      const color = option.colorLabel || shadeName(option.color);
-      const fixed = group.fixedSwatchColor !== option.color && shadeName(group.fixedSwatchColor);
-      return color && fixed ? fixed + " + " + color : color;
-    };
-    const variantList = options.length > 1 ? `<div class="shade-list${glisseoGroups.covered === group ? " glisseo-shades" : ""}" role="group" aria-label="Оттенки: ${attr(group.title)}">${options.map(option => {
-      const label = swatchLabel(option) || option.title;
-      return `<button class="swatch" data-variant="${attr(option.id)}" data-group="${attr(group.id)}" ${pressed(item.id === option.id)} aria-label="${attr(label)}" title="${attr(label)}">${shadeSwatch(option) || "○"}</button>`;
-    }).join("")}</div>` : "";
-    const activeLabel = swatchLabel(item);
-    const shadeLine = activeLabel ? shadeSwatch(item) + escapeHtml(activeLabel) : "";
-    return card(item, { key, title: group.title, variantList, shadeLine });
-  });
+  return collectionGrid(groups, group => groupedCard(key, group));
+}
+
+function groupedCard(key, group) {
+  const options = group.variants;
+  if (!options?.length) return card(group, { key });
+  const [mainId, alternateId] = selected(key);
+  const item = options.find(option => option.id === state.active[group.id])
+    || options.find(option => option.id === mainId) || options.find(option => option.id === alternateId)
+    || orderByPalette(options)[0];
+  const shadeSwatch = option => {
+    const primary = shades.get(option.color) || (option.hex ? { hex: option.hex } : null);
+    if (key === "presidiumBackdrops") {
+      const colorIds = group.fixedSwatchColor ? [group.fixedSwatchColor, option.color] : option.colors || [];
+      const [left, right] = colorIds.map(id =>
+        shades.get(id)?.hex || (id === option.color && option.hex) || backdropSwatchHexes[id]
+      );
+      if (left && right && left !== right) return dot({ hex: left }, right);
+    }
+    return dot(primary);
+  };
+  const swatchLabel = option => {
+    const color = option.colorLabel || shadeName(option.color);
+    const fixed = group.fixedSwatchColor !== option.color && shadeName(group.fixedSwatchColor);
+    return color && fixed ? fixed + " + " + color : color;
+  };
+  const variantList = options.length > 1 ? `<div class="shade-list${glisseoGroups.covered === group ? " glisseo-shades" : ""}" role="group" aria-label="Оттенки: ${attr(group.title)}">${options.map(option => {
+    const label = swatchLabel(option) || option.title;
+    return `<button class="swatch" data-variant="${attr(option.id)}" data-group="${attr(group.id)}" ${pressed(item.id === option.id)} aria-label="${attr(label)}" title="${attr(label)}">${shadeSwatch(option) || "○"}</button>`;
+  }).join("")}</div>` : "";
+  const activeLabel = swatchLabel(item);
+  const shadeLine = activeLabel ? shadeSwatch(item) + escapeHtml(activeLabel) : "";
+  return card(item, { key, title: group.title, variantList, shadeLine });
 }
 
 function ceremony() {
@@ -2605,6 +2608,60 @@ function selectEventDecor(id) {
   render({ target: { eventDecor: id }, preservePosition: true });
 }
 
+const backdropPreviewRequests = new WeakMap();
+
+async function selectBackdropVariant(button) {
+  const group = catalog.presidiumBackdrops.find(model => model.id === button.dataset.group);
+  const option = group?.variants.find(variant => variant.id === button.dataset.variant);
+  const card = button.closest(".card");
+  if (!option || !card) return;
+
+  const previous = backdropPreviewRequests.get(card);
+  if (previous?.button === button) return;
+  previous?.button.removeAttribute("data-preview-loading");
+  backdropPreviewRequests.delete(card);
+  card.querySelector("[data-preview-error]")?.remove();
+  if (card.querySelector(".card-visual").dataset.photo === option.id) return;
+
+  const request = { button };
+  backdropPreviewRequests.set(card, request);
+  button.setAttribute("data-preview-loading", "");
+
+  const preview = new Image();
+  preview.alt = option.alt || option.title;
+  preview.src = option.image;
+  try {
+    await preview.decode();
+  } catch {
+    if (backdropPreviewRequests.get(card) !== request || !card.isConnected) return;
+    backdropPreviewRequests.delete(card);
+    button.removeAttribute("data-preview-loading");
+    const error = document.createElement("p");
+    error.className = "hint";
+    error.setAttribute("data-preview-error", "");
+    error.setAttribute("role", "status");
+    error.textContent = "Фото не загрузилось. Нажмите на оттенок ещё раз.";
+    card.querySelector(".shade-list").after(error);
+    return;
+  }
+
+  if (backdropPreviewRequests.get(card) !== request || !card.isConnected) return;
+  backdropPreviewRequests.delete(card);
+  state.active[group.id] = option.id;
+
+  const focusedIndex = [...card.querySelectorAll("button")].indexOf(document.activeElement);
+  const template = document.createElement("template");
+  template.innerHTML = groupedCard("presidiumBackdrops", group);
+  const updated = template.content.firstElementChild;
+  updated.querySelector("img").remove();
+  card.replaceWith(updated);
+  updated.querySelector(".card-visual").prepend(preview);
+  if (focusedIndex >= 0) {
+    (updated.querySelectorAll("button")[focusedIndex] || updated.querySelector("[data-select]"))
+      ?.focus({ preventScroll: true });
+  }
+}
+
 document.addEventListener("click", event => {
   const link = event.target.closest(".zone-links a");
   if (link && !event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
@@ -2667,6 +2724,10 @@ document.addEventListener("click", event => {
     render({ target: { undecided: "" } });
   }
   if (data.variant) {
+    if (button.closest('section[aria-labelledby="part-presidiumBackdrops"]')) {
+      void selectBackdropVariant(button);
+      return;
+    }
     state.active[data.group] = data.variant;
     render({ target: { variant: data.variant, group: data.group } });
   }
