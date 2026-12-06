@@ -641,7 +641,7 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 @media(max-width:365px){.step-bar{gap:2px}}
 
 </style>
-  <script src="catalog.js?v=backdrop-swatches"></script>
+  <script src="catalog.js?v=8cf2bb6fa941"></script>
   <script src="guest-textile-pairs.local.js"></script>
   <script src="venues.local.js?v=layout-photos"></script>
   <script src="venue-sketches.local.js"></script>
@@ -1025,7 +1025,7 @@ guestPdfAssets.cloths = new Set([...catalogClothPdfAssets,
 const rectangularLinens = catalog.presidiumLinens.map(item => ({
   ...item,
   id: item.id.replace("presidium-linen-", "guest-linen-"),
-  material: "Бархат",
+  material: textileMaterial(item, "presidiumLinens"),
 }));
 rectangularLinens.push({
   id: "guest-linen-6290",
@@ -1033,7 +1033,7 @@ rectangularLinens.push({
   description: "Прямоугольная скатерть «Альфа+».",
   material: "Габардин",
   colors: [],
-  image: "https://cdn.frents.ru/ameli-rental/regenerated-thumbnails/dc4d9482-3ad3-43a5-ba87-723b0219603e_thumb.png",
+  image: "assets/presidium/linens/guest-linen-6290-6237147b507a.webp",
   alt: "Прямоугольная скатерть «Альфа+» Пломбир",
   sourceUrl: "https://catalog.ameli-rental.ru/catalog/prjamougolnye-skaterti-ybl-hyk-brm/6290",
 });
@@ -1382,7 +1382,8 @@ function ceremony() {
 }
 
 function flatCollection(key) {
-  return collectionGrid(orderByPalette(sectionItems[key]), item => card(item, { key }));
+  const rows = sectionItems[key];
+  return collectionGrid(key === "presidiumLinens" ? rows : orderByPalette(rows), item => card(item, { key }));
 }
 
 function noteInput(key, label, placeholder = "") {
@@ -1546,8 +1547,12 @@ function tableShapeIcon(shape) {
 
 function guestTablecloths() {
   const shape = state.tableShape;
-  return collectionGrid(orderByPalette(tableLinensByShape[shape]),
-    item => card(item, { key: "tablecloths", tableclothShape: shape }));
+  const paletteOrder = new Map(catalog.palette.flatMap(group => group.colors).map((color, index) => [color.id, index]));
+  const colorPosition = item => paletteOrder.get(item.color || item.colors?.[0]) ?? -1;
+  const rows = shape === "rectangle"
+    ? [...tableLinensByShape[shape]].sort((a, b) => colorPosition(a) - colorPosition(b))
+    : orderByPalette(tableLinensByShape[shape]);
+  return collectionGrid(rows, item => card(item, { key: "tablecloths", tableclothShape: shape }));
 }
 
 function tableKeys() {
