@@ -122,8 +122,8 @@ async function createPersonalPresentation({ jsPDF, selection, terms, tableclothO
     useFont("Display", 7.3);
     label(code, W - M - pdf.getTextWidth(code.toUpperCase()), 34);
     ruleAt(M, 54);
-    const titleEnd = fitted(title, M, 91, CW, 28, titleLines);
-    if (subtitle) text(subtitle, M, titleEnd + 22, 9, "Body", mid, CW);
+    const titleEnd = fitted(title, M, 85, CW, 22, titleLines);
+    if (subtitle) text(subtitle, M, titleEnd + 16, 9, "Body", mid, CW);
     return titleEnd;
   }
   function note(value, y = 545) {
@@ -190,7 +190,7 @@ async function createPersonalPresentation({ jsPDF, selection, terms, tableclothO
   }
 
   async function coverView(view, title, x, y, width, height, compact = false) {
-    panel(x, y, width, height);
+    panel(x, y, width, height, "#ffffff");
     const photoWidth = compact ? Math.min(167, width * 0.55) : width - 16;
     const captionWidth = compact && view.image ? width - photoWidth - 28 : width - 20;
     text(title, x + 10, y + 17, 9, "Display", mid);
@@ -278,35 +278,33 @@ async function createPersonalPresentation({ jsPDF, selection, terms, tableclothO
 
   function rowHeading(status, top) {
     const { title, background } = statusGroups[status];
-    panel(M, top, CW, 23, background);
-    text(title, M + 9, top + 15, 11, "Display");
+    panel(M, top, CW, 18, background);
+    text(title, M + 8, top + 12, 9.5, "Display");
   }
 
-  async function itemCard(row, x, y, width, height, compact) {
-    panel(x, y, width, height);
-    const labelSize = 7.5;
-    if (row.title) fitted(row.title, x + 8, y + 13, width - 16, labelSize, 1, "Body", mid);
-    const info = [row.subtext, row.item.catalogId && `арт. ${row.item.catalogId}`].filter(Boolean).join(" · ");
-    const titleLines = Math.min(2, lines(row.item.title, width - 16, 12, "Display").length);
-    const infoLines = info ? Math.min(2, lines(info, width - 16, 8, "Body").length) : 0;
-    const captionHeight = 42 + (titleLines - 1) * 16.8 + (infoLines ? 11 + (infoLines - 1) * 11.2 : 0);
-    const photoHeight = compact ? height - 21 : height - captionHeight;
-    const photoWidth = compact ? Math.min(width * 0.42, photoHeight * 1.4) : width - 16;
-    await photo(row.item, x + 8, y + 19, photoWidth, photoHeight);
-    const textX = compact ? x + photoWidth + 17 : x + 8;
-    const textY = compact ? y + 35 : y + photoHeight + 34;
-    const textWidth = x + width - 8 - textX;
-    const bottom = fitted(row.item.title, textX, textY, textWidth, 12, 2);
-    if (info) fitted(info, textX, bottom + 11, textWidth, 8, compact ? 1 : 2, "Body", mid);
+  async function itemCard(row, x, y, width, height) {
+    panel(x, y, width, height, "#ffffff");
+    const textX = x + 8;
+    const textWidth = width - 16;
+    const captionY = y + height - 27;
+    if (row.title) fitted(row.title, textX, y + 11, textWidth, 7.5, 1, "Body", mid);
+    await photo(row.item, textX, y + 15, textWidth, captionY - y - 25);
+    const name = row.title === "Раннер" ? row.item.title.replace(/^Раннер · /, "") : row.item.title;
+    fitted(name, textX, captionY, textWidth, 10, 2);
+    if (row.subtext) fitted(row.subtext, textX, y + height - 5.5, textWidth, 7, 1, "Body", mid);
     if (row.item.sourceUrl) pdf.link(x, y, width, height, { url: row.item.sourceUrl });
   }
 
-  async function cardRow(status, rows, columns, top, height, compact = false) {
-    rowHeading(status, top);
-    const gap = 12;
-    const width = columns === 1 ? Math.min(CW, compact ? 450 : 530) : (CW - (columns - 1) * gap) / columns;
+  const rowTop = 114;
+  const rowGap = 9;
+  const rowBottom = 533;
+  async function cardRow(status, rows, columns, top, height) {
+    const header = status ? 23 : 0;
+    if (status) rowHeading(status, top);
+    const gap = 10;
+    const width = columns === 1 ? Math.min(CW, 530) : (CW - (columns - 1) * gap) / columns;
     for (const [index, row] of rows.entries()) {
-      if (row) await itemCard(row, M + index * (width + gap), top + 31, width, height - 31, compact);
+      await itemCard(row, M + index * (width + gap), top + header, width, height - header);
     }
   }
 
@@ -314,30 +312,26 @@ async function createPersonalPresentation({ jsPDF, selection, terms, tableclothO
     const main = zone.rows.filter(row => row.status === "main");
     const alternate = zone.rows.filter(row => row.status === "alternate");
     const extras = zone.rows.filter(row => row.status === "extra");
-    const keys = [...new Set([...main, ...alternate].map(row => row.key))];
     const place = venueViews[zone.key];
-    const addCeremonyView = zone.key === "ceremony" && place?.image && main.length === 1;
-    const columns = Math.max(keys.length, addCeremonyView ? 2 : 1);
+    if (zone.key === "ceremony" && place?.image && main.length === 1) {
+      main.push({ title: "Место церемонии", item: place });
+    }
     const groupRows = [["main", main], ["alternate", alternate]].filter(([, rows]) => rows.length);
     const subtitle = zone.key === "tables"
       ? [counts, selection.tableShape].filter(Boolean).join(" · ")
       : place?.title || "";
-    const extrasInline = extras.length > 0 && extras.length <= 4 && groupRows.length > 0;
+    const extrasInline = extras.length > 0 && extras.length <= 4;
+    if (extrasInline) groupRows.push(["extra", extras]);
     page("Подборка оформления", zone.title, subtitle);
     sectionPages.push({ title: zone.title, number: pdf.getNumberOfPages() });
-    let top = 132;
     if (groupRows.length) {
-      const available = 528 - top - (extrasInline ? 122 : 0);
-      const height = Math.min(340, Math.floor((available - (groupRows.length - 1) * 12) / groupRows.length));
-      for (const [status, rows] of groupRows) {
-        const aligned = keys.map(key => rows.find(row => row.key === key));
-        if (status === "main" && addCeremonyView) aligned.push({ title: "Место церемонии", item: place });
-        await cardRow(status, aligned, columns, top, height);
-        top += height + 12;
+      const columns = Math.max(...groupRows.map(([, rows]) => rows.length));
+      const height = Math.min(340, (rowBottom - rowTop - (groupRows.length - 1) * rowGap) / groupRows.length);
+      for (const [index, [status, rows]] of groupRows.entries()) {
+        await cardRow(status, rows, columns, rowTop + index * (height + rowGap), height);
       }
     }
-    if (extrasInline) await cardRow("extra", extras, extras.length, top, 110, true);
-    else if (extras.length) {
+    if (!extrasInline && extras.length) {
       for (let offset = 0; offset < extras.length;) {
         if (groupRows.length || offset) page("Подборка оформления", zone.title, "Дополнительный декор");
         const remaining = extras.length - offset;
@@ -345,14 +339,10 @@ async function createPersonalPresentation({ jsPDF, selection, terms, tableclothO
         const rows = extras.slice(offset, offset + size);
         const columns = Math.min(rows.length, 4);
         offset += size;
-        for (let i = 0; i < rows.length; i += columns) {
-          const row = rows.slice(i, i + columns);
-          const y = 132 + (i / columns) * 190;
-          if (i === 0) await cardRow("extra", row, columns, y, 183);
-          else {
-            const width = (CW - (columns - 1) * 12) / columns;
-            for (const [index, item] of row.entries()) await itemCard(item, M + index * (width + 12), y + 31, width, 152, false);
-          }
+        const height = (rowBottom - rowTop - rowGap - 23) / 2;
+        await cardRow("extra", rows.slice(0, columns), columns, rowTop, height + 23);
+        if (rows.length > columns) {
+          await cardRow("", rows.slice(columns), columns, rowTop + height + 23 + rowGap, height);
         }
         if (offset < extras.length) note("Наличие выбранного декора на дату мероприятия подтвердит менеджер.");
       }
@@ -394,7 +384,7 @@ async function createPersonalPresentation({ jsPDF, selection, terms, tableclothO
       let y = 153;
       for (const term of group) {
         ruleAt(x, y - 11, x + width);
-        const heading = text(term.title, x, y + 9, 17, "Display", ink, width);
+        const heading = text(term.title, x, y + 9, 14, "Display", ink, width);
         const bottom = text(term.text, x, heading + 20, 9.3, "Body", mid, width);
         y = bottom + 42;
       }

@@ -104,6 +104,7 @@ figcaption{margin-top:9px;font-size:10px;color:var(--muted)}
 .card-visual img.contain{object-fit:contain;background:#fff}
 .card-visual .visual-label{position:absolute;bottom:7px;left:7px;background:var(--paper);color:var(--ink);padding:2px 6px;border-radius:4px;font-size:9px}
 .card-copy{padding:12px;display:flex;flex-direction:column;flex:1;gap:8px}
+.card-copy > :is(.button,.choices){margin-top:auto}
 .card h3{font-size:29px}
 .card p{font-size:11px;color:var(--muted)}
 .card .shade-line{display:flex;align-items:center;gap:6px}
@@ -111,7 +112,7 @@ figcaption{margin-top:9px;font-size:10px;color:var(--muted)}
 .swatch{width:37px;height:42px;display:grid;place-items:center;border:1px solid transparent;background:none;border-radius:8px;padding:0}
 .swatch[aria-pressed=true]{border-color:#788574;background:var(--sage)}
 .swatch .dot{width:21px;height:21px}
-.card .choices{margin-top:auto;display:grid;grid-template-columns:1fr;gap:1px}
+.card .choices{display:grid;grid-template-columns:1fr;gap:1px}
 .card .choices .button{min-height:44px;padding:8px 9px}
 .card .choices .plain{min-height:43px;text-align:center}
 .card .choices .plain[aria-pressed=true]{color:var(--green);font-weight:500}
@@ -410,6 +411,7 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 .recap-tiles .recap-tile-text{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:2px}
 .recap-tile-text p{font-size:11px;line-height:1.35;overflow-wrap:anywhere}
 .recap-tile-text p.hint{font-size:9px}
+.recap-tile-text .recap-print-description{margin-top:4px;white-space:pre-wrap}
 .recap-tile .recap-edit{margin-top:2px;text-decoration:underline;text-underline-offset:3px}
 .recap-tiles .recap-edit{margin-top:auto}
 .recap-extras{margin-top:8px;padding-top:2px;border-top:1px solid var(--line)}
@@ -592,7 +594,6 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 .venue-skip.button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--paper)}
 .venue-placeholder{margin-block:6px;padding:10px;border:1px dashed var(--line);border-radius:8px;color:var(--muted);font-size:12px}
 .venue-card .card-visual img{object-fit:contain}
-.venue-card .card-copy .button{margin-top:auto}
 .venue-card .card-copy .button[aria-pressed="true"],.event-decor-options .button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--paper)}
 .venue-custom-choice{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:40px;padding:6px 12px;border:1px solid transparent;border-radius:12px;background:var(--accent);color:var(--ink);font-size:clamp(12px,2.9vw,15px);font-weight:500;line-height:1.3;text-align:left}
 .card-grid+.venue-custom-choice{margin-top:6px}
@@ -606,11 +607,15 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 .card .pair-runner-options .pill{min-height:34px}
 .card .card-copy .button::after{content:"";position:absolute;inset:-5px 0}
 .event-print-card .card-visual{aspect-ratio:4/3}
-.event-print-card .button{width:100%;margin-top:auto}
+.event-print-card .button{width:100%}
+.print-details{max-width:640px;margin-top:10px}
+.recap-event-details{display:grid;gap:8px}
+.field .field-error{margin:0;color:#6c4129}
+.field input[aria-invalid=true]{border-color:#7b432e}
 .zone-links{display:flex;flex-wrap:wrap;column-gap:clamp(11px,3vw,20px);padding-bottom:5px}
 .zone-links a{display:inline-flex;align-items:center;min-height:34px;color:var(--ink);font-size:12px;line-height:1.25;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .zone-links a[aria-current="location"],.zone-links a:hover{text-decoration-color:var(--accent-dot);text-decoration-thickness:2px}
-.step-panel :is([id^="part-"],[data-venue-note] textarea){scroll-margin-top:calc(var(--wizard-header-height,0px) + 8px)}
+.step-panel :is([id^="part-"],[data-venue-note] textarea,[data-field="date"]){scroll-margin-top:calc(var(--wizard-header-height,0px) + 8px)}
 .header-action[data-go="summary"]{position:relative;min-height:44px;border-color:transparent}
 .header-action[data-go="summary"]::before{content:"";position:absolute;inset:5px -1px;border:1px solid #b3b2a6;border-radius:inherit;pointer-events:none}
 .portfolio-grid img{aspect-ratio:4/3;padding:0;border-radius:12px;object-fit:contain}
@@ -937,7 +942,7 @@ const venueCounts = {
   tables: { label: "Столы", noun: "столов", max: 10 },
 };
 const formKeys = ["names", "date", "venue", "venueOther", "venueComment", "layout", "presidium", "ceremony",
-  "guests", "tables", "comment", "layoutNote", "presidiumNote", "ceremonyNote"];
+  "guests", "tables", "comment", "layoutNote", "presidiumNote", "ceremonyNote", ...textilePrintBackdrops.map(option => option.id)];
 const paletteLimit = 3;
 const storeKey = "set-decor-local-preview-v1";
 const state = {
@@ -970,7 +975,18 @@ const guestPdfAssets = Object.fromEntries(Object.entries(textilePairsByShape).ma
 guestPdfAssets.glisseo = new Set(Object.values(glisseoGroups).flatMap(group => group.variants.map(item => item.image)));
 const catalogClothPdfAssets = new Set([2852, 3623, 5842, 6457, 6531, 6543, 6548, 6556, 11225, 12368, 29152]
   .map(sku => `assets/guest-textile/catalog/${sku}.jpg`));
-guestPdfAssets.cloths = catalogClothPdfAssets;
+const catalogNapkinPdfPhotos = new Map([
+  [2800, "assets/guest-textile/catalog/2800.webp"],
+  [4113, "assets/guest-textile/catalog/4113.jpg"],
+  [5789, "assets/n20.webp"],
+  [5812, "assets/n31.webp"],
+  [5847, "assets/n17.webp"],
+  [5871, "assets/guest-textile/catalog/5871.jpg"],
+  [5921, "assets/n29.webp"],
+]);
+guestPdfAssets.cloths = new Set([...catalogClothPdfAssets,
+  ...[...catalogNapkinPdfPhotos.values()].filter(path => path.startsWith("assets/guest-textile/")),
+]);
 const rectangularLinens = catalog.presidiumLinens.map(item => ({
   ...item,
   id: item.id.replace("presidium-linen-", "guest-linen-"),
@@ -1491,7 +1507,7 @@ function recapEdit(title, step, part = "") {
   return `<button class="plain recap-edit" data-go="${step}" ${part ? `data-part="${attr(part)}"` : ""} aria-label="Изменить: ${attr(title)}">${brandIcon("pencil")} Изменить</button>`;
 }
 
-function recapTile(item, label = "", edit = "") {
+function recapTile(item, label = "", edit = "", description = "") {
   const runner = item.textile && selectedPairRunner(item);
   return `<article class="recap-tile">
     <button class="image-button recap-image" data-photo="${attr(item.id)}" aria-label="Открыть: ${attr(item.title)}">
@@ -1505,6 +1521,7 @@ function recapTile(item, label = "", edit = "") {
         ${item.textile ? `<ul class="pair-components">${item.components.map(part => `<li>${escapeHtml(part)}</li>`).join("")}</ul>` : ""}
         ${item.textile ? `<p class="hint">${runner ? "С раннером · " + escapeHtml(runner.name) : "Без раннера"}</p>` : ""}
         ${cardTag(item) ? `<p class="hint">${escapeHtml(cardTag(item))}</p>` : ""}
+        ${description ? `<p class="recap-print-description">${escapeHtml(description)}</p>` : ""}
       </div>
       ${edit}
     </div>
@@ -1575,10 +1592,13 @@ function field(key, label, options = {}) {
   const value = attr(state.form[key] || "");
   const hint = options.placeholder ? `placeholder="${attr(options.placeholder)}"` : "";
   const required = options.required ? "required" : "";
+  const errorId = options.error ? `error-${key}` : "";
+  const describedBy = errorId ? `aria-describedby="${errorId}"` : "";
   const control = options.multiline
-    ? `<textarea data-field="${key}" rows="2" maxlength="1000" ${required} ${hint}>${value}</textarea>`
-    : `<input data-field="${key}" type="${options.type || "text"}" maxlength="160" ${required} ${hint} value="${value}">`;
-  return `<label class="field">${escapeHtml(label)}${control}</label>`;
+    ? `<textarea data-field="${key}" rows="2" maxlength="1000" ${required} ${hint} ${describedBy}>${value}</textarea>`
+    : `<input data-field="${key}" type="${options.type || "text"}" maxlength="160" ${required} ${hint} ${describedBy} value="${value}">`;
+  const error = errorId ? `<span class="field-error" id="${errorId}" role="alert" hidden>${escapeHtml(options.error)}</span>` : "";
+  return `<label class="field">${escapeHtml(label)}${control}${error}</label>`;
 }
 
 function venueCountField(key) {
@@ -1765,10 +1785,20 @@ function venueSetup() {
 }
 
 function eventDecorSelection() {
-  return eventDecorParts.map(part => {
-    const chosen = part.options.filter(option => state.eventDecor.includes(option.id));
-    return chosen.length ? part.title + " · " + chosen.map(option => option.title).join(", ") : "";
-  }).filter(Boolean);
+  return eventDecorParts.map(({ title, options }) => ({
+    title,
+    options: options.filter(option => state.eventDecor.includes(option.id)),
+  })).filter(part => part.options.length);
+}
+
+function recapEventDecor(parts) {
+  return parts.map(({ title, options }) => {
+    const previews = options.filter(option => option.image);
+    const labels = options.filter(option => !option.image).map(option => option.title);
+    return `${labels.length ? `<p class="hint">${escapeHtml(title)} · ${escapeHtml(labels.join(", "))}</p>` : ""}
+      ${previews.length ? `<div class="recap-addon-grid">${previews.map(option =>
+        recapTile(option, title, "", state.form[option.id]?.trim())).join("")}</div>` : ""}`;
+  }).join("");
 }
 
 function eventDecorScreen() {
@@ -1776,6 +1806,7 @@ function eventDecorScreen() {
   const ceilingNote = venue?.ceilingSuspension === "allowed" ? venue.ceilingNote : "Уточним у площадки";
   return eventDecorParts.map(part => {
     const isPrint = part.key === "textile-print";
+    const selectedPrint = isPrint && part.options.find(option => state.eventDecor.includes(option.id));
     const controls = part.options.map(option => {
       const active = state.eventDecor.includes(option.id);
       if (!isPrint) return `<button type="button" class="button secondary" data-event-decor="${option.id}" ${pressed(active)}>${escapeHtml(option.title)}</button>`;
@@ -1794,7 +1825,10 @@ function eventDecorScreen() {
     });
     const note = part.key === "ceiling" ? ceilingNote : isPrint ? "Надпись согласуем с вами." : "";
     return zonePart(part.key, `${note ? `<p class="hint section-hint">${escapeHtml(note)}</p>` : ""}
-      <div class="${isPrint ? "card-grid" : "event-decor-options"}">${controls.join("")}</div>`, "h2", part.title);
+      <div class="${isPrint ? "card-grid" : "event-decor-options"}">${controls.join("")}</div>
+      ${selectedPrint ? `<div class="print-details">${field(selectedPrint.id, "Что напечатать?", {
+        multiline: true, placeholder: "Надпись, имена, дата или пожелания к оформлению",
+      })}</div>` : ""}`, "h2", part.title);
   }).join("");
 }
 
@@ -1819,13 +1853,13 @@ function recap() {
     ${recapZone("tables", "Гостевые столы", stepIndex.tables, tableKeys())}
     ${eventExtras.length ? `<section class="recap-palette" aria-labelledby="part-recap-extra-decor">
       <div class="recap-choice-header"><h2 id="part-recap-extra-decor" tabindex="-1">Дополнительный декор</h2>${recapEdit("Дополнительный декор", stepIndex.extraDecor)}</div>
-      ${eventExtras.map(item => `<p class="hint">${escapeHtml(item)}</p>`).join("")}
+      <div class="recap-event-details">${recapEventDecor(eventExtras)}</div>
     </section>` : ""}
     <section class="recap-form" aria-labelledby="part-recap-details">
       <h2 id="part-recap-details" tabindex="-1">Дата и пожелания</h2>
       <div class="field-grid">
         ${field("names", "Имена пары", { placeholder: "Анна и Иван" })}
-        ${field("date", "Дата свадьбы", { type: "date" })}
+        ${field("date", "Дата свадьбы", { type: "date", required: true, error: "Укажите дату свадьбы." })}
       </div>
       ${field("comment", "Пожелания", { multiline: true, placeholder: "Что важно учесть? Здесь можно указать и другой декор." })}
     </section>
@@ -2186,24 +2220,27 @@ function addProposalChoice(list, key, title, item, subtext, status) {
     list.push({
       key, title: "Сочетание текстиля", status,
       item: { ...scene, title: item.title },
-      subtext: tableShapes[item.shape] + (scene === item ? " · без раннера" : " · с выбранным раннером"),
+      subtext: tableShapes[item.shape] + (scene === item ? " · без раннера" : " · с раннером"),
     });
     for (const [index, part] of item.textile.entries()) {
       const catalogPhoto = `assets/guest-textile/catalog/${part.sku}.jpg`;
-      const useCatalogPhoto = index === 0 && catalogClothPdfAssets.has(catalogPhoto);
+      const photo = index === 0
+        ? (catalogClothPdfAssets.has(catalogPhoto) ? catalogPhoto : "")
+        : catalogNapkinPdfPhotos.get(Number(part.sku));
       list.push({
         key: index ? "napkins" : "tablecloths",
         title: part.label, status,
         item: {
           id: item.id + "-" + index, title: part.name,
-          image: useCatalogPhoto ? catalogPhoto : part.image, catalogId: part.sku, sourceUrl: part.sourceUrl,
+          image: photo || part.image, catalogId: part.sku, sourceUrl: part.sourceUrl,
         },
-        subtext: useCatalogPhoto || !part.detail ? "" : "Фрагмент фотозаготовки",
+        subtext: photo || !part.detail ? "" : "Фрагмент фотозаготовки",
       });
     }
     return;
   }
-  list.push({ key, title, item, subtext, status });
+  const napkinPhoto = key === "napkins" && catalogNapkinPdfPhotos.get(Number(item.catalogId));
+  list.push({ key, title, item: napkinPhoto ? { ...item, image: napkinPhoto } : item, subtext, status });
 }
 
 function snapshotProposal() {
@@ -2229,7 +2266,11 @@ function snapshotProposal() {
     if (description) notes.push(`${label}: ${description}`);
   }
   if (state.form.venueComment?.trim()) notes.push("Площадка: " + state.form.venueComment.trim());
-  const additionalDecor = eventDecorSelection();
+  const additionalDecor = eventDecorSelection().map(({ title, options }) => {
+    const names = options.map(option => option.title).join(", ");
+    const descriptions = options.map(option => state.form[option.id]?.trim()).filter(Boolean);
+    return [title + " · " + names, ...descriptions.map(note => "Что напечатать: " + note)].join("\n");
+  });
   if (additionalDecor.length) notes.push("Дополнительный декор\n" + additionalDecor.join("\n"));
   const groups = [
     { key: "ceremony", title: "Церемония", parts: ["ceremony"] },
@@ -2302,7 +2343,7 @@ function loadProposalDependencies() {
       loadPdfScript("vendor/jspdf.umd.min.js", haveJsPdf),
       loadPdfScript("pdf-inflate.local.js", () => typeof window.pako?.inflate === "function"),
       loadPdfScript("pdf-fonts.local.js", haveFonts),
-      loadPdfScript("pdf-selection.local.js", () => Boolean(window.setDecorProposal?.createPersonalPresentation)),
+      loadPdfScript("pdf-selection.local.js?v=white-photo-cards", () => Boolean(window.setDecorProposal?.createPersonalPresentation)),
     ]).catch(error => { proposalDependencies = undefined; throw error; });
   }
   return proposalDependencies;
@@ -2376,10 +2417,34 @@ async function readPdfPhoto(src) {
   }
 }
 
+function proposalFilename(selection) {
+  const encoder = new TextEncoder();
+  const date = selection.weddingDate.split("-").reverse().join(".");
+  const components = [date, selection.venue, selection.coupleNames].map(value => {
+    const cleaned = String(value || "").replace(/[<>:"/\\|?*\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim();
+    let component = "";
+    let bytes = 0;
+    for (const character of cleaned) {
+      bytes += encoder.encode(character).length;
+      if (bytes > 108) break;
+      component += character;
+    }
+    return component.trim().replace(/^\.+|\.+$/g, "");
+  });
+  return components.filter(Boolean).join(" · ") + ".pdf";
+}
+
 async function download() {
   const status = document.querySelector("#export-status");
   const button = document.querySelector("[data-download]");
   if (button.disabled) return;
+  const date = document.querySelector('[data-field="date"]');
+  if (!date.checkValidity()) {
+    date.setAttribute("aria-invalid", "true");
+    document.getElementById("error-date").hidden = false;
+    scrollToPart(date);
+    return;
+  }
   button.disabled = true;
   const selection = snapshotProposal();
   status.textContent = "Готовим PDF по выбранным вариантам…";
@@ -2397,7 +2462,7 @@ async function download() {
     const url = URL.createObjectURL(pdf.output("blob"));
     const link = document.createElement("a");
     link.href = url;
-    link.download = "Амели Декор — свадебная подборка.pdf";
+    link.download = proposalFilename(selection);
     document.body.append(link);
     link.click();
     link.remove();
@@ -2582,6 +2647,10 @@ main.addEventListener("input", event => {
   }
   if (formKeys.includes(input.dataset.field)) {
     state.form[input.dataset.field] = input.value;
+    if (input.dataset.field === "date" && input.validity.valid) {
+      input.removeAttribute("aria-invalid");
+      document.getElementById("error-date").hidden = true;
+    }
     const venueNote = input.closest("[data-venue-note]");
     if (venueNote && input.value.trim()) {
       input.removeAttribute("aria-invalid");
