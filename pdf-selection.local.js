@@ -350,7 +350,37 @@ async function createPersonalPresentation({ jsPDF, selection, terms, tableclothO
     note("Наличие выбранного декора на дату мероприятия подтвердит менеджер.");
   }
 
+  async function printPages(backdrop) {
+    const title = "Дополнительный декор";
+    const photoWidth = CW * 0.52;
+    const photoHeight = (photoWidth - 24) * 3 / 4;
+    const x = M + photoWidth + 17;
+    const width = CW - photoWidth - 34;
+    const fontSize = 10.5;
+    const descriptionY = rowTop + 120;
+    const rows = backdrop.description ? lines(backdrop.description, width, fontSize, "Body") : [];
+    const maxRows = Math.floor((rowBottom - 15 - descriptionY) / (fontSize * 1.4)) + 1;
+
+    sectionPages.push({ title, number: pdf.getNumberOfPages() + 1 });
+    for (let offset = 0; offset < Math.max(1, rows.length); offset += maxRows) {
+      const pageRows = rows.slice(offset, offset + maxRows);
+      const descriptionBottom = descriptionY + (pageRows.length - 1) * fontSize * 1.4;
+      const height = Math.max(photoHeight + 24, descriptionBottom - rowTop + 15);
+      page("Подборка оформления", title);
+      panel(M, rowTop, CW, height, "#ffffff");
+      await photo(backdrop, M + 12, rowTop + 12, photoWidth - 24, photoHeight);
+      panel(x, rowTop + 22, 119, 19, "#efdfa2");
+      text("Печать на текстиле", x + 8, rowTop + 35, 9, "Display");
+      fitted(backdrop.title, x, rowTop + 64, width, 14, 2);
+      if (pageRows.length) {
+        text(offset ? "Что напечатать (продолжение)" : "Что напечатать", x, rowTop + 101, 9, "Display", mid);
+        text(pageRows.join("\n"), x, descriptionY, fontSize, "Body");
+      }
+    }
+  }
+
   for (const zone of zones) await zonePages(zone);
+  if (selection.textilePrint) await printPages(selection.textilePrint);
   if (sectionPages.length) {
     const currentPage = pdf.getNumberOfPages();
     pdf.setPage(1);

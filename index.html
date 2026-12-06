@@ -973,6 +973,7 @@ const guestPdfAssets = Object.fromEntries(Object.entries(textilePairsByShape).ma
   ])),
 ]));
 guestPdfAssets.glisseo = new Set(Object.values(glisseoGroups).flatMap(group => group.variants.map(item => item.image)));
+guestPdfAssets.print = new Set(textilePrintBackdrops.map(option => option.image));
 const catalogClothPdfAssets = new Set([2852, 3623, 5842, 6457, 6531, 6543, 6548, 6556, 11225, 12368, 29152]
   .map(sku => `assets/guest-textile/catalog/${sku}.jpg`));
 const catalogNapkinPdfPhotos = new Map([
@@ -1785,8 +1786,8 @@ function venueSetup() {
 }
 
 function eventDecorSelection() {
-  return eventDecorParts.map(({ title, options }) => ({
-    title,
+  return eventDecorParts.map(({ key, title, options }) => ({
+    key, title,
     options: options.filter(option => state.eventDecor.includes(option.id)),
   })).filter(part => part.options.length);
 }
@@ -2266,11 +2267,14 @@ function snapshotProposal() {
     if (description) notes.push(`${label}: ${description}`);
   }
   if (state.form.venueComment?.trim()) notes.push("Площадка: " + state.form.venueComment.trim());
-  const additionalDecor = eventDecorSelection().map(({ title, options }) => {
-    const names = options.map(option => option.title).join(", ");
-    const descriptions = options.map(option => state.form[option.id]?.trim()).filter(Boolean);
-    return [title + " · " + names, ...descriptions.map(note => "Что напечатать: " + note)].join("\n");
-  });
+  const eventDecor = eventDecorSelection();
+  const backdrop = eventDecor.find(part => part.key === "textile-print")?.options[0];
+  const textilePrint = backdrop && {
+    title: backdrop.title, image: backdrop.image, description: state.form[backdrop.id]?.trim(),
+  };
+  const additionalDecor = eventDecor.filter(part => part.key !== "textile-print").map(({ title, options }) =>
+    title + " · " + options.map(option => option.title).join(", ")
+  );
   if (additionalDecor.length) notes.push("Дополнительный декор\n" + additionalDecor.join("\n"));
   const groups = [
     { key: "ceremony", title: "Церемония", parts: ["ceremony"] },
@@ -2309,7 +2313,7 @@ function snapshotProposal() {
   return {
     guests, tableCount, coupleNames: state.form.names?.trim(), weddingDate: state.form.date,
     venue: venueName(), venueViews, comment: state.form.comment?.trim(),
-    tableShape: tableShapes[state.tableShape], zones, notes,
+    tableShape: tableShapes[state.tableShape], zones, notes, textilePrint,
     palette: state.colors.map(id => shades.get(id)).filter(Boolean).map(color => ({ hex: color.hex, name: color.label })),
   };
 }
@@ -2343,7 +2347,7 @@ function loadProposalDependencies() {
       loadPdfScript("vendor/jspdf.umd.min.js", haveJsPdf),
       loadPdfScript("pdf-inflate.local.js", () => typeof window.pako?.inflate === "function"),
       loadPdfScript("pdf-fonts.local.js", haveFonts),
-      loadPdfScript("pdf-selection.local.js?v=white-photo-cards", () => Boolean(window.setDecorProposal?.createPersonalPresentation)),
+      loadPdfScript("pdf-selection.local.js?v=textile-print", () => Boolean(window.setDecorProposal?.createPersonalPresentation)),
     ]).catch(error => { proposalDependencies = undefined; throw error; });
   }
   return proposalDependencies;
@@ -2369,8 +2373,12 @@ async function readGuestPdfPhoto(src) {
   const key = venueDirectory ? "venue-" + venueDirectory.split("/").at(-1) : shape;
   const hasBundle = () => Boolean(window.SET_DECOR_GUEST_PDF_PHOTOS?.[key]);
   if (!guestPdfPromises.has(key)) {
+    const localPacks = {
+      glisseo: "assets/glisseo/pdf.local.js",
+      print: "assets/pdf-textile-print.local.js",
+    };
     const pack = venueDirectory ? venueDirectory + "/pdf.local.js?v=layout-photos" :
-      shape === "glisseo" ? "assets/glisseo/pdf.local.js" : `assets/guest-textile/pdf-${shape}.local.js`;
+      localPacks[shape] || `assets/guest-textile/pdf-${shape}.local.js`;
     const promise = loadPdfScript(pack, hasBundle).catch(error => {
       guestPdfPromises.delete(key);
       throw error;
