@@ -641,7 +641,7 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 @media(max-width:365px){.step-bar{gap:2px}}
 
 </style>
-  <script src="catalog.js?v=8cf2bb6fa941"></script>
+  <script src="catalog.js?v=f997715ab2c7"></script>
   <script src="guest-textile-pairs.local.js"></script>
   <script src="venues.local.js?v=layout-photos"></script>
   <script src="venue-sketches.local.js"></script>
@@ -1333,7 +1333,7 @@ function collectionGrid(rows, renderRow) {
   return `<div class="card-grid">${rows.map(renderRow).join("")}</div>`;
 }
 
-const backdropSwatchHexes = { olive: "#747650", terracotta: "#A4512E" };
+const backdropSwatchHexes = {"olive":"#747650","terracotta":"#A4512E","ivory":"#D5C3A9","studio-blue":"#50627C","silver":"#98A0B1"};
 
 function groupedCollection(key, models = catalog[key]) {
   const groups = orderByPalette(models, group => group.variants?.length
