@@ -95,6 +95,7 @@ figcaption{margin-top:9px;font-size:10px;color:var(--muted)}
 .tone-visual{display:block;position:relative;width:100%;aspect-ratio:1;border-radius:50%;background:var(--tone)}
 .tone-copy{display:flex;align-items:center;gap:9px;padding:11px 12px;min-height:46px;font-size:11px;font-weight:500}
 .dot{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--tone);border:1px solid #343c3338;flex:none}
+.dot.two-tone{background:linear-gradient(90deg,var(--tone) 50%,var(--tone-end) 50%)}
 .palette-options{margin-top:12px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px}
 .selection-hint{border-left:2px solid #879481;padding-left:13px;margin:12px 0 20px}
 .palette-tag{display:inline-flex;align-items:center;gap:6px}
@@ -639,7 +640,7 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 @media(max-width:365px){.step-bar{gap:2px}}
 
 </style>
-  <script src="catalog.js?v=d48f441ca5ad"></script>
+  <script src="catalog.js?v=backdrop-swatches"></script>
   <script src="guest-textile-pairs.local.js"></script>
   <script src="venues.local.js?v=layout-photos"></script>
   <script src="venue-sketches.local.js"></script>
@@ -1149,7 +1150,8 @@ const shadeName = id => shades.get(id)?.label;
 const selected = key => (state.textileChoices[key] ? state.textileChoices[key][state.tableShape] : state.choices[key]) || [];
 const hasPalette = () => state.colors.length > 0 || state.undecided;
 const paletteText = () => state.colors.map(shadeName).join(" + ") || (state.undecided ? "Подобрать вместе" : "Пока не выбрана");
-const dot = color => color ? `<span class="dot" style="--tone:${attr(color.hex)}" aria-hidden="true"></span>` : "";
+const dot = (color, secondTone) => color ? `<span class="dot${secondTone ? " two-tone" : ""}"
+  style="--tone:${attr(color.hex)}${secondTone ? ";--tone-end:" + attr(secondTone) : ""}" aria-hidden="true"></span>` : "";
 const image = (item, extra = "") => `<img src="${attr(item.image)}" alt="${attr(item.alt || item.title)}" ${extra}>`;
 const pressed = value => `aria-pressed="${Boolean(value)}"`;
 const notice = text => `<p class="notice">${escapeHtml(text)}</p>`;
@@ -1330,6 +1332,8 @@ function collectionGrid(rows, renderRow) {
   return `<div class="card-grid">${rows.map(renderRow).join("")}</div>`;
 }
 
+const backdropSwatchHexes = { olive: "#747650", terracotta: "#A4512E" };
+
 function groupedCollection(key, models = catalog[key]) {
   const groups = orderByPalette(models, group => group.variants?.length
     ? Math.max(...group.variants.map(paletteRank)) : paletteRank(group));
@@ -1340,13 +1344,28 @@ function groupedCollection(key, models = catalog[key]) {
     const item = options.find(option => option.id === state.active[group.id])
       || options.find(option => option.id === mainId) || options.find(option => option.id === alternateId)
       || orderByPalette(options)[0];
-    const shadeSwatch = option => dot(shades.get(option.color) || (option.hex ? { hex: option.hex } : null));
+    const shadeSwatch = option => {
+      const primary = shades.get(option.color) || (option.hex ? { hex: option.hex } : null);
+      if (key === "presidiumBackdrops") {
+        const colorIds = group.fixedSwatchColor ? [group.fixedSwatchColor, option.color] : option.colors || [];
+        const [left, right] = colorIds.map(id =>
+          shades.get(id)?.hex || (id === option.color && option.hex) || backdropSwatchHexes[id]
+        );
+        if (left && right && left !== right) return dot({ hex: left }, right);
+      }
+      return dot(primary);
+    };
+    const swatchLabel = option => {
+      const color = option.colorLabel || shadeName(option.color);
+      const fixed = group.fixedSwatchColor !== option.color && shadeName(group.fixedSwatchColor);
+      return color && fixed ? fixed + " + " + color : color;
+    };
     const variantList = options.length > 1 ? `<div class="shade-list${glisseoGroups.covered === group ? " glisseo-shades" : ""}" role="group" aria-label="Оттенки: ${attr(group.title)}">${options.map(option => {
-      const label = option.colorLabel || shadeName(option.color) || option.title;
+      const label = swatchLabel(option) || option.title;
       return `<button class="swatch" data-variant="${attr(option.id)}" data-group="${attr(group.id)}" ${pressed(item.id === option.id)} aria-label="${attr(label)}" title="${attr(label)}">${shadeSwatch(option) || "○"}</button>`;
     }).join("")}</div>` : "";
-    const shadeLine = item.colorLabel || shadeName(item.color)
-      ? shadeSwatch(item) + escapeHtml(item.colorLabel || shadeName(item.color)) : "";
+    const activeLabel = swatchLabel(item);
+    const shadeLine = activeLabel ? shadeSwatch(item) + escapeHtml(activeLabel) : "";
     return card(item, { key, title: group.title, variantList, shadeLine });
   });
 }
