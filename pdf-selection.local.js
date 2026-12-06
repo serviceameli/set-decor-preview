@@ -350,8 +350,26 @@ async function createPersonalPresentation({ jsPDF, selection, terms, tableclothO
     note("Наличие выбранного декора на дату мероприятия подтвердит менеджер.");
   }
 
-  async function printPages(backdrop) {
+  function decorCards(groups, top, height) {
+    const width = (CW - rowGap) / 2;
+    for (const [index, group] of groups.entries()) {
+      const x = M + index * (width + rowGap);
+      panel(x, top, width, height, "#ffffff");
+      text(group.title, x + 12, top + 20, 11, "Display");
+      text(group.choices.join("\n"), x + 12, top + 38, 10, "Body", mid);
+    }
+  }
+
+  async function eventDecorPages(backdrop, groups = []) {
     const title = "Дополнительный декор";
+    const groupsHeight = groups.length ? 35 + 14 * Math.max(...groups.map(group => group.choices.length)) : 0;
+    sectionPages.push({ title, number: pdf.getNumberOfPages() + 1 });
+    if (!backdrop) {
+      page("Подборка оформления", title);
+      decorCards(groups, rowTop, groupsHeight);
+      return;
+    }
+
     const photoWidth = CW * 0.52;
     const photoHeight = (photoWidth - 24) * 3 / 4;
     const x = M + photoWidth + 17;
@@ -359,10 +377,10 @@ async function createPersonalPresentation({ jsPDF, selection, terms, tableclothO
     const fontSize = 10.5;
     const descriptionY = rowTop + 120;
     const rows = backdrop.description ? lines(backdrop.description, width, fontSize, "Body") : [];
-    const maxRows = Math.floor((rowBottom - 15 - descriptionY) / (fontSize * 1.4)) + 1;
-
-    sectionPages.push({ title, number: pdf.getNumberOfPages() + 1 });
-    for (let offset = 0; offset < Math.max(1, rows.length); offset += maxRows) {
+    for (let offset = 0; offset < Math.max(1, rows.length);) {
+      const showGroups = offset === 0 && groupsHeight > 0;
+      const bottom = rowBottom - (showGroups ? groupsHeight + rowGap : 0);
+      const maxRows = Math.floor((bottom - 15 - descriptionY) / (fontSize * 1.4)) + 1;
       const pageRows = rows.slice(offset, offset + maxRows);
       const descriptionBottom = descriptionY + (pageRows.length - 1) * fontSize * 1.4;
       const height = Math.max(photoHeight + 24, descriptionBottom - rowTop + 15);
@@ -376,11 +394,15 @@ async function createPersonalPresentation({ jsPDF, selection, terms, tableclothO
         text(offset ? "Что напечатать (продолжение)" : "Что напечатать", x, rowTop + 101, 9, "Display", mid);
         text(pageRows.join("\n"), x, descriptionY, fontSize, "Body");
       }
+      if (showGroups) decorCards(groups, rowTop + height + rowGap, groupsHeight);
+      offset += maxRows;
     }
   }
 
   for (const zone of zones) await zonePages(zone);
-  if (selection.textilePrint) await printPages(selection.textilePrint);
+  if (selection.textilePrint || selection.otherEventDecor?.length) {
+    await eventDecorPages(selection.textilePrint, selection.otherEventDecor);
+  }
   if (sectionPages.length) {
     const currentPage = pdf.getNumberOfPages();
     pdf.setPage(1);
