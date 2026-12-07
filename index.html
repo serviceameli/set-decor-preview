@@ -641,7 +641,7 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 @media(max-width:365px){.step-bar{gap:2px}}
 
 </style>
-  <script src="catalog.js?v=196809217aa8"></script>
+  <script src="catalog.js?v=2f03c36a62fe"></script>
   <script src="guest-textile-pairs.local.js"></script>
   <script src="venues.local.js?v=layout-photos"></script>
   <script src="venue-sketches.local.js"></script>
@@ -1022,7 +1022,12 @@ const catalogNapkinPdfPhotos = new Map([
 guestPdfAssets.cloths = new Set([...catalogClothPdfAssets,
   ...[...catalogNapkinPdfPhotos.values()].filter(path => path.startsWith("assets/guest-textile/")),
 ]);
-const rectangularLinens = catalog.presidiumLinens.map(item => ({
+const drapedPresidiumLinen = item => item.id.startsWith("presidium-linen-draped-");
+const presidiumLinenGroups = [
+  { id: "presidium-linens-plain", title: "Скатерти президиума", variants: catalog.presidiumLinens.filter(item => !drapedPresidiumLinen(item)) },
+  { id: "presidium-linens-draped", title: "Скатерти с драпировкой", variants: catalog.presidiumLinens.filter(drapedPresidiumLinen) },
+];
+const rectangularLinens = catalog.presidiumLinens.filter(item => !drapedPresidiumLinen(item)).map(item => ({
   ...item,
   id: item.id.replace("presidium-linen-", "guest-linen-"),
   material: textileMaterial(item, "presidiumLinens"),
@@ -1437,7 +1442,7 @@ function zonePart(key, body, heading = "h2", title = sectionNames[key]) {
 
 function presidium() {
   return `${zonePart("presidiumBackdrops", groupedCollection("presidiumBackdrops"))}
-    ${zonePart("presidiumLinens", flatCollection("presidiumLinens"))}
+    ${zonePart("presidiumLinens", collectionGrid(presidiumLinenGroups, group => groupedCard("presidiumLinens", group)))}
     ${zonePart("presidiumFlorals", flatCollection("presidiumFlorals"))}
     ${extras("presidium")}`;
 }
