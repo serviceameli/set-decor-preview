@@ -89,14 +89,10 @@ figcaption{margin-top:9px;font-size:10px;color:var(--muted)}
 .pill{border:1px solid var(--line);background:var(--surface);border-radius:28px;min-height:44px;padding:8px 13px;font-size:11px;line-height:1.24;text-align:center}
 .pill:hover,.pill[aria-pressed=true]{background:var(--sage);border-color:#8e9a8b}
 .pill[aria-pressed=true]{font-weight:500}
-.palette-grid,.card-grid{display:grid;gap:13px;grid-template-columns:repeat(3,minmax(0,1fr))}
-.tone{position:relative;display:flex;flex-direction:column;gap:0;border:1px solid var(--line);background:var(--surface);padding:0;overflow:hidden;text-align:left;border-radius:10px;min-width:0}
+.card-grid{display:grid;gap:13px;grid-template-columns:repeat(3,minmax(0,1fr))}
 .card.selected{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
-.tone-visual{display:block;position:relative;width:100%;aspect-ratio:1;border-radius:50%;background:var(--tone)}
-.tone-copy{display:flex;align-items:center;gap:9px;padding:11px 12px;min-height:46px;font-size:11px;font-weight:500}
 .dot{display:inline-block;width:16px;height:16px;border-radius:50%;background:var(--tone);border:1px solid #343c3338;flex:none}
 .dot.two-tone{background:linear-gradient(90deg,var(--tone) 50%,var(--tone-end) 50%) border-box no-repeat}
-.palette-options{margin-top:12px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 14px}
 .selection-hint{border-left:2px solid #879481;padding-left:13px;margin:12px 0 20px}
 .palette-tag{display:inline-flex;align-items:center;gap:6px}
 .card{min-width:0;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:3px;overflow:hidden}
@@ -113,7 +109,10 @@ figcaption{margin-top:9px;font-size:10px;color:var(--muted)}
 .swatch{width:37px;height:42px;display:grid;place-items:center;border:1px solid transparent;background:none;border-radius:8px;padding:0}
 .swatch[aria-pressed=true]{border-color:#788574;background:var(--sage)}
 .swatch[data-preview-loading]{border-color:#86795c;border-style:dashed}
-.extra-model select[data-preview-loading]{border-style:dashed}
+.card .serving-swatches{gap:0;margin:0}
+.card .serving-swatch{width:36px;height:40px}
+.serving-swatch img{width:30px;height:30px;display:block;padding:3px;object-fit:contain;border:1px solid var(--line);border-radius:50%;background:#fff}
+.card .serving-model-name{min-height:2.7em;line-height:1.35}
 .swatch .dot{width:21px;height:21px}
 .stand-thumb{display:inline-block;position:relative;width:28px;height:28px;overflow:hidden;border:1px solid #d4d0c7;border-radius:50%;background:#fff;vertical-align:middle}
 .stand-thumb img{position:absolute;width:220%;height:220%;max-width:none;left:-60%;top:-115%;object-fit:contain}
@@ -161,7 +160,7 @@ dialog img{width:100%;max-height:63dvh;object-fit:contain;background:#edede6}
   .portfolio-grid{gap:7px}.portfolio-grid img{aspect-ratio:.85}.portfolio-grid figcaption{display:none}.footer-inner{min-height:70px}
   .step-bar{gap:5px;padding-top:10px}.step-tab{flex-direction:column;align-items:start;gap:2px;min-height:56px;padding-bottom:6px;font-size:9px}.step-tab .step-number{width:20px;height:20px}
   .wizard-layout{display:block;padding-block:24px 23px}.step-heading{margin-bottom:15px}.step-heading h1{font-size:clamp(47px,12vw,65px);margin:5px 0 9px}.step-lead{font-size:12px}.aside{display:none}
-  .palette-grid,.card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card h3{font-size:25px}.card-copy{padding:10px;gap:7px}.tone-copy{padding:6px 7px;gap:5px;font-size:10px}
+  .card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.card h3{font-size:25px}.card-copy{padding:10px;gap:7px}
   .swatch{width:34px;min-height:44px}.card .choices .plain,.card .button{font-size:11px}.step-actions{margin-top:17px;padding-top:12px;flex-wrap:wrap}.field-grid{gap:8px}.recap-form{padding:13px}.field textarea{padding:7px}
 }
 @media(max-width:365px){.wrap{width:calc(100% - 24px)}.field-grid{grid-template-columns:1fr}.card h3{font-size:23px}.step-tab{font-size:8px}.card-copy{padding:7px}.swatch{width:30px}}
@@ -216,15 +215,7 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 .card p{font-size:12px}
 .card .choices .button{font-size:12px}
 .card .shade-list .swatch[aria-pressed=true]{border-color:#666859}
-.palette-family{border-top:1px solid var(--line);padding-block:14px 17px}
-.palette-family h2,.subsection-title{font-size:clamp(27px,3.1vw,42px)}
-.palette-family .palette-grid{grid-template-columns:repeat(auto-fill,minmax(106px,1fr));gap:11px;margin-top:12px}
-.palette-options{margin:6px 0 17px;justify-content:space-between}
-.tone{gap:5px;align-items:center;border:1px solid transparent;min-height:110px;background:transparent;padding:7px}
-.tone:hover{background:var(--sage)}
-.tone-visual{width:min(100%,70px);border:1px solid #30333024}
-.tone[aria-pressed=true] .tone-visual{outline:1px solid var(--green);outline-offset:2px}
-.tone-copy{padding:2px 0 0;min-height:24px;display:block;line-height:1.25;text-align:center;font-size:11px}
+.subsection-title{font-size:clamp(27px,3.1vw,42px)}
 .section-hint,.extras-section>.hint{margin:7px 0 14px}
 .extras-section{padding:20px;background:var(--sage);border-radius:18px}
 .extras-section .card-grid{margin-bottom:13px}
@@ -255,10 +246,6 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
   .hero-copy>p:not(.kicker){max-width:100%;font-size:13px;line-height:1.85}
   .hero-actions .button{min-height:50px;padding-inline:22px}
   .step-heading h1{font-size:clamp(34px,9vw,53px)}
-  .palette-family .palette-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-  .tone{padding:5px;min-height:92px}
-  .tone-visual{width:min(100%,61px)}
-  .tone-copy{font-size:10px}
   .extras-section{padding:13px}
   .step-nav-actions{margin-inline:-20px;padding-inline:20px}
 }
@@ -308,13 +295,6 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 .aside ul{margin:8px 0}
 .aside li{padding:6px 0}
 .pill{padding:6px 10px;min-height:40px}
-.palette-options{margin:4px 0 8px}
-.palette-family{padding-block:7px 8px}
-.palette-family h2{font-size:17px;letter-spacing:-.018em}
-.palette-family .palette-grid{grid-template-columns:repeat(auto-fill,minmax(69px,82px));gap:5px;margin-top:5px}
-.tone{gap:4px;min-height:70px;padding:4px}
-.tone-visual{width:min(100%,48px)}
-.tone-copy{min-height:20px;padding:0;line-height:1.2}
 .zone-part{padding-top:16px;margin-top:24px;border-top:1px solid var(--line)}
 .step-panel>.zone-part:first-child{margin-top:0}
 .zone-part h2{margin-bottom:7px;font-size:clamp(19px,2.35vw,29px);line-height:1.15}
@@ -359,11 +339,6 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
   .step-heading{margin-bottom:10px}
   .step-heading h1{font-size:clamp(30px,8.25vw,41px)}
   .step-lead{font-size:12px}
-  .palette-family h2{font-size:15px}
-  .palette-family .palette-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
-  .tone{min-height:63px;padding:3px}
-  .tone-visual{width:min(100%,39px)}
-  .tone-copy{min-height:17px;font-size:10px}
   .wizard-layout .card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   .card-visual{aspect-ratio:1.42}
   .card h3{font-size:14px;overflow-wrap:anywhere}
@@ -644,6 +619,38 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 }
 @media(max-width:365px){.step-bar{gap:2px}}
 
+.palette-options{display:flex;justify-content:flex-end;margin:4px 0 8px}
+.palette-builder{display:grid;gap:12px;align-items:start;margin-bottom:10px}
+.palette-families{display:flex;flex-wrap:wrap;align-content:start;gap:6px 14px;min-width:0}
+.palette-family{min-width:0;max-width:100%;border-top:1px solid var(--line);padding:6px 0 1px}
+.palette-family h2{font-size:13px;line-height:1.2}
+.palette-grid{display:flex;flex-wrap:wrap}
+.tone{position:relative;display:grid;place-items:center;width:42px;height:44px;padding:0;border:0;background:transparent;border-radius:8px}
+.tone:hover{background:var(--sage)}
+.tone-visual{width:28px;height:28px;border:1px solid #30333032;border-radius:50%;background:var(--tone)}
+.tone[aria-pressed=true] .tone-visual{outline:1px solid var(--green);outline-offset:2px}
+.palette-index{display:grid;place-items:center;width:16px;height:16px;flex:none;border-radius:50%;background:var(--paper);color:var(--ink);font-size:10px;font-weight:500}
+.tone .palette-index{position:absolute;border:1px solid var(--green)}
+.palette-combination{min-width:0;padding:10px;background:var(--sage);border-radius:10px}
+.palette-combination h2{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:14px;line-height:1.2}
+.palette-count{font-size:11px;font-weight:400;white-space:nowrap;color:var(--muted)}
+.palette-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 0;padding:0;list-style:none}
+.palette-slot{display:grid;align-content:start;gap:4px;min-width:0;font-size:11px;line-height:1.2}
+.palette-slot-role{font-weight:500;overflow-wrap:anywhere}
+.palette-slot:not(:first-child) .palette-slot-role{font-weight:400;color:var(--muted)}
+.palette-slot-button{display:grid;gap:4px;min-width:0;width:100%;padding:0;border:0;background:transparent;border-radius:7px;font:inherit;text-align:left}
+.palette-slot-button:hover .palette-slot-swatch{border-color:var(--green)}
+.palette-slot-swatch{position:relative;display:grid;place-items:center;height:33px;border:1px solid #30333029;border-radius:7px;background:var(--tone,transparent)}
+.palette-slot-swatch.is-empty{border-style:dashed}
+.palette-slot-remove{position:absolute;top:3px;right:3px}
+.palette-slot-name{min-height:2.4em;overflow-wrap:anywhere}
+@media (min-width:900px){
+  .palette-builder{grid-template-columns:minmax(0,1fr) minmax(156px,27%)}
+  .palette-combination{grid-column:2;grid-row:1}
+  .palette-families{grid-column:1;grid-row:1}
+  .palette-slots{grid-template-columns:minmax(0,1fr);gap:8px}
+  .palette-slot-name{min-height:0}
+}
 </style>
   <script src="catalog.js?v=9190a220453a"></script>
   <script src="guest-textile-pairs.local.js"></script>
@@ -1278,22 +1285,38 @@ function home() {
 }
 
 function palette() {
-  const selectedNames = state.colors.map(shadeName).join(" + ");
+  const slots = Array.from({ length: paletteLimit }, (_, index) => {
+    const color = shades.get(state.colors[index]);
+    const role = index === 0 ? "Основной" : "Дополнительный";
+    const swatch = `<span class="palette-slot-swatch${color ? "" : " is-empty"}"${color ? ` style="--tone:${attr(color.hex)}"` : ""} aria-hidden="true">
+      <span class="palette-index">${index + 1}</span>${color ? '<span class="palette-index palette-slot-remove">×</span>' : ""}
+    </span>`;
+    return `<li class="palette-slot">
+      <span class="palette-slot-role">${role}</span>
+      ${color ? `<button type="button" class="palette-slot-button" data-palette-remove="${attr(color.id)}" aria-label="Убрать ${attr(color.label)}">
+        ${swatch}<span class="palette-slot-name">${escapeHtml(color.label)}</span>
+      </button>` : swatch}
+    </li>`;
+  });
   return `<div class="palette-options">
-    <p class="hint">${selectedNames ? "Выбрано: " + escapeHtml(selectedNames) : "Можно выбрать до трёх оттенков."}</p>
-    <button class="pill" data-undecided ${pressed(state.undecided)}>Подберём вместе</button>
+    <button type="button" class="pill" data-undecided ${pressed(state.undecided)}>Подберём вместе</button>
   </div>
   <p class="hint feedback" id="palette-limit" aria-live="polite"></p>
-  ${catalog.palette.map(group => `<section class="palette-family">
-    <h2>${escapeHtml(group.label)}</h2>
-    <div class="palette-grid">${group.colors.map(color => {
-      const checked = state.colors.includes(color.id);
-      return `<button class="tone" data-tone="${attr(color.id)}" ${pressed(checked)} style="--tone:${attr(color.hex)}">
-        <span class="tone-visual" aria-hidden="true"></span>
-        <span class="tone-copy">${escapeHtml(color.label)}</span>
-      </button>`;
-    }).join("")}</div>
-  </section>`).join("")}
+  <div class="palette-builder">
+    <section class="palette-combination" aria-labelledby="palette-combination-title">
+      <h2 id="palette-combination-title">Ваше сочетание <span class="palette-count">${state.colors.length} из ${paletteLimit}</span></h2>
+      <ol class="palette-slots">${slots.join("")}</ol>
+    </section>
+    <div class="palette-families">${catalog.palette.map(group => `<section class="palette-family">
+      <h2>${escapeHtml(group.label)}</h2>
+      <div class="palette-grid">${group.colors.map(color => {
+        const position = state.colors.indexOf(color.id) + 1;
+        return `<button type="button" class="tone" data-tone="${attr(color.id)}" ${pressed(Boolean(position))} style="--tone:${attr(color.hex)}" aria-label="${attr(color.label)}" title="${attr(color.label)}">
+          <span class="tone-visual" aria-hidden="true"></span>${position ? `<span class="palette-index" aria-hidden="true">${position}</span>` : ""}
+        </button>`;
+      }).join("")}</div>
+    </section>`).join("")}</div>
+  </div>
   <p class="hint">На экране оттенки приблизительные. Цвет и наличие на дату уточним при согласовании.</p>`;
 }
 const colorGroups = new Map(catalog.palette.flatMap(group => group.colors.map(color => [color.id, group.id])));
@@ -1485,11 +1508,12 @@ function extraCard(key, item) {
     || variants.find(option => state.extras[key]?.includes(option.id))
     || recommended.find(option => !option.onRequest) || recommended[0] || variants[0];
   if (item.modelLabel) {
-    const picker = `<label class="field extra-model">${escapeHtml(item.modelLabel)}
-      <select data-serving-model="${attr(item.id)}">${variants.map(option =>
-        `<option value="${attr(option.id)}"${option === active ? " selected" : ""}>${escapeHtml(option.modelLabel)}</option>`
-      ).join("")}</select>
-    </label>`;
+    const picker = `<p class="serving-model-name">${escapeHtml(active.modelLabel)}</p>
+      <div class="shade-list serving-swatches" role="group" aria-label="${attr(item.modelLabel)}">${variants.map(option => `
+        <button type="button" class="swatch serving-swatch" data-serving-model="${attr(item.id)}" data-variant="${attr(option.id)}"
+          ${pressed(option === active)} aria-label="${attr(option.modelLabel)}" title="${attr(option.modelLabel)}">
+          <img src="assets/serving/thumbs/${attr(option.catalogId)}.jpg" alt="" width="30" height="30" loading="lazy" decoding="async">
+        </button>`).join("")}</div>`;
     return card(active, { key, title: item.title, variantList: picker, extra: true });
   }
   const visibleName = color => shades.get(color.color) || { label: color.colorLabel, hex: color.hex };
@@ -2024,7 +2048,7 @@ function recap() {
 
 const screens = [
   ["Площадка", "", venueSetup],
-  ["Выберите палитру", "Выберите до трёх оттенков. Сначала покажем варианты в этих и близких оттенках.", palette],
+  ["Выберите палитру", "Выберите до трёх оттенков. Первый цвет станет основным, а второй и третий будут дополнительными.", palette],
   ["Зона церемонии", "Выберите форму и оттенок в карточке. При желании добавьте вариант на замену.", ceremony],
   ["Президиум", "", presidium],
   ["Гостевые столы", "", tables],
@@ -2721,16 +2745,13 @@ async function selectPreviewVariant(control, group, option, renderCard) {
     if (variantPreviewRequests.get(card) !== request || !card.isConnected) return;
     variantPreviewRequests.delete(card);
     control.removeAttribute("data-preview-loading");
-    if (addButton) {
-      addButton.disabled = false;
-      control.value = shown;
-    }
+    if (addButton) addButton.disabled = false;
     const error = document.createElement("p");
     error.className = "hint";
     error.setAttribute("data-preview-error", "");
     error.setAttribute("role", "status");
     error.textContent = "Фото не загрузилось. Выберите вариант ещё раз.";
-    control.closest(".shade-list, .extra-model").after(error);
+    control.closest(".shade-list").after(error);
     return;
   }
 
@@ -2738,15 +2759,14 @@ async function selectPreviewVariant(control, group, option, renderCard) {
   variantPreviewRequests.delete(card);
   state.active[group.id] = option.id;
 
-  const focusedIndex = [...card.querySelectorAll("button, select")].indexOf(document.activeElement);
+  const focusedIndex = [...card.querySelectorAll("button")].indexOf(document.activeElement);
   const template = document.createElement("template");
   template.innerHTML = renderCard();
   const updated = template.content.firstElementChild;
-  updated.querySelector("img").remove();
+  updated.querySelector(".card-visual img").replaceWith(preview);
   card.replaceWith(updated);
-  updated.querySelector(".card-visual").prepend(preview);
   if (focusedIndex >= 0) {
-    (updated.querySelectorAll("button, select")[focusedIndex] || updated.querySelector("[data-select]"))
+    (updated.querySelectorAll("button")[focusedIndex] || updated.querySelector("[data-select]"))
       ?.focus({ preventScroll: true });
   }
 }
@@ -2776,7 +2796,7 @@ document.addEventListener("click", event => {
   if (data.go !== undefined) transition(data.go, data.part);
   if (data.venueAsset) chooseVenueAsset(button);
   if (data.eventDecor) selectEventDecor(data.eventDecor);
-  if (data.tone) selectTone(data.tone);
+  if (data.tone || data.paletteRemove) selectTone(data.tone || data.paletteRemove);
   if (Object.hasOwn(textileModes, data.textileMode) && data.textileMode !== state.textileMode) {
     state.textileMode = data.textileMode;
     save();
@@ -2813,6 +2833,12 @@ document.addEventListener("click", event => {
     render({ target: { undecided: "" } });
   }
   if (data.variant) {
+    const servingGroup = servingModelGroups.get(data.servingModel);
+    if (servingGroup) {
+      const option = servingGroup.variants.find(variant => variant.id === data.variant);
+      void selectPreviewVariant(button, servingGroup, option, () => extraCard("tables", servingGroup));
+      return;
+    }
     if (button.closest('section[aria-labelledby="part-presidiumBackdrops"]')) {
       void selectBackdropVariant(button);
       return;
@@ -2846,12 +2872,6 @@ document.addEventListener("toggle", event => {
 
 main.addEventListener("change", event => {
   const input = event.target;
-  if (input.dataset.servingModel) {
-    const group = servingModelGroups.get(input.dataset.servingModel);
-    const option = group?.variants.find(variant => variant.id === input.value);
-    void selectPreviewVariant(input, group, option, () => extraCard("tables", group));
-    return;
-  }
   if (input.dataset.venue !== undefined) {
     state.form.venue = input.value;
     for (const kind of ["layout", "presidium", "ceremony"]) delete state.form[kind];
