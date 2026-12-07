@@ -113,6 +113,7 @@ figcaption{margin-top:9px;font-size:10px;color:var(--muted)}
 .swatch{width:37px;height:42px;display:grid;place-items:center;border:1px solid transparent;background:none;border-radius:8px;padding:0}
 .swatch[aria-pressed=true]{border-color:#788574;background:var(--sage)}
 .swatch[data-preview-loading]{border-color:#86795c;border-style:dashed}
+.extra-model select[data-preview-loading]{border-style:dashed}
 .swatch .dot{width:21px;height:21px}
 .stand-thumb{display:inline-block;position:relative;width:28px;height:28px;overflow:hidden;border:1px solid #d4d0c7;border-radius:50%;background:#fff;vertical-align:middle}
 .stand-thumb img{position:absolute;width:220%;height:220%;max-width:none;left:-60%;top:-115%;object-fit:contain}
@@ -644,7 +645,7 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 @media(max-width:365px){.step-bar{gap:2px}}
 
 </style>
-  <script src="catalog.js?v=0aa53eaef193"></script>
+  <script src="catalog.js?v=90d64795d902"></script>
   <script src="guest-textile-pairs.local.js"></script>
   <script src="venues.local.js?v=layout-photos"></script>
   <script src="venue-sketches.local.js"></script>
@@ -1028,10 +1029,10 @@ const eventDecorParts = [
 const presidiumParts = ["presidiumBackdrops", "presidiumLinens", "presidiumFlorals"];
 const sectionNames = {
   ceremony: "Церемония", presidiumBackdrops: "Задник", presidiumLinens: "Скатерть президиума",
-  presidiumFlorals: "Цветочная композиция", guestSets: "Готовый сет",
+  presidiumFlorals: "Цветочная композиция",
   compositions: "Композиции", napkins: "Салфетки", tablecloths: "Скатерти", tableTextilePairs: "Готовые сочетания",
 };
-const guestTabs = ["tableTextilePairs", "guestSets", "compositions", "tablecloths", "napkins"];
+const guestTabs = ["tableTextilePairs", "compositions", "tablecloths", "napkins"];
 const textileModes = { pairs: "Готовые сочетания", individual: "По отдельности" };
 const shapedTextileKeys = ["tableTextilePairs", "tablecloths"];
 const venueCounts = {
@@ -1072,6 +1073,8 @@ const guestPdfAssets = Object.fromEntries(Object.entries(textilePairsByShape).ma
 guestPdfAssets.glisseo = new Set(Object.values(glisseoGroups).flatMap(group => group.variants.map(item => item.image)));
 guestPdfAssets.print = new Set(textilePrintBackdrops.map(option => option.image));
 guestPdfAssets.ceiling = new Set(ceilingPhotos.map(option => option.image));
+const servingModelGroups = new Map(catalog.extras.tables.filter(item => item.modelLabel).map(item => [item.id, item]));
+guestPdfAssets.serving = new Set([...servingModelGroups.values()].flatMap(group => group.variants.map(option => option.image)));
 const catalogClothPdfAssets = new Set([2852, 3623, 5842, 6457, 6531, 6543, 6548, 6556, 11225, 12368, 29152]
   .map(sku => `assets/guest-textile/catalog/${sku}.jpg`));
 const catalogNapkinPdfPhotos = new Map([
@@ -1481,6 +1484,14 @@ function extraCard(key, item) {
   const active = variants.find(option => option.id === state.active[item.id])
     || variants.find(option => state.extras[key]?.includes(option.id))
     || recommended.find(option => !option.onRequest) || recommended[0] || variants[0];
+  if (item.modelLabel) {
+    const picker = `<label class="field extra-model">${escapeHtml(item.modelLabel)}
+      <select data-serving-model="${attr(item.id)}">${variants.map(option =>
+        `<option value="${attr(option.id)}"${option === active ? " selected" : ""}>${escapeHtml(option.modelLabel)}</option>`
+      ).join("")}</select>
+    </label>`;
+    return card(active, { key, title: item.title, variantList: picker, extra: true });
+  }
   const visibleName = color => shades.get(color.color) || { label: color.colorLabel, hex: color.hex };
   const status = active.onRequest ? '<span class="cover-status">По согласованию</span>' : "";
   const shadeLine = dot(visibleName(active)) + escapeHtml(active.colorLabel) + status;
@@ -1593,12 +1604,7 @@ function tables() {
     </section>
     ${zonePart("compositions", `<p class="hint section-hint">В пакет входит один вариант композиции для всех гостевых столов. Выберите свечи, цветы или светильники.</p>
       ${groupedCollection("compositions", compositionCards)}`)}
-    ${extras("tables")}
-    <details class="subsection" data-panel="ready-sets" ${state.expanded["ready-sets"] ? "open" : ""}>
-      <summary id="part-ready-sets">Полные гостевые сеты</summary>
-      <p class="hint">Готовые сеты из каталога согласуются отдельно.</p>
-      ${noteInput("ready-set", "Понравившийся сет", "Название или ссылка")}
-    </details>`;
+    ${extras("tables")}`;
 }
 function formatChoice(key) {
   const [id, alternate] = selected(key);
@@ -1661,7 +1667,7 @@ function recapTile(item, label = "", edit = "", description = "") {
 const recapChooseLabels = {
   ceremony: "Выбрать оформление", presidiumBackdrops: "Выбрать задник",
   presidiumLinens: "Выбрать скатерть", presidiumFlorals: "Выбрать композицию",
-  guestSets: "Выбрать сет", compositions: "Выбрать композицию", napkins: "Выбрать салфетки",
+  compositions: "Выбрать композицию", napkins: "Выбрать салфетки",
   tablecloths: "Выбрать скатерть", tableTextilePairs: "Выбрать сочетание",
 };
 
@@ -1670,15 +1676,14 @@ function recapChoice(key, step) {
   const primary = items.get(id);
   const reserve = items.get(alternate);
   const title = key === "ceremony" ? "Оформление церемонии" : sectionNames[key];
-  const part = key === "guestSets" ? "ready-sets" : key;
-  const edit = recapEdit(title, step, part);
+  const edit = recapEdit(title, step, key);
   return `<section class="recap-choice${primary ? "" : " recap-choice-empty"}${reserve ? " recap-paired" : ""}">
     <h3>${escapeHtml(title)}</h3>
     ${primary ? `<div class="recap-tiles">
       ${recapTile(primary, "Основной", reserve ? "" : edit)}
       ${reserve ? recapTile(reserve, "На замену") : ""}
     </div>${reserve ? edit : ""}` :
-    `<button class="button recap-choose" type="button" data-go="${step}" data-part="${attr(part)}">${recapChooseLabels[key] || "Выбрать"}</button>`}
+    `<button class="button recap-choose" type="button" data-go="${step}" data-part="${attr(key)}">${recapChooseLabels[key] || "Выбрать"}</button>`}
   </section>`;
 }
 
@@ -1689,7 +1694,6 @@ function recapZone(key, title, step, parts) {
   const notes = [
     state.notes["extras-" + key]?.trim(),
     key === "presidium" && state.notes.drape?.trim() && "Драпировка: " + state.notes.drape.trim(),
-    key === "tables" && state.notes["ready-set"]?.trim() && "Готовый сет: " + state.notes["ready-set"].trim(),
   ].filter(Boolean);
   return `<section class="recap-zone" aria-labelledby="part-recap-${key}">
     <h2 id="part-recap-${key}" tabindex="-1">${escapeHtml(title)}</h2>
@@ -2042,7 +2046,6 @@ const wizardParts = [
     ["table-textile", "Текстиль"],
     ["compositions"],
     ["extras-tables", "Доп. сервировка"],
-    ["ready-sets", "Полные сеты"],
   ],
   eventDecorParts.map(part => [part.key, part.title]),
   [
@@ -2452,7 +2455,6 @@ function snapshotProposal() {
     return { key: group.key, title: group.title, rows: [...main, ...alternates, ...extras] };
   }).filter(zone => zone.rows.length);
   if (state.notes.drape?.trim()) notes.push("Драпировка стола: " + state.notes.drape.trim());
-  if (state.notes["ready-set"]?.trim()) notes.push("Готовый гостевой сет: " + state.notes["ready-set"].trim());
   return {
     guests, tableCount, coupleNames: state.form.names?.trim(), weddingDate: state.form.date,
     venue: venueName(), venueViews, comment: state.form.comment?.trim(),
@@ -2520,6 +2522,7 @@ async function readGuestPdfPhoto(src) {
       glisseo: "assets/glisseo/pdf.local.js",
       print: "assets/pdf-textile-print.local.js",
       ceiling: "assets/ceiling/pdf.local.js",
+      serving: "assets/serving/pdf.local.js",
     };
     const pack = venueDirectory ? venueDirectory + "/pdf.local.js?v=layout-photos" :
       localPacks[shape] || `assets/guest-textile/pdf-${shape}.local.js`;
@@ -2683,24 +2686,31 @@ function selectEventDecor(id) {
   render({ target: { eventDecor: id }, preservePosition: true });
 }
 
-const backdropPreviewRequests = new WeakMap();
+const variantPreviewRequests = new WeakMap();
 
-async function selectBackdropVariant(button) {
+function selectBackdropVariant(button) {
   const group = catalog.presidiumBackdrops.find(model => model.id === button.dataset.group);
   const option = group?.variants.find(variant => variant.id === button.dataset.variant);
-  const card = button.closest(".card");
+  return selectPreviewVariant(button, group, option, () => groupedCard("presidiumBackdrops", group));
+}
+
+async function selectPreviewVariant(control, group, option, renderCard) {
+  const card = control.closest(".card");
   if (!option || !card) return;
 
-  const previous = backdropPreviewRequests.get(card);
-  if (previous?.button === button) return;
-  previous?.button.removeAttribute("data-preview-loading");
-  backdropPreviewRequests.delete(card);
+  const previous = variantPreviewRequests.get(card);
+  if (previous?.option === option) return;
+  previous?.control.removeAttribute("data-preview-loading");
+  variantPreviewRequests.delete(card);
   card.querySelector("[data-preview-error]")?.remove();
-  if (card.querySelector(".card-visual").dataset.photo === option.id) return;
+  const shown = card.querySelector(".card-visual").dataset.photo;
+  const addButton = card.querySelector("[data-extra]");
+  if (addButton) addButton.disabled = shown !== option.id;
+  if (shown === option.id) return;
 
-  const request = { button };
-  backdropPreviewRequests.set(card, request);
-  button.setAttribute("data-preview-loading", "");
+  const request = { control, option };
+  variantPreviewRequests.set(card, request);
+  control.setAttribute("data-preview-loading", "");
 
   const preview = new Image();
   preview.alt = option.alt || option.title;
@@ -2708,31 +2718,35 @@ async function selectBackdropVariant(button) {
   try {
     await preview.decode();
   } catch {
-    if (backdropPreviewRequests.get(card) !== request || !card.isConnected) return;
-    backdropPreviewRequests.delete(card);
-    button.removeAttribute("data-preview-loading");
+    if (variantPreviewRequests.get(card) !== request || !card.isConnected) return;
+    variantPreviewRequests.delete(card);
+    control.removeAttribute("data-preview-loading");
+    if (addButton) {
+      addButton.disabled = false;
+      control.value = shown;
+    }
     const error = document.createElement("p");
     error.className = "hint";
     error.setAttribute("data-preview-error", "");
     error.setAttribute("role", "status");
-    error.textContent = "Фото не загрузилось. Нажмите на оттенок ещё раз.";
-    card.querySelector(".shade-list").after(error);
+    error.textContent = "Фото не загрузилось. Выберите вариант ещё раз.";
+    control.closest(".shade-list, .extra-model").after(error);
     return;
   }
 
-  if (backdropPreviewRequests.get(card) !== request || !card.isConnected) return;
-  backdropPreviewRequests.delete(card);
+  if (variantPreviewRequests.get(card) !== request || !card.isConnected) return;
+  variantPreviewRequests.delete(card);
   state.active[group.id] = option.id;
 
-  const focusedIndex = [...card.querySelectorAll("button")].indexOf(document.activeElement);
+  const focusedIndex = [...card.querySelectorAll("button, select")].indexOf(document.activeElement);
   const template = document.createElement("template");
-  template.innerHTML = groupedCard("presidiumBackdrops", group);
+  template.innerHTML = renderCard();
   const updated = template.content.firstElementChild;
   updated.querySelector("img").remove();
   card.replaceWith(updated);
   updated.querySelector(".card-visual").prepend(preview);
   if (focusedIndex >= 0) {
-    (updated.querySelectorAll("button")[focusedIndex] || updated.querySelector("[data-select]"))
+    (updated.querySelectorAll("button, select")[focusedIndex] || updated.querySelector("[data-select]"))
       ?.focus({ preventScroll: true });
   }
 }
@@ -2832,6 +2846,12 @@ document.addEventListener("toggle", event => {
 
 main.addEventListener("change", event => {
   const input = event.target;
+  if (input.dataset.servingModel) {
+    const group = servingModelGroups.get(input.dataset.servingModel);
+    const option = group?.variants.find(variant => variant.id === input.value);
+    void selectPreviewVariant(input, group, option, () => extraCard("tables", group));
+    return;
+  }
   if (input.dataset.venue !== undefined) {
     state.form.venue = input.value;
     for (const kind of ["layout", "presidium", "ceremony"]) delete state.form[kind];
