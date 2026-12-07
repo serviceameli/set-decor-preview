@@ -652,7 +652,7 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
   .palette-slot-name{min-height:0}
 }
 </style>
-  <script src="catalog.js?v=9190a220453a"></script>
+  <script src="catalog.js?v=266d5a600010"></script>
   <script src="guest-textile-pairs.local.js"></script>
   <script src="venues.local.js?v=layout-photos"></script>
   <script src="venue-sketches.local.js"></script>
@@ -1097,9 +1097,11 @@ guestPdfAssets.cloths = new Set([...catalogClothPdfAssets,
   ...[...catalogNapkinPdfPhotos.values()].filter(path => path.startsWith("assets/guest-textile/")),
 ]);
 const drapedPresidiumLinen = item => item.id.startsWith("presidium-linen-draped-");
+const pleatedPresidiumLinen = item => item.id.startsWith("presidium-linen-draped-pleated-");
 const presidiumLinenGroups = [
   { id: "presidium-linens-plain", title: "Скатерти президиума", variants: catalog.presidiumLinens.filter(item => !drapedPresidiumLinen(item)) },
-  { id: "presidium-linens-draped", title: "Скатерти с драпировкой", variants: catalog.presidiumLinens.filter(drapedPresidiumLinen) },
+  { id: "presidium-linens-draped", title: "Скатерти с драпировкой", variants: catalog.presidiumLinens.filter(item => drapedPresidiumLinen(item) && !pleatedPresidiumLinen(item)) },
+  { id: "presidium-linens-pleated", title: "Скатерть в складку", variants: catalog.presidiumLinens.filter(pleatedPresidiumLinen) },
 ];
 const rectangularLinens = catalog.presidiumLinens.filter(item => !drapedPresidiumLinen(item)).map(item => ({
   ...item,
