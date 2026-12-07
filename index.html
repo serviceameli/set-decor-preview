@@ -114,6 +114,9 @@ figcaption{margin-top:9px;font-size:10px;color:var(--muted)}
 .swatch[aria-pressed=true]{border-color:#788574;background:var(--sage)}
 .swatch[data-preview-loading]{border-color:#86795c;border-style:dashed}
 .swatch .dot{width:21px;height:21px}
+.stand-thumb{display:inline-block;position:relative;width:28px;height:28px;overflow:hidden;border:1px solid #d4d0c7;border-radius:50%;background:#fff;vertical-align:middle}
+.stand-thumb img{position:absolute;width:220%;height:220%;max-width:none;left:-60%;top:-115%;object-fit:contain}
+.shade-line .stand-thumb{margin-right:6px}
 .card .choices{display:grid;grid-template-columns:1fr;gap:1px}
 .card .choices .button{min-height:44px;padding:8px 9px}
 .card .choices .plain{min-height:43px;text-align:center}
@@ -641,7 +644,7 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 @media(max-width:365px){.step-bar{gap:2px}}
 
 </style>
-  <script src="catalog.js?v=a3943f231907"></script>
+  <script src="catalog.js?v=0aa53eaef193"></script>
   <script src="guest-textile-pairs.local.js"></script>
   <script src="venues.local.js?v=layout-photos"></script>
   <script src="venue-sketches.local.js"></script>
@@ -734,9 +737,70 @@ for (const [sku, id, colorLabel, color, hex, paletteGroup, group, imagePath] of 
   model.variants.push(option);
 }
 const glisseoIds = new Set(glisseoSpecs.map(([, id]) => id));
+const compositionGroupSpecs = [
+  {
+    "id": "duncan-colors",
+    "title": "Дункан",
+    "ids": [
+      "T18",
+      "T20",
+      "T19"
+    ],
+    "variantLabels": {
+      "T18": "Белый",
+      "T20": "Бело-жёлтый",
+      "T19": "Нежно-розовый"
+    },
+    "variantHexes": {
+      "T18": "#F5F5F0",
+      "T20": "#EBDC84",
+      "T19": "#E6B7BE"
+    }
+  },
+  {
+    "id": "sakura-stands",
+    "title": "Сакура",
+    "ids": [
+      "T13",
+      "T14",
+      "T16"
+    ],
+    "variantLabels": {
+      "T13": "Амон",
+      "T14": "Атлас",
+      "T16": "Исида"
+    },
+    "swatchMode": "stand"
+  },
+  {
+    "id": "eructo-colors",
+    "title": "Эрукто",
+    "ids": [
+      "T03",
+      "T04",
+      "T05"
+    ],
+    "variantLabels": {
+      "T03": "Белый",
+      "T04": "Дымчатый",
+      "T05": "Золотой"
+    },
+    "variantHexes": {
+      "T03": "#F2EFE7",
+      "T04": "#827D78",
+      "T05": "#C5A358"
+    }
+  }
+];
+const compositionGroups = compositionGroupSpecs.map(spec => ({
+  ...spec, variants: spec.ids.map(id => catalog.compositions.find(item => item.id === id)).filter(Boolean),
+}));
+const compositionGroupByVariant = new Map(compositionGroups.flatMap(group => group.ids.map(id => [id, group])));
 const compositionCards = catalog.compositions.flatMap(item => {
   if (item.id === "T22") return Object.values(glisseoGroups);
-  return glisseoIds.has(item.id) ? [] : [item];
+  if (glisseoIds.has(item.id)) return [];
+  const group = compositionGroupByVariant.get(item.id);
+  return group ? (group.ids[0] === item.id ? [group] : []) : [item];
 });
 catalog.tableTextilePairs = window.SET_DECOR_GUEST_TEXTILE_PAIRS || [];
 const tableRunners = new Map(Object.entries(window.SET_DECOR_TABLE_RUNNERS || {}).map(([key, item]) => [
@@ -1354,7 +1418,8 @@ function groupedCard(key, group) {
     || options.find(option => option.id === mainId) || options.find(option => option.id === alternateId)
     || orderByPalette(options)[0];
   const shadeSwatch = option => {
-    const primary = shades.get(option.color) || (option.hex ? { hex: option.hex } : null);
+    if (group.swatchMode === "stand") return `<span class="stand-thumb" aria-hidden="true"><img src="${attr(option.image)}" alt="" loading="lazy"></span>`;
+    const primary = group.variantHexes?.[option.id] ? { hex: group.variantHexes[option.id] } : shades.get(option.color) || (option.hex ? { hex: option.hex } : null);
     if (key === "presidiumBackdrops") {
       const colorIds = group.fixedSwatchColor ? [group.fixedSwatchColor, option.color] : option.colors || [];
       const [left, right] = colorIds.map(id =>
@@ -1365,7 +1430,7 @@ function groupedCard(key, group) {
     return dot(primary);
   };
   const swatchLabel = option => {
-    const color = option.colorLabel || shadeName(option.color);
+    const color = group.variantLabels?.[option.id] || option.colorLabel || shadeName(option.color);
     const fixed = group.fixedSwatchColor !== option.color && shadeName(group.fixedSwatchColor);
     return color && fixed ? fixed + " + " + color : color;
   };
