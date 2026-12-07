@@ -131,7 +131,7 @@ async function createPersonalPresentation({ jsPDF, selection, terms, tableclothO
   }
   function palette(colors, x, y, width) {
     const gap = 12;
-    const cell = Math.min(124, (width - gap * (colors.length - 1)) / colors.length);
+    const cell = Math.min(156, (width - gap * (colors.length - 1)) / colors.length);
     const radius = 9;
     const labelOffset = radius * 2 + 7;
     colors.forEach((color, i) => {
@@ -140,7 +140,9 @@ async function createPersonalPresentation({ jsPDF, selection, terms, tableclothO
       pdf.setDrawColor(rule);
       pdf.setLineWidth(0.3);
       pdf.circle(left + radius, y + radius, radius, "FD");
-      text(color.name, left + labelOffset, y + 12, 8, "Body", mid, cell - labelOffset);
+      const role = color.role || (i === 0 ? "Основной" : "Дополнительный");
+      text(role, left + labelOffset, y + 8, 8, "Display", mid);
+      fitted(color.name, left + labelOffset, y + 21, cell - labelOffset, 9, 2, "Body");
     });
   }
   const imageCache = new Map();
@@ -214,7 +216,7 @@ async function createPersonalPresentation({ jsPDF, selection, terms, tableclothO
   const remainingWishes = wishRows.slice(coverWishes.length);
   const wishHeight = coverWishes.length
     ? 40 + (coverWishes.length - 1) * wishSize * 1.4 + (remainingWishes.length ? 13 : 0) : 0;
-  const paletteHeight = selection.palette.length ? 44 : 0;
+  const paletteHeight = selection.palette.length ? 52 : 0;
   const titleEnd = page("Подборка оформления", selection.coupleNames?.trim() || "Ваше свадебное оформление", "", 2);
   const dateEnd = eventDate ? text(eventDate, M, titleEnd + 23, 15, "Display") : titleEnd;
   const venueY = dateEnd + 24;

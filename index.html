@@ -367,7 +367,9 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 .recap-choice-header .plain{flex:none;font-size:10px;white-space:nowrap}
 .recap-edit{display:inline-flex;align-items:center;gap:5px;width:fit-content;min-height:34px;font-size:11px;line-height:1.2}
 .recap-edit .brand-icon{flex:none;width:14px;height:14px}
-.recap-swatches{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px}
+.recap-swatches{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px}
+.recap-swatch-copy{display:grid;gap:2px;line-height:1.2}
+.recap-swatch-role{font-size:10px;color:var(--muted)}
 .wizard-layout:has(.recap-preview){grid-template-columns:minmax(0,1fr)}
 .recap-components{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:9px}
 .recap-choice{display:grid;justify-items:start;gap:5px;min-width:0;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--surface)}
@@ -1237,6 +1239,7 @@ const attr = escapeHtml;
 const shadeName = id => shades.get(id)?.label;
 const selected = key => (state.textileChoices[key] ? state.textileChoices[key][state.tableShape] : state.choices[key]) || [];
 const hasPalette = () => state.colors.length > 0;
+const paletteRole = index => index === 0 ? "Основной" : "Дополнительный";
 const paletteText = () => state.colors.map(shadeName).join(" + ") || "Пока не выбрана";
 const dot = (color, secondTone) => color ? `<span class="dot${secondTone ? " two-tone" : ""}"
   style="--tone:${attr(color.hex)}${secondTone ? ";--tone-end:" + attr(secondTone) : ""}" aria-hidden="true"></span>` : "";
@@ -1296,7 +1299,7 @@ function palette() {
   const label = name => name.split(" ").map(word => `<span class="palette-word">${escapeHtml(word)}</span>`).join(" ");
   const slots = Array.from({ length: paletteLimit }, (_, index) => {
     const color = shades.get(state.colors[index]);
-    const role = index === 0 ? "Основной" : "Дополнительный";
+    const role = paletteRole(index);
     const swatch = `<span class="palette-slot-swatch${color ? "" : " is-empty"}"${color ? ` style="--tone:${attr(color.hex)}"` : ""} aria-hidden="true">
       <span class="palette-index">${index + 1}</span>${color ? '<span class="palette-index palette-slot-remove">×</span>' : ""}
     </span>`;
@@ -1746,9 +1749,11 @@ function recapZone(key, title, step, parts) {
 function recapPalette() {
   return `<section class="recap-palette" aria-labelledby="part-recap-palette">
     <div class="recap-choice-header"><h2 id="part-recap-palette" tabindex="-1">Палитра</h2>${recapEdit("Палитра", stepIndex.palette)}</div>
-    ${state.colors.length ? `<div class="recap-swatches">${state.colors.map(id => {
+    ${state.colors.length ? `<div class="recap-swatches">${state.colors.map((id, index) => {
       const shade = shades.get(id);
-      return `<span class="palette-tag">${dot(shade)}${escapeHtml(shade.label)}</span>`;
+      return `<span class="palette-tag">${dot(shade)}<span class="recap-swatch-copy">
+        <span class="recap-swatch-role">${paletteRole(index)}</span><span>${escapeHtml(shade.label)}</span>
+      </span></span>`;
     }).join("")}</div>` : `<p class="hint">${escapeHtml(paletteText())}</p>`}
   </section>`;
 }
@@ -2523,7 +2528,9 @@ function snapshotProposal() {
     guests, tableCount, coupleNames: state.form.names?.trim(), weddingDate: state.form.date,
     venue: venueName(), venueViews, comment: state.form.comment?.trim(),
     tableShape: tableShapes[state.tableShape], zones, notes, textilePrint, otherEventDecor,
-    palette: state.colors.map(id => shades.get(id)).filter(Boolean).map(color => ({ hex: color.hex, name: color.label })),
+    palette: state.colors.map(id => shades.get(id)).filter(Boolean).map((color, index) => ({
+      hex: color.hex, name: color.label, role: paletteRole(index),
+    })),
   };
 }
 
@@ -2556,7 +2563,7 @@ function loadProposalDependencies() {
       loadPdfScript("vendor/jspdf.umd.min.js", haveJsPdf),
       loadPdfScript("pdf-inflate.local.js", () => typeof window.pako?.inflate === "function"),
       loadPdfScript("pdf-fonts.local.js", haveFonts),
-      loadPdfScript("pdf-selection.local.js?v=ceiling-sketches", () => Boolean(window.setDecorProposal?.createPersonalPresentation)),
+      loadPdfScript("pdf-selection.local.js?v=palette-roles", () => Boolean(window.setDecorProposal?.createPersonalPresentation)),
     ]).catch(error => { proposalDependencies = undefined; throw error; });
   }
   return proposalDependencies;
