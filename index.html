@@ -298,6 +298,7 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 .zone-part{padding-top:16px;margin-top:24px;border-top:1px solid var(--line)}
 .step-panel>.zone-part:first-child{margin-top:0}
 .zone-part h2{margin-bottom:7px;font-size:clamp(19px,2.35vw,29px);line-height:1.15}
+.attention-note{margin:0 0 8px;padding:8px 10px;border:1px solid #e5c7ca;border-radius:9px;background:#f7e9ea;color:#713a43;font-size:12px;line-height:1.45}
 .subsection{margin-top:24px;padding-top:14px}
 .subsection .card-grid,.subsection .field{margin-top:7px}
 .extras-section{padding:12px}
@@ -571,7 +572,7 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 .venue-sketches .card-grid{margin-top:8px}
 .venue-sketches .card-visual img{object-fit:contain}
 .venue-sketches .card-copy h3{overflow-wrap:anywhere}
-.venue-feedback{margin-block:5px 8px;color:#7b432e;font-weight:500}
+.venue-feedback{margin-block-start:5px;font-weight:500}
 [data-venue-note] textarea[aria-invalid="true"]{border-color:#7b432e}
 .venue-skip.button{min-height:40px;margin-bottom:7px;padding:5px 12px}
 .venue-skip.button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--paper)}
@@ -1553,7 +1554,8 @@ function zonePart(key, body, heading = "h2", title = sectionNames[key]) {
 function presidium() {
   return `${zonePart("presidiumBackdrops", groupedCollection("presidiumBackdrops"))}
     ${zonePart("presidiumLinens", collectionGrid(presidiumLinenGroups, group => groupedCard("presidiumLinens", group)))}
-    ${zonePart("presidiumFlorals", flatCollection("presidiumFlorals"))}
+    ${zonePart("presidiumFlorals", `<p class="attention-note"><strong>Раздел в процессе доработки.</strong> Цвета композиций подберём под палитру вашей свадьбы.</p>
+      ${flatCollection("presidiumFlorals")}`)}
     ${extras("presidium")}`;
 }
 
@@ -1842,7 +1844,7 @@ function ceremonySkipped() {
 }
 
 function venueFeedback(kind) {
-  return `<p class="hint venue-feedback" data-venue-feedback="${kind}" role="alert" hidden>${venuePrompts[kind]}</p>`;
+  return `<p class="attention-note venue-feedback" data-venue-feedback="${kind}" role="alert" hidden>${venuePrompts[kind]}</p>`;
 }
 
 function missingVenueChoice() {
