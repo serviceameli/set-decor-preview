@@ -662,10 +662,26 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
   .palette-slots{gap:8px}
   .palette-slot-swatch{height:40px}
 }
+
+.venue-photo-media{position:relative}
+.venue-photo-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;scroll-behavior:smooth}
+.venue-photo-track::-webkit-scrollbar{display:none}
+.venue-photo-track>.card-visual{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.venue-photo-arrow{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:30px;height:30px;padding:5px;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);box-shadow:0 1px 4px #0001}
+.venue-photo-arrow.prev{left:7px}
+.venue-photo-arrow.next{right:7px}
+.venue-photo-arrow.prev svg{transform:rotate(180deg)}
+.venue-photo-footer{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 11px;background:var(--surface);font-size:10px;color:var(--muted)}
+.venue-photo-dots{display:flex;gap:2px}
+.venue-photo-dot{display:grid;place-items:center;width:24px;height:24px;padding:7px;border:0;background:transparent}
+.venue-photo-dot::after{content:"";width:6px;height:6px;border:1px solid var(--green);border-radius:50%}
+.venue-photo-dot[aria-pressed=true]::after{background:var(--green)}
+@media(prefers-reduced-motion:reduce){.venue-photo-track{scroll-behavior:auto}}
+
 </style>
   <script src="catalog.js?v=6f8e64e8d122"></script>
   <script src="guest-textile-pairs.local.js"></script>
-  <script src="venues.local.js?v=35a52ecc157f"></script>
+  <script src="venues.local.js?v=df2664c097cc"></script>
   <script src="venue-sketches.local.js"></script>
   <script src="portfolio.local.js"></script>
   
@@ -1876,6 +1892,73 @@ function venueChoiceText(kind) {
   return [choice.title, description].filter(Boolean).join(". ");
 }
 
+
+const venuePhotoIndices = new Map();
+
+function venueCardMedia(option) {
+  const slides = option.photos;
+  if (!slides?.length) return `<button type="button" class="image-button card-visual" data-photo="${attr(option.id)}" aria-label="Увеличить: ${attr(option.title)}">
+    ${image(option, 'loading="lazy" decoding="async"')}
+    <span class="photo-open">${brandIcon("eye")}</span>
+  </button>`;
+  const active = Math.min(venuePhotoIndices.get(option.id) || 0, slides.length - 1);
+  return `<div class="venue-photo-carousel">
+    <div class="venue-photo-media">
+      <div class="venue-photo-track" data-venue-photo-track="${attr(option.id)}" role="region" aria-label="Фотографии: ${attr(option.title)}" tabindex="0">
+        ${slides.map((photo, index) => `<button type="button" class="image-button card-visual" data-photo="${attr(option.id)}" data-venue-photo-index="${index}" aria-label="Увеличить: ${attr(photo.label)} · ${attr(option.title)}">
+          ${image({ image: photo.preview || photo.image, alt: photo.label + " · " + option.title }, 'loading="lazy" decoding="async"')}
+          <span class="photo-open">${brandIcon("eye")}</span>
+        </button>`).join("")}
+      </div>
+      <button type="button" class="venue-photo-arrow prev" data-venue-photo-step="-1" aria-label="Предыдущее фото: ${attr(option.title)}">${brandIcon("right")}</button>
+      <button type="button" class="venue-photo-arrow next" data-venue-photo-step="1" aria-label="Следующее фото: ${attr(option.title)}">${brandIcon("right")}</button>
+    </div>
+    <div class="venue-photo-footer">
+      <span data-venue-photo-label>${escapeHtml(slides[active].label)}</span>
+      <div class="venue-photo-dots" role="group" aria-label="Перейти к фото: ${attr(option.title)}">
+        ${slides.map((photo, index) => `<button type="button" class="venue-photo-dot" data-venue-photo-slide="${index}" ${pressed(index === active)} aria-label="Фото ${index + 1}: ${attr(photo.label)}"></button>`).join("")}
+      </div>
+    </div>
+  </div>`;
+}
+
+function scrollVenuePhoto(track, index) {
+  if (!track?.clientWidth) return;
+  const count = track.children.length;
+  const next = (index + count) % count;
+  venuePhotoIndices.set(track.dataset.venuePhotoTrack, next);
+  track.scrollTo({ left: next * track.clientWidth });
+}
+
+function initVenuePhotoGalleries() {
+  main.querySelectorAll("[data-venue-photo-track]").forEach(track => {
+    const id = track.dataset.venuePhotoTrack;
+    const carousel = track.closest(".venue-photo-carousel");
+    const sync = () => {
+      if (!track.clientWidth) return;
+      const index = Math.round(track.scrollLeft / track.clientWidth);
+      venuePhotoIndices.set(id, index);
+      const current = track.children[index];
+      carousel.querySelector("[data-venue-photo-label]").textContent =
+        current?.querySelector("img")?.alt.split(" · ")[0] || "";
+      carousel.querySelectorAll("[data-venue-photo-slide]").forEach((button, i) =>
+        button.setAttribute("aria-pressed", String(i === index)));
+    };
+    track.addEventListener("scroll", sync, { passive: true });
+    track.addEventListener("keydown", event => {
+      if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+      event.preventDefault();
+      const current = Math.round(track.scrollLeft / track.clientWidth);
+      scrollVenuePhoto(track, current + (event.key === "ArrowRight" ? 1 : -1));
+    });
+    const remembered = venuePhotoIndices.get(id) || 0;
+    requestAnimationFrame(() => {
+      track.scrollTo({ left: remembered * track.clientWidth, behavior: "instant" });
+      sync();
+    });
+  });
+}
+
 function venueAssetCards(kind, placeholder) {
   const custom = customVenueChoices[kind];
   const options = venueOptions(kind).filter(option => option.image);
@@ -1894,10 +1977,7 @@ function venueAssetCards(kind, placeholder) {
         (capacity ? `${option.guests ? "До" : "Ориентир до"} ${capacity} гостей` : "Вместимость уточним"),
     ].filter(Boolean).join(" · ");
     return `<article class="card venue-card${active ? " selected" : ""}">
-      <button type="button" class="image-button card-visual" data-photo="${attr(option.id)}" aria-label="Увеличить: ${attr(option.title)}">
-        ${image(option, 'loading="lazy" decoding="async"')}
-        <span class="photo-open">${brandIcon("eye")}</span>
-      </button>
+      ${venueCardMedia(option)}
       <div class="card-copy">
         <h3>${escapeHtml(option.title)}</h3>
         ${info ? `<p>${escapeHtml(info)}</p>` : ""}
@@ -2229,6 +2309,7 @@ function render({ focusHeading = false, target = null, preservePosition = false 
   wizardHeaderObserver.disconnect();
   paletteCaptionObserver.disconnect();
   main.innerHTML = state.step < 0 ? home() : wizard();
+  initVenuePhotoGalleries();
   const paletteSlots = main.querySelector(".palette-slots");
   if (paletteSlots) {
     positionPaletteCaptions(paletteSlots);
@@ -2372,14 +2453,14 @@ function selectReserve(key, id, tableclothShape) {
   notify(id === alternate ? "Вариант на замену убран." : "На замену: " + items.get(id).title);
 }
 
-function renderPairGallery(item) {
+function renderPairGallery(item, initialPhoto = 0) {
   const gallery = document.querySelector("#pair-gallery");
   const slides = item.photos || (item.textile ? [
     { label: "Без раннера", name: item.title, image: item.image },
     { label: "С раннером", name: tableRunners.get(item.runnerId)?.name, image: item.runnerImage },
     ...item.textile,
   ] : []);
-  const first = item.textile && selectedPairRunner(item) ? 1 : 0;
+  const first = item.photos ? Math.max(0, Math.min(initialPhoto, slides.length - 1)) : item.textile && selectedPairRunner(item) ? 1 : 0;
   gallery.hidden = !slides.length;
   gallery.innerHTML = slides.length ? `<div class="pair-gallery-track" role="region" aria-label="${item.photos ? "Фотографии варианта" : "Варианты сервировки и отдельные позиции"}" tabindex="0">
     ${slides.map(part => `<figure>
@@ -2416,7 +2497,7 @@ document.querySelector("#image-dialog").addEventListener("keydown", event => {
   stepPortfolio(event.key === "ArrowRight" ? 1 : -1);
 });
 
-function showImage(id) {
+function showImage(id, photoIndex = 0) {
   const item = items.get(id) || photos.get(id) || [...tableRunners.values()].find(runner => runner.id === id);
   if (!item) return;
   const dialog = document.querySelector("#image-dialog");
@@ -2425,7 +2506,7 @@ function showImage(id) {
   if (img.hidden) img.removeAttribute("src");
   else img.src = item.full || item.image;
   img.alt = item.alt || item.title;
-  renderPairGallery(item);
+  renderPairGallery(item, photoIndex);
   activePortfolioIndex = portfolioIndices.get(id);
   portfolioNav.hidden = activePortfolioIndex === undefined;
   if (!portfolioNav.hidden) portfolioStatus.textContent = `${activePortfolioIndex + 1} / ${portfolio.length}`;
@@ -2845,6 +2926,12 @@ document.addEventListener("click", event => {
   const button = event.target.closest("button");
   if (!button) return;
   const data = button.dataset;
+  if (data.venuePhotoStep !== undefined || data.venuePhotoSlide !== undefined) {
+    const track = button.closest(".venue-photo-carousel")?.querySelector("[data-venue-photo-track]");
+    const current = track?.clientWidth ? Math.round(track.scrollLeft / track.clientWidth) : 0;
+    scrollVenuePhoto(track, data.venuePhotoSlide !== undefined ? Number(data.venuePhotoSlide) : current + Number(data.venuePhotoStep));
+    return;
+  }
   if (data.portfolioStep && !portfolioNav.hidden) stepPortfolio(Number(data.portfolioStep));
   if (data.countStep) {
     const input = button.closest(".venue-count").querySelector("input");
@@ -2915,7 +3002,7 @@ document.addEventListener("click", event => {
     save();
     render({ target: { extra: data.extra, key: data.key } });
   }
-  if (data.photo) showImage(data.photo);
+  if (data.photo) showImage(data.photo, Number(data.venuePhotoIndex) || 0);
   if (data.download !== undefined) void download();
 });
 
