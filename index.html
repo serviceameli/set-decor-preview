@@ -663,7 +663,7 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
   .palette-slot-swatch{height:40px}
 }
 </style>
-  <script src="catalog.js?v=e20616de0825"></script>
+  <script src="catalog.js?v=aafe871c37d0"></script>
   <script src="guest-textile-pairs.local.js"></script>
   <script src="venues.local.js?v=layout-photos"></script>
   <script src="venue-sketches.local.js"></script>
@@ -2374,14 +2374,14 @@ function selectReserve(key, id, tableclothShape) {
 
 function renderPairGallery(item) {
   const gallery = document.querySelector("#pair-gallery");
-  const slides = item.textile ? [
+  const slides = item.photos || (item.textile ? [
     { label: "Без раннера", name: item.title, image: item.image },
     { label: "С раннером", name: tableRunners.get(item.runnerId)?.name, image: item.runnerImage },
     ...item.textile,
-  ] : [];
-  const first = selectedPairRunner(item) ? 1 : 0;
+  ] : []);
+  const first = item.textile && selectedPairRunner(item) ? 1 : 0;
   gallery.hidden = !slides.length;
-  gallery.innerHTML = slides.length ? `<div class="pair-gallery-track" role="region" aria-label="Варианты сервировки и отдельные позиции" tabindex="0">
+  gallery.innerHTML = slides.length ? `<div class="pair-gallery-track" role="region" aria-label="${item.photos ? "Фотографии варианта" : "Варианты сервировки и отдельные позиции"}" tabindex="0">
     ${slides.map(part => `<figure>
       ${image({ image: part.image, alt: part.label + " · " + part.name }, 'loading="lazy" decoding="async"')}
       <figcaption>${escapeHtml(part.label)} · ${escapeHtml(part.name)}${part.detail ? " · фрагмент фотозаготовки" : ""}</figcaption>
@@ -2421,7 +2421,7 @@ function showImage(id) {
   if (!item) return;
   const dialog = document.querySelector("#image-dialog");
   const img = document.querySelector("#dialog-image");
-  img.hidden = Boolean(item.textile);
+  img.hidden = Boolean(item.textile || item.photos?.length);
   if (img.hidden) img.removeAttribute("src");
   else img.src = item.full || item.image;
   img.alt = item.alt || item.title;
