@@ -179,7 +179,8 @@ window.SET_DECOR_VENUE_ASSETS = {
       {
         "id": "05-layout-02",
         "title": "Четыре круглых и президиум",
-        "image": "assets/venues/05/layout-02.svg",
+        "image": "assets/venues/layout-3d/05-layout-02-image-6c764f67efb3.webp",
+        "full": "assets/venues/layout-3d/05-layout-02-full-9849504174d8.webp",
         "alt": "Четыре круглых и президиум",
         "shape": "round",
         "tables": 4
@@ -226,7 +227,8 @@ window.SET_DECOR_VENUE_ASSETS = {
       {
         "id": "06-layout-03",
         "title": "Пять круглых в двух рядах",
-        "image": "assets/venues/06/layout-03.svg",
+        "image": "assets/venues/layout-3d/06-layout-03-image-bf542fa79025.webp",
+        "full": "assets/venues/layout-3d/06-layout-03-full-f8af5bafcebc.webp",
         "alt": "Пять круглых в двух рядах",
         "shape": "round",
         "tables": 5,
@@ -244,7 +246,8 @@ window.SET_DECOR_VENUE_ASSETS = {
       {
         "id": "06-layout-05",
         "title": "Четыре круглых · президиум в углу",
-        "image": "assets/venues/06/layout-05.svg",
+        "image": "assets/venues/layout-3d/06-layout-05-image-116f80e96ee9.webp",
+        "full": "assets/venues/layout-3d/06-layout-05-full-3692c49a4570.webp",
         "alt": "Четыре круглых · президиум в углу",
         "shape": "round",
         "tables": 4,
@@ -253,7 +256,8 @@ window.SET_DECOR_VENUE_ASSETS = {
       {
         "id": "06-layout-06",
         "title": "Пять круглых · свободная зона слева",
-        "image": "assets/venues/06/layout-06.svg",
+        "image": "assets/venues/layout-3d/06-layout-06-image-e7a550edcdf7.webp",
+        "full": "assets/venues/layout-3d/06-layout-06-full-4f891fc9a4a6.webp",
         "alt": "Пять круглых · свободная зона слева",
         "shape": "round",
         "tables": 5,
@@ -303,7 +307,8 @@ window.SET_DECOR_VENUE_ASSETS = {
       {
         "id": "06-layout-12",
         "title": "Три круга и длинная змейка · 50-2",
-        "image": "assets/venues/06/layout-12.svg",
+        "image": "assets/venues/layout-3d/06-layout-12-image-63c8406d1975.webp",
+        "full": "assets/venues/layout-3d/06-layout-12-full-f3060ebd4263.webp",
         "alt": "Три круга и длинная змейка · 50-2",
         "tables": 4,
         "guests": 50
@@ -319,7 +324,8 @@ window.SET_DECOR_VENUE_ASSETS = {
       {
         "id": "06-layout-14",
         "title": "Единая П-образная змейка · 60-1",
-        "image": "assets/venues/06/layout-14.svg",
+        "image": "assets/venues/layout-3d/06-layout-14-image-d85436c01a60.webp",
+        "full": "assets/venues/layout-3d/06-layout-14-full-3b68eeacdb10.webp",
         "alt": "Единая П-образная змейка · 60-1",
         "shape": "snake",
         "tables": 1,
@@ -456,7 +462,8 @@ window.SET_DECOR_VENUE_ASSETS = {
       {
         "id": "08-layout-02",
         "title": "Круглые · президиум у длинной стены",
-        "image": "assets/venues/08/layout-02.svg",
+        "image": "assets/venues/layout-3d/08-layout-02-image-07bc732d08ff.webp",
+        "full": "assets/venues/layout-3d/08-layout-02-full-f725133a9228.webp",
         "alt": "Круглые · президиум у длинной стены",
         "shape": "round",
         "tables": 4
@@ -582,7 +589,8 @@ window.SET_DECOR_VENUE_ASSETS = {
       {
         "id": "11-layout-01",
         "title": "Четыре круглых · президиум по центру",
-        "image": "assets/venues/11/layout-01.svg",
+        "image": "assets/venues/layout-3d/11-layout-01-image-70c8fd0254c1.webp",
+        "full": "assets/venues/layout-3d/11-layout-01-full-e9dad6645f24.webp",
         "alt": "Четыре круглых · президиум по центру",
         "shape": "round",
         "tables": 4
@@ -590,7 +598,8 @@ window.SET_DECOR_VENUE_ASSETS = {
       {
         "id": "11-layout-02",
         "title": "Шесть круглых · президиум по центру",
-        "image": "assets/venues/11/layout-02.svg",
+        "image": "assets/venues/layout-3d/11-layout-02-image-9b3cad6d0f18.webp",
+        "full": "assets/venues/layout-3d/11-layout-02-full-4cbb45aa9baa.webp",
         "alt": "Шесть круглых · президиум по центру",
         "shape": "round",
         "tables": 6
@@ -598,7 +607,8 @@ window.SET_DECOR_VENUE_ASSETS = {
       {
         "id": "11-layout-03",
         "title": "Две отдельные змейки и президиум",
-        "image": "assets/venues/11/layout-03.svg",
+        "image": "assets/venues/layout-3d/11-layout-03-image-c1db022a7ce4.webp",
+        "full": "assets/venues/layout-3d/11-layout-03-full-c43e5d3448c7.webp",
         "alt": "Две отдельные змейки и президиум",
         "shape": "snake",
         "tables": 2
@@ -606,21 +616,24 @@ window.SET_DECOR_VENUE_ASSETS = {
       {
         "id": "11-layout-04",
         "title": "Змейка и одно кольцо",
-        "image": "assets/venues/11/layout-04.svg",
+        "image": "assets/venues/layout-3d/11-layout-04-image-f1249316fce9.webp",
+        "full": "assets/venues/layout-3d/11-layout-04-full-64e57b9baf24.webp",
         "alt": "Змейка и одно кольцо",
         "tables": 2
       },
       {
         "id": "11-layout-05",
         "title": "Змейка, кольцо и круглый стол",
-        "image": "assets/venues/11/layout-05.svg",
+        "image": "assets/venues/layout-3d/11-layout-05-image-921033b60dab.webp",
+        "full": "assets/venues/layout-3d/11-layout-05-full-6383dbcbc1c1.webp",
         "alt": "Змейка, кольцо и круглый стол",
         "tables": 3
       },
       {
         "id": "11-layout-06",
         "title": "Две змейки вместе с поперечной частью",
-        "image": "assets/venues/11/layout-06.svg",
+        "image": "assets/venues/layout-3d/11-layout-06-image-0f0d7c98175b.webp",
+        "full": "assets/venues/layout-3d/11-layout-06-full-19fe7fc2aa6f.webp",
         "alt": "Две змейки вместе с поперечной частью",
         "shape": "snake",
         "tables": 1
@@ -636,7 +649,8 @@ window.SET_DECOR_VENUE_ASSETS = {
       {
         "id": "11-layout-08",
         "title": "Два кольца и президиум",
-        "image": "assets/venues/11/layout-08.svg",
+        "image": "assets/venues/layout-3d/11-layout-08-image-532d32bda48d.webp",
+        "full": "assets/venues/layout-3d/11-layout-08-full-7838ad0f42a5.webp",
         "alt": "Два кольца и президиум",
         "shape": "snake",
         "tables": 2
@@ -644,21 +658,24 @@ window.SET_DECOR_VENUE_ASSETS = {
       {
         "id": "11-layout-09",
         "title": "Кольцо и два круглых",
-        "image": "assets/venues/11/layout-09.svg",
+        "image": "assets/venues/layout-3d/11-layout-09-image-6aadb6b174a8.webp",
+        "full": "assets/venues/layout-3d/11-layout-09-full-6217bea7984f.webp",
         "alt": "Кольцо и два круглых",
         "tables": 3
       },
       {
         "id": "11-layout-10",
         "title": "Кольцо и три круглых",
-        "image": "assets/venues/11/layout-10.svg",
+        "image": "assets/venues/layout-3d/11-layout-10-image-7fed2a80d431.webp",
+        "full": "assets/venues/layout-3d/11-layout-10-full-77c00e4cefa3.webp",
         "alt": "Кольцо и три круглых",
         "tables": 4
       },
       {
         "id": "11-layout-11",
         "title": "Кольцо в центре и четыре круглых",
-        "image": "assets/venues/11/layout-11.svg",
+        "image": "assets/venues/layout-3d/11-layout-11-image-dc75ce01a1cd.webp",
+        "full": "assets/venues/layout-3d/11-layout-11-full-e9b8e9ea654d.webp",
         "alt": "Кольцо в центре и четыре круглых",
         "tables": 5
       }
@@ -701,7 +718,8 @@ window.SET_DECOR_VENUE_ASSETS = {
       {
         "id": "12-layout-02",
         "title": "Пять круглых · президиум у камина",
-        "image": "assets/venues/12/layout-02.svg",
+        "image": "assets/venues/layout-3d/12-layout-02-image-2197f0bb9aaa.webp",
+        "full": "assets/venues/layout-3d/12-layout-02-full-eba7a002ced2.webp",
         "alt": "Пять круглых · президиум у камина",
         "shape": "round",
         "tables": 5
@@ -709,7 +727,8 @@ window.SET_DECOR_VENUE_ASSETS = {
       {
         "id": "12-layout-03",
         "title": "Единая открытая подкова",
-        "image": "assets/venues/12/layout-03.svg",
+        "image": "assets/venues/layout-3d/12-layout-03-image-0ba30019a6e0.webp",
+        "full": "assets/venues/layout-3d/12-layout-03-full-906d2b24d0ed.webp",
         "alt": "Единая открытая подкова",
         "shape": "snake",
         "tables": 1
@@ -717,7 +736,8 @@ window.SET_DECOR_VENUE_ASSETS = {
       {
         "id": "12-layout-04",
         "title": "Два полукруга и отдельный президиум",
-        "image": "assets/venues/12/layout-04.svg",
+        "image": "assets/venues/layout-3d/12-layout-04-image-00011a07cd3d.webp",
+        "full": "assets/venues/layout-3d/12-layout-04-full-d0f8a937bf7d.webp",
         "alt": "Два полукруга и отдельный президиум",
         "shape": "snake",
         "tables": 2
@@ -725,7 +745,8 @@ window.SET_DECOR_VENUE_ASSETS = {
       {
         "id": "12-layout-05",
         "title": "Два полукруга с разрывом",
-        "image": "assets/venues/12/layout-05.svg",
+        "image": "assets/venues/layout-3d/12-layout-05-image-a2a59a91dd60.webp",
+        "full": "assets/venues/layout-3d/12-layout-05-full-2a3155971482.webp",
         "alt": "Два полукруга с разрывом",
         "shape": "snake",
         "tables": 2
