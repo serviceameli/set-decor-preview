@@ -1113,26 +1113,37 @@ const presidiumLinenGroups = [
   { id: "presidium-linens-draped", title: "Скатерти с драпировкой", variants: catalog.presidiumLinens.filter(item => drapedPresidiumLinen(item) && !pleatedPresidiumLinen(item)) },
   { id: "presidium-linens-pleated", title: "Скатерть в складку", variants: catalog.presidiumLinens.filter(pleatedPresidiumLinen) },
 ];
-const rectangularLinens = catalog.presidiumLinens.filter(item => !drapedPresidiumLinen(item)).map(item => ({
-  ...item,
-  id: item.id.replace("presidium-linen-", "guest-linen-"),
-  material: textileMaterial(item, "presidiumLinens"),
-}));
-rectangularLinens.push({
-  id: "guest-linen-6290",
-  title: "Пломбир",
-  description: "Прямоугольная скатерть «Альфа+».",
-  material: "Габардин",
-  colors: [],
-  image: "assets/presidium/linens/guest-linen-6290-6237147b507a.webp",
-  alt: "Прямоугольная скатерть «Альфа+» Пломбир",
-  sourceUrl: "https://catalog.ameli-rental.ru/catalog/prjamougolnye-skaterti-ybl-hyk-brm/6290",
+const guestRectangularLinenPhotos = {
+  "presidium-linen-6548": "presidium-linen-6548-431a13bc7825.webp",
+  "presidium-linen-27618": "presidium-linen-27618-e8a14d02824d.webp",
+  "presidium-linen-27734": "presidium-linen-27734-ff926ef59286.webp",
+  "presidium-linen-5842": "presidium-linen-5842-d3b7966a2960.webp",
+  "presidium-linen-9982": "presidium-linen-9982-b046a60cd680.webp",
+  "presidium-linen-2852": "presidium-linen-2852-ea1ead712b86.webp",
+  "presidium-linen-27620": "presidium-linen-27620-0be8c25587c2.webp",
+  "presidium-linen-6636": "presidium-linen-6636-8817cdd41f83.webp",
+  "presidium-linen-6543": "presidium-linen-6543-d8d0974bd610.webp",
+  "presidium-linen-3623": "presidium-linen-3623-7a4197e4e405.webp",
+  "presidium-linen-6619": "presidium-linen-6619-fff5a6a1d0d4.webp",
+  "presidium-linen-2879": "presidium-linen-2879-dbc4f76c42f9.webp",
+  "presidium-linen-29152": "presidium-linen-29152-377f222a8651.webp",
+  "presidium-linen-6267": "presidium-linen-6267-c7d5acd17a61.webp",
+};
+const rectangularLinens = catalog.presidiumLinens.flatMap(item => {
+  const photo = guestRectangularLinenPhotos[item.id];
+  if (!photo) return [];
+  return [{
+    ...item,
+    id: item.id.replace("presidium-linen-", "guest-linen-"),
+    image: `assets/presidium/linens/${photo}`,
+    material: textileMaterial(item, "presidiumLinens"),
+    visualization: false,
+  }];
 });
-const snakeLinenIds = new Set(["guest-linen-6548", "guest-linen-6290"]);
 const tableLinensByShape = {
   round: catalog.tablecloths,
   rectangle: rectangularLinens,
-  snake: rectangularLinens.filter(item => snakeLinenIds.has(item.id)),
+  snake: rectangularLinens.filter(item => item.id === "guest-linen-6548"),
 };
 const allGuestLinens = [...tableLinensByShape.round, ...tableLinensByShape.rectangle];
 const allItems = [
