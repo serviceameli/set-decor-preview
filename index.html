@@ -369,6 +369,7 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 .recap-edit{display:inline-flex;align-items:center;gap:5px;width:fit-content;min-height:34px;font-size:11px;line-height:1.2}
 .recap-edit .brand-icon{flex:none;width:14px;height:14px}
 .recap-swatches{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px}
+.recap-swatches .dot{width:clamp(24px,2.5vw,32px);height:clamp(24px,2.5vw,32px)}
 .recap-swatch-copy{display:grid;gap:2px;line-height:1.2}
 .recap-swatch-role{font-size:10px;color:var(--muted)}
 .wizard-layout:has(.recap-preview){grid-template-columns:minmax(0,1fr)}
@@ -988,19 +989,19 @@ const venuePrompts = {
 };
 const textilePrintBackdrops = [
   {
-    id: "textile-print-1", title: "Оливковый задник с надписью",
+    id: "textile-print-1", title: "Пример печати на полотне",
     image: "assets/textile-print-backdrop-olive.webp",
     full: "assets/print-full/backdrop-1.png",
     alt: "Молочные драпировки с оливковым полотном и вертикальной надписью «Вместе навсегда»",
   },
   {
-    id: "textile-print-2", title: "Розовый задник с именами и датой",
+    id: "textile-print-2", title: "Текст на ткани",
     image: "assets/textile-print-backdrop-rose.webp",
     full: "assets/print-full/backdrop-2.png",
     alt: "Розовое полотно со шлейфом на бордовом заднике с примером печати имён и даты",
   },
   {
-    id: "textile-print-3", title: "Голубой задник «Место любви»",
+    id: "textile-print-3", title: "Пример печати на полотне",
     image: "assets/textile-print-backdrop-blue-plain.webp",
     full: "assets/print-full/backdrop-3.png",
     alt: "Голубые драпировки с кистями и однотонное светлое полотно с надписью «Место любви»",
@@ -1985,8 +1986,8 @@ function recapEventDecor(parts) {
   }).join("");
 }
 
-function eventDecorPhoto(option) {
-  return `<button type="button" class="image-button card-visual" data-photo="${attr(option.id)}" aria-label="Увеличить: ${attr(option.title)}">
+function eventDecorPhoto(option, label = option.title) {
+  return `<button type="button" class="image-button card-visual" data-photo="${attr(option.id)}" aria-label="Увеличить: ${attr(label)}">
     ${image(option, 'loading="lazy" decoding="async"')}
     <span class="photo-open">${brandIcon("eye")}</span>
   </button>`;
@@ -2003,7 +2004,7 @@ function eventDecorScreen() {
     const controls = part.options.map(option => {
       const active = state.eventDecor.includes(option.id);
       if (!hasPhotos) return `<button type="button" class="button secondary" data-event-decor="${option.id}" ${pressed(active)}>${escapeHtml(option.title)}</button>`;
-      const media = isPrint ? eventDecorPhoto(option) : `<div${option.examples ? ' class="event-ceiling-examples"' : ""}>
+      const media = isPrint ? eventDecorPhoto(option, option.alt) : `<div${option.examples ? ' class="event-ceiling-examples"' : ""}>
         ${(option.examples || [option]).map(example => `<figure>
           ${eventDecorPhoto(example)}
           <figcaption>${escapeHtml(example.caption || example.title)}</figcaption>
@@ -2013,7 +2014,7 @@ function eventDecorScreen() {
         ${media}
         <div class="card-copy event-decor-options">
           <h3>${escapeHtml(option.title)}</h3>
-          <button type="button" class="button secondary" data-event-decor="${option.id}" ${pressed(active)} aria-label="Выбрать: ${attr(option.title)}">
+          <button type="button" class="button secondary" data-event-decor="${option.id}" ${pressed(active)} aria-label="Выбрать: ${attr(isPrint ? option.alt : option.title)}">
             ${active ? "Выбрано" : "Выбрать"}
           </button>
         </div>
