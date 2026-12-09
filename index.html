@@ -679,7 +679,7 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 @media(prefers-reduced-motion:reduce){.venue-photo-track{scroll-behavior:auto}}
 
 </style>
-  <script src="catalog.js?v=3e7efd39c81d"></script>
+  <script src="catalog.js?v=28a6f516976f"></script>
   <script src="guest-textile-pairs.local.js"></script>
   <script src="venues.local.js?v=df2664c097cc"></script>
   <script src="venue-sketches.local.js"></script>
@@ -1485,7 +1485,7 @@ function groupedCard(key, group) {
   const shadeSwatch = option => {
     if (group.swatchMode === "stand") return `<span class="stand-thumb" aria-hidden="true"><img src="${attr(option.image)}" alt="" loading="lazy"></span>`;
     const primary = group.variantHexes?.[option.id] ? { hex: group.variantHexes[option.id] } : shades.get(option.color) || (option.hex ? { hex: option.hex } : null);
-    if (key === "presidiumBackdrops") {
+    if (key === "presidiumBackdrops" || group.id === "ceremony-bryce") {
       const colorIds = group.fixedSwatchColor ? [group.fixedSwatchColor, option.color] : option.colors || [];
       const [left, right] = colorIds.map(id =>
         shades.get(id)?.hex || (id === option.color && option.hex) || backdropSwatchHexes[id]
