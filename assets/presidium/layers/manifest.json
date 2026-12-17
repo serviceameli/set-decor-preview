@@ -2668,6 +2668,17 @@
           }
         }
       }
+    },
+    "presidium-floral-26852": {
+      "role": "floral",
+      "views": {
+        "default": {
+          "layers": {
+            "floorFlowersShadow": "f951310b55bb09c6938b36922bad8896a6d9ae5df74635254ce705dafd2245ba.png",
+            "floorFlowers": "f75f6c450e74861a9b57c9a002d518d9290b3fb738bf89ae74a9b5dcaca41e74.png"
+          }
+        }
+      }
     }
   }
 }
