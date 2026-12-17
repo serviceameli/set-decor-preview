@@ -1201,7 +1201,7 @@ const allItems = [
 ];
 const items = new Map(allItems.map(item => [item.id, item]));
 const drapeGroups = new Map(catalog.extras.presidium
-  .filter(group => group.defaultDrapeSide && group.variants.every(variant =>
+  .filter(group => group.id !== "presidium-drape" && group.defaultDrapeSide && group.variants.every(variant =>
     variant.drapeImages?.left && variant.drapeImages?.right))
   .map(group => [group.id, group]));
 const drapeGroupByVariant = new Map([...drapeGroups.values()].flatMap(group =>
