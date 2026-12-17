@@ -110,6 +110,13 @@ async function validate(manifest, catalog, findFile, publishedFiles) {
     for (const [side, view] of Object.entries(entry.views)) {
       collectSlots(view?.layers, entry.role, required);
       if (view.linenLayout !== undefined && !/^[a-z0-9-]+$/.test(view.linenLayout)) throw Error(`Недопустимая посадка скатерти: ${id}`);
+      const additional = view.additionalLinenLayouts;
+      if (additional !== undefined && (entry.role !== "extra" || !view.linenLayout ||
+          !Array.isArray(additional) || !additional.length ||
+          additional.some(layout => typeof layout !== "string" || !/^[a-z0-9-]+$/.test(layout) || layout === view.linenLayout) ||
+          new Set(additional).size !== additional.length)) {
+        throw Error(`Проверьте дополнительные формы скатерти: ${id}`);
+      }
       if (hasSides && publishedFiles && !publishedFiles.has(catalogueItem.item.drapeImages[side])) {
         throw Error(`Фото выбранной стороны не входит в сборку: ${id}`);
       }

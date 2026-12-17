@@ -420,7 +420,11 @@
             "extra": "cdb650545dfdf248c1f698cb6030eb1a7dcb2deda4277f651b83b1eaf18c0516.webp"
           },
           "linenLayout": "plain",
-          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png"
+          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png",
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ]
         }
       }
     },
@@ -434,7 +438,11 @@
             "extra": "4f0e55a87561e957606db9181f94f629e45d1038b5644facb33bba04c3c35b0d.webp"
           },
           "linenLayout": "plain",
-          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png"
+          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png",
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ]
         }
       }
     },
@@ -448,7 +456,11 @@
             "extra": "3edd60f8bc449198873df24eaf32e0cb4064790648557089409aecd107e3161e.webp"
           },
           "linenLayout": "plain",
-          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png"
+          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png",
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ]
         }
       }
     },
@@ -462,7 +474,11 @@
             "extra": "b6b64a750e61d2aecd3c735600f5f5ec5b7c7b234733b095e3e498e9f3024247.webp"
           },
           "linenLayout": "plain",
-          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png"
+          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png",
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ]
         }
       }
     },
@@ -476,7 +492,11 @@
             "extra": "b1049f3d0554a8ee7c5a1d1766a604e07e1361644089cb1b10e777b5ef01bb0b.webp"
           },
           "linenLayout": "plain",
-          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png"
+          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png",
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ]
         }
       }
     },
@@ -490,7 +510,11 @@
             "extra": "50d2ee83fcc284017a94393a5c60dda2af638d9f85428d7717afb959b38ae3b6.webp"
           },
           "linenLayout": "plain",
-          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png"
+          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png",
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ]
         }
       }
     },
@@ -504,7 +528,11 @@
             "extra": "0d527491f963c8d73266822a8173629cb90a6476acc7f77240602a30d6af7ca1.webp"
           },
           "linenLayout": "plain",
-          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png"
+          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png",
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ]
         }
       }
     },
@@ -518,7 +546,11 @@
             "extra": "d1888aa40c6bb39ac3bfb91b95cecb99a5a2bb61079adf455b7bf04404c3d194.webp"
           },
           "linenLayout": "plain",
-          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png"
+          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png",
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ]
         }
       }
     },
@@ -532,7 +564,11 @@
             "extra": "466d5a4abebea26d5bcea448d6bd6e3fe772a3e1f534cb2dc4ce8dc83371cc61.webp"
           },
           "linenLayout": "plain",
-          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png"
+          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png",
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ]
         }
       }
     },
@@ -546,7 +582,11 @@
             "extra": "be35dcf05c0d309036ef14759e4c0e5e5d12f879b0e66c6b4f896243c1ab2a73.webp"
           },
           "linenLayout": "plain",
-          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png"
+          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png",
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ]
         }
       }
     },
@@ -768,7 +808,11 @@
             "extraEdgeShadow": "4897ce7c8115294c8be173b43a689f5fbba301967d1b037e76f1ef9f29d05eb8.webp",
             "extra": "20038c5b305d21180577dcfd1cd6643095ce8d6451f576f8d8608edcc86fbecd.webp"
           },
-          "linenLayout": "plain"
+          "linenLayout": "plain",
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ]
         }
       }
     },
@@ -781,7 +825,11 @@
             "extraEdgeShadow": "4897ce7c8115294c8be173b43a689f5fbba301967d1b037e76f1ef9f29d05eb8.webp",
             "extra": "cffb10578014844cba8ac00fa8ca8df5c54a069cb7d4118d6a25a954d9ae0631.webp"
           },
-          "linenLayout": "plain"
+          "linenLayout": "plain",
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ]
         }
       }
     },
@@ -794,7 +842,11 @@
             "extraEdgeShadow": "4897ce7c8115294c8be173b43a689f5fbba301967d1b037e76f1ef9f29d05eb8.webp",
             "extra": "e89586aa642390414a7c86e86cf048633f91dac5ea7cac3fe6218f4f35761015.webp"
           },
-          "linenLayout": "plain"
+          "linenLayout": "plain",
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ]
         }
       }
     },
@@ -807,7 +859,11 @@
             "extraEdgeShadow": "4897ce7c8115294c8be173b43a689f5fbba301967d1b037e76f1ef9f29d05eb8.webp",
             "extra": "22530808f5bbef9b1ca625ca5a241ef9af434e45baa16f15ceff7934152d816b.webp"
           },
-          "linenLayout": "plain"
+          "linenLayout": "plain",
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ]
         }
       }
     },
@@ -820,7 +876,11 @@
             "extraEdgeShadow": "4897ce7c8115294c8be173b43a689f5fbba301967d1b037e76f1ef9f29d05eb8.webp",
             "extra": "39c8d360d703369bd60feb6cd4d65e59b861b044e25c2c42024171007a656a6a.webp"
           },
-          "linenLayout": "plain"
+          "linenLayout": "plain",
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ]
         }
       }
     },
@@ -2802,6 +2862,30 @@
         "default": {
           "layers": {
             "backdrop": "a2c0bd8839880e503cfe36deddd1192bbdd8d1731a3feb70140c4a816826a27d.png"
+          }
+        }
+      }
+    },
+    "presidium-linen-aqua": {
+      "role": "linen",
+      "views": {
+        "default": {
+          "linenLayout": "plain",
+          "layers": {
+            "linenShadow": "6096e495b8a7bcd27c30f40193ac9d4e7dba60d978008a2ba3edaad1c71e5fa1.webp",
+            "linen": "1cbd2064873a10794f38ed178b65b67f0bfda9b6003bf6420cb28980efbc93d8.png"
+          }
+        }
+      }
+    },
+    "presidium-linen-draped-aqua": {
+      "role": "linen",
+      "views": {
+        "default": {
+          "linenLayout": "monochrome-draped",
+          "layers": {
+            "linenShadow": "43a2382b16a18c476a887f0a661a2894903e1565a5c39a4ee86153b9d601a8b1.png",
+            "linen": "eaed72c2b0c090fcba1a5570c257fbae31e21d7718fadcc09880607b5e882856.png"
           }
         }
       }

@@ -43,10 +43,14 @@
       ...(floral ? [{ item: floral, view: view(floral, "floral") }] : []),
     ];
     const overlays = [];
+    const unsupported = [];
     for (const candidate of candidates) {
       const { view: placement, item } = candidate;
-      if (!table || !placement || (placement.linenLayout && placement.linenLayout !== table.linenLayout)) {
+      if (!table || !placement) {
         unavailable.push(item.title);
+      } else if (placement.linenLayout && placement.linenLayout !== table.linenLayout &&
+          !placement.additionalLinenLayouts?.includes(table.linenLayout)) {
+        unsupported.push(item.title);
       } else {
         overlays.push(candidate);
       }
@@ -54,6 +58,7 @@
 
     const reason = [
       unavailable.length ? "В примерке пока отсутствует: " + unavailable.join(", ") + "." : "",
+      unsupported.length ? "Для выбранной формы скатерти пока нет слоя: " + unsupported.join(", ") + "." : "",
       !cloth && table ? (linen ? "На сцене показан базовый стол." : "Базовый стол. Выберите скатерть.") : "",
       !backdrop ? "Выберите задник." : "",
     ].filter(Boolean).join(" ");
@@ -63,9 +68,9 @@
       back?.layers, table?.layers, ...overlays.map(entry => entry.view.layers)].filter(Boolean);
     const layers = order.flatMap(slot => stages.flatMap(stage => stage[slot] ? [{ slot, file: stage[slot] }] : []));
     return {
-      layers, mask: overlays.find(entry => entry.view.maskLinen)?.view.maskLinen,
+      layers, mask: overlays.find(({ view }) => view.maskLinen && view.linenLayout === table.linenLayout)?.view.maskLinen,
       parts: [back && backdrop.title, cloth && linen.title, ...overlays.map(entry => entry.item.title)].filter(Boolean),
-      complete: Boolean(back && cloth && !unavailable.length),
+      complete: Boolean(back && cloth && !unavailable.length && !unsupported.length),
       reason,
     };
   }
