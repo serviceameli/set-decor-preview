@@ -601,6 +601,19 @@
           },
           "linenLayout": "plain",
           "maskLinen": "7971f9eea91493720d336bb2898a8660fc8b26694219bae1d64ef026b4eabf15.png"
+        },
+        "right": {
+          "linenLayout": "plain",
+          "layers": {
+            "extra": "c8b77542accec997f608dfcb9d0c8fdab4ab58cd83e922e28247dee0bf641c43.png",
+            "extraShadow": "5aaae7469d8be2f19b9c92cfe0e69551570112ede027107e289534f87e92ed5c.png",
+            "extraEdgeShadow": "d6d5c78866aa298f1b2c46b25dbbebe22dcc8c15000531ee169d95d464b3e457.png"
+          },
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ],
+          "maskLinen": "ee1c972d6996ae9324bafc0b197b2bcb72f72e3cec77d119b914986c0c363653.png"
         }
       }
     },
@@ -615,6 +628,19 @@
           },
           "linenLayout": "plain",
           "maskLinen": "7971f9eea91493720d336bb2898a8660fc8b26694219bae1d64ef026b4eabf15.png"
+        },
+        "right": {
+          "linenLayout": "plain",
+          "layers": {
+            "extra": "f30c65b68dde3835d66a8ca73da282a77522e7110aa7dc1145f61f170234f8c4.png",
+            "extraShadow": "5aaae7469d8be2f19b9c92cfe0e69551570112ede027107e289534f87e92ed5c.png",
+            "extraEdgeShadow": "d6d5c78866aa298f1b2c46b25dbbebe22dcc8c15000531ee169d95d464b3e457.png"
+          },
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ],
+          "maskLinen": "ee1c972d6996ae9324bafc0b197b2bcb72f72e3cec77d119b914986c0c363653.png"
         }
       }
     },
@@ -629,6 +655,19 @@
           },
           "linenLayout": "plain",
           "maskLinen": "7971f9eea91493720d336bb2898a8660fc8b26694219bae1d64ef026b4eabf15.png"
+        },
+        "right": {
+          "linenLayout": "plain",
+          "layers": {
+            "extra": "360029a746186e1c13dd345ce347adb309fd950ee77f027b2bdd6617f18f855f.png",
+            "extraShadow": "5aaae7469d8be2f19b9c92cfe0e69551570112ede027107e289534f87e92ed5c.png",
+            "extraEdgeShadow": "d6d5c78866aa298f1b2c46b25dbbebe22dcc8c15000531ee169d95d464b3e457.png"
+          },
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ],
+          "maskLinen": "ee1c972d6996ae9324bafc0b197b2bcb72f72e3cec77d119b914986c0c363653.png"
         }
       }
     },
@@ -666,6 +705,19 @@
           },
           "linenLayout": "plain",
           "maskLinen": "7971f9eea91493720d336bb2898a8660fc8b26694219bae1d64ef026b4eabf15.png"
+        },
+        "right": {
+          "linenLayout": "plain",
+          "layers": {
+            "extra": "69741976f87bfb9c5a938b2e8725eabc6d30801909e8a2fec210ef20354bf00c.png",
+            "extraShadow": "5aaae7469d8be2f19b9c92cfe0e69551570112ede027107e289534f87e92ed5c.png",
+            "extraEdgeShadow": "d6d5c78866aa298f1b2c46b25dbbebe22dcc8c15000531ee169d95d464b3e457.png"
+          },
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ],
+          "maskLinen": "ee1c972d6996ae9324bafc0b197b2bcb72f72e3cec77d119b914986c0c363653.png"
         }
       }
     },
@@ -679,6 +731,19 @@
             "extra": "a2b448f5eabfff63916db655b7a949a55da2b6a2a1ae40fc7b468d6bbb31c062.webp"
           },
           "linenLayout": "plain"
+        },
+        "right": {
+          "linenLayout": "plain",
+          "layers": {
+            "extra": "72d0cec9f3fa9fcc71545fe2c0c5dbde2ff88e2afed8ae2b00f81ab1470c2095.png",
+            "extraShadow": "e16f7cb2fd882fbd34765c7fa33ff18ee97951f9653f642132530ab180abd014.png",
+            "extraEdgeShadow": "da1e8ea839ef84932ba92bd1cef3a842f8fac7af9227bafafe8768fcab821336.png"
+          },
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ],
+          "maskLinen": "331b11ccb30fe4e27dd7400b3450ce2fa7fa0ec8ce32048fd1d99eac9ba50976.png"
         }
       }
     },
@@ -692,6 +757,19 @@
             "extra": "4ee4e74e5324bff611379321aa5a7c893e3d98c6e750a03a85e2f2ca5b275d54.webp"
           },
           "linenLayout": "plain"
+        },
+        "right": {
+          "linenLayout": "plain",
+          "layers": {
+            "extra": "d00cbfcc61bf5a754cdbbd297a70b8484f5e27cd6df0947201f4366942a4b22d.png",
+            "extraShadow": "e16f7cb2fd882fbd34765c7fa33ff18ee97951f9653f642132530ab180abd014.png",
+            "extraEdgeShadow": "da1e8ea839ef84932ba92bd1cef3a842f8fac7af9227bafafe8768fcab821336.png"
+          },
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ],
+          "maskLinen": "331b11ccb30fe4e27dd7400b3450ce2fa7fa0ec8ce32048fd1d99eac9ba50976.png"
         }
       }
     },
@@ -705,6 +783,19 @@
             "extra": "4e2fd410c16b8a68fb8576de6dac490234deb83e32b1052b344ac6b6adcf6c9a.webp"
           },
           "linenLayout": "plain"
+        },
+        "right": {
+          "linenLayout": "plain",
+          "layers": {
+            "extra": "f6a10794e5f86c21ed5b5f9faf5528ef8857d954921c470aa3ca7d04dc5140ca.png",
+            "extraShadow": "e16f7cb2fd882fbd34765c7fa33ff18ee97951f9653f642132530ab180abd014.png",
+            "extraEdgeShadow": "da1e8ea839ef84932ba92bd1cef3a842f8fac7af9227bafafe8768fcab821336.png"
+          },
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ],
+          "maskLinen": "331b11ccb30fe4e27dd7400b3450ce2fa7fa0ec8ce32048fd1d99eac9ba50976.png"
         }
       }
     },
@@ -718,6 +809,19 @@
             "extra": "4b436af32b2027efcf4e85f1394deea92e4b1f2a04f36f3893729fd77eb45b96.webp"
           },
           "linenLayout": "plain"
+        },
+        "right": {
+          "linenLayout": "plain",
+          "layers": {
+            "extra": "6af51e983d16a420ad631867ff5d3a44ec6ea8f966265bf2f503258ac425e06a.png",
+            "extraShadow": "e16f7cb2fd882fbd34765c7fa33ff18ee97951f9653f642132530ab180abd014.png",
+            "extraEdgeShadow": "da1e8ea839ef84932ba92bd1cef3a842f8fac7af9227bafafe8768fcab821336.png"
+          },
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ],
+          "maskLinen": "331b11ccb30fe4e27dd7400b3450ce2fa7fa0ec8ce32048fd1d99eac9ba50976.png"
         }
       }
     },
@@ -731,6 +835,19 @@
             "extra": "fb7aee3eaf0ffcd9b88a4243b7b6ad612a72067aef98bb271690997a872df079.webp"
           },
           "linenLayout": "plain"
+        },
+        "right": {
+          "linenLayout": "plain",
+          "layers": {
+            "extra": "dbb7bad4774c5a2765e650b14dbcf9f47766c736d201e27d9c6e17e3eeab26ad.png",
+            "extraShadow": "e16f7cb2fd882fbd34765c7fa33ff18ee97951f9653f642132530ab180abd014.png",
+            "extraEdgeShadow": "da1e8ea839ef84932ba92bd1cef3a842f8fac7af9227bafafe8768fcab821336.png"
+          },
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ],
+          "maskLinen": "331b11ccb30fe4e27dd7400b3450ce2fa7fa0ec8ce32048fd1d99eac9ba50976.png"
         }
       }
     },
@@ -744,6 +861,19 @@
             "extra": "af9ace80a3db0ae8460d2f3129e0db96c69542d81accca2eff6b384aed995b86.webp"
           },
           "linenLayout": "plain"
+        },
+        "right": {
+          "linenLayout": "plain",
+          "layers": {
+            "extra": "65557fd11a738d1cfc8a1b618308b39e1789eb5bed5c06025cc7285e01111429.png",
+            "extraShadow": "e16f7cb2fd882fbd34765c7fa33ff18ee97951f9653f642132530ab180abd014.png",
+            "extraEdgeShadow": "da1e8ea839ef84932ba92bd1cef3a842f8fac7af9227bafafe8768fcab821336.png"
+          },
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ],
+          "maskLinen": "331b11ccb30fe4e27dd7400b3450ce2fa7fa0ec8ce32048fd1d99eac9ba50976.png"
         }
       }
     },
@@ -757,6 +887,19 @@
             "extra": "1b3521b7774559214d7acb224b2e461f88c4ee3c576cbbe3f32f01763cabf7a5.webp"
           },
           "linenLayout": "plain"
+        },
+        "right": {
+          "linenLayout": "plain",
+          "layers": {
+            "extra": "03b6c551695ff82b99497f4cb93bd5496ea2132d7ba0001d62725a9d9e081b76.png",
+            "extraShadow": "e16f7cb2fd882fbd34765c7fa33ff18ee97951f9653f642132530ab180abd014.png",
+            "extraEdgeShadow": "da1e8ea839ef84932ba92bd1cef3a842f8fac7af9227bafafe8768fcab821336.png"
+          },
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ],
+          "maskLinen": "331b11ccb30fe4e27dd7400b3450ce2fa7fa0ec8ce32048fd1d99eac9ba50976.png"
         }
       }
     },
@@ -770,6 +913,19 @@
             "extra": "d3f44e16273507f80e1b7afedd449d21e693b30e6a7f6283155ee00834e744ff.webp"
           },
           "linenLayout": "plain"
+        },
+        "right": {
+          "linenLayout": "plain",
+          "layers": {
+            "extra": "5cf89b5b9796ffa5ca2b40f00a3ddf81893507513cdb5e236828b73470695fc6.png",
+            "extraShadow": "e16f7cb2fd882fbd34765c7fa33ff18ee97951f9653f642132530ab180abd014.png",
+            "extraEdgeShadow": "da1e8ea839ef84932ba92bd1cef3a842f8fac7af9227bafafe8768fcab821336.png"
+          },
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ],
+          "maskLinen": "331b11ccb30fe4e27dd7400b3450ce2fa7fa0ec8ce32048fd1d99eac9ba50976.png"
         }
       }
     },
@@ -783,6 +939,19 @@
             "extra": "b2c484b13455529f8928f5d4af9b9cd27108c535084018d9aead0e75178c5e40.webp"
           },
           "linenLayout": "plain"
+        },
+        "right": {
+          "linenLayout": "plain",
+          "layers": {
+            "extra": "cba0c705d4f97608add006b63739cd030ef190c61333e46d7a803d800eea00a7.png",
+            "extraShadow": "e16f7cb2fd882fbd34765c7fa33ff18ee97951f9653f642132530ab180abd014.png",
+            "extraEdgeShadow": "da1e8ea839ef84932ba92bd1cef3a842f8fac7af9227bafafe8768fcab821336.png"
+          },
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ],
+          "maskLinen": "331b11ccb30fe4e27dd7400b3450ce2fa7fa0ec8ce32048fd1d99eac9ba50976.png"
         }
       }
     },
@@ -796,6 +965,19 @@
             "extra": "3299f3ed4f0839130a7979e6cb1af37ee69b6e594fbf88a293f282f69323894b.webp"
           },
           "linenLayout": "plain"
+        },
+        "right": {
+          "linenLayout": "plain",
+          "layers": {
+            "extra": "0efa941d08d7a4cebbc464a9e21a5e97f18f2aa40e024c26a84c3db48fa2451a.png",
+            "extraShadow": "e16f7cb2fd882fbd34765c7fa33ff18ee97951f9653f642132530ab180abd014.png",
+            "extraEdgeShadow": "da1e8ea839ef84932ba92bd1cef3a842f8fac7af9227bafafe8768fcab821336.png"
+          },
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ],
+          "maskLinen": "331b11ccb30fe4e27dd7400b3450ce2fa7fa0ec8ce32048fd1d99eac9ba50976.png"
         }
       }
     },
@@ -813,6 +995,19 @@
             "monochrome-draped",
             "vertical-pleated"
           ]
+        },
+        "right": {
+          "linenLayout": "plain",
+          "layers": {
+            "extra": "08dc26ccd823e39ce62556532b05d607ec57ac47061e470a2c8759d3ed11d0dc.png",
+            "extraShadow": "360f3436e6c1540ad944b9b0b823f198d45cff9b30d68b04e924e12929f86510.png",
+            "extraEdgeShadow": "b5367053c246df2cadc943ac502c3c6d1d63a3c8515e81051c6172e71ca3f7d1.png"
+          },
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ],
+          "maskLinen": "331b11ccb30fe4e27dd7400b3450ce2fa7fa0ec8ce32048fd1d99eac9ba50976.png"
         }
       }
     },
@@ -830,6 +1025,19 @@
             "monochrome-draped",
             "vertical-pleated"
           ]
+        },
+        "right": {
+          "linenLayout": "plain",
+          "layers": {
+            "extra": "853b7d4f368481845b0a63f43c55dcee44ccdfdb4e30fb7c85a253dc5a3d2e70.png",
+            "extraShadow": "360f3436e6c1540ad944b9b0b823f198d45cff9b30d68b04e924e12929f86510.png",
+            "extraEdgeShadow": "b5367053c246df2cadc943ac502c3c6d1d63a3c8515e81051c6172e71ca3f7d1.png"
+          },
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ],
+          "maskLinen": "331b11ccb30fe4e27dd7400b3450ce2fa7fa0ec8ce32048fd1d99eac9ba50976.png"
         }
       }
     },
@@ -847,6 +1055,19 @@
             "monochrome-draped",
             "vertical-pleated"
           ]
+        },
+        "right": {
+          "linenLayout": "plain",
+          "layers": {
+            "extra": "645d55583eb85443ab408a408f4a35e966365ba09ccc20771b6a0e13a2845470.png",
+            "extraShadow": "360f3436e6c1540ad944b9b0b823f198d45cff9b30d68b04e924e12929f86510.png",
+            "extraEdgeShadow": "b5367053c246df2cadc943ac502c3c6d1d63a3c8515e81051c6172e71ca3f7d1.png"
+          },
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ],
+          "maskLinen": "331b11ccb30fe4e27dd7400b3450ce2fa7fa0ec8ce32048fd1d99eac9ba50976.png"
         }
       }
     },
@@ -864,6 +1085,19 @@
             "monochrome-draped",
             "vertical-pleated"
           ]
+        },
+        "right": {
+          "linenLayout": "plain",
+          "layers": {
+            "extra": "b3a7d025d340715bfc992b273867558053ebbde5d633fc45d754d9be690528db.png",
+            "extraShadow": "360f3436e6c1540ad944b9b0b823f198d45cff9b30d68b04e924e12929f86510.png",
+            "extraEdgeShadow": "b5367053c246df2cadc943ac502c3c6d1d63a3c8515e81051c6172e71ca3f7d1.png"
+          },
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ],
+          "maskLinen": "331b11ccb30fe4e27dd7400b3450ce2fa7fa0ec8ce32048fd1d99eac9ba50976.png"
         }
       }
     },
@@ -881,6 +1115,19 @@
             "monochrome-draped",
             "vertical-pleated"
           ]
+        },
+        "right": {
+          "linenLayout": "plain",
+          "layers": {
+            "extra": "c539d2dcfd302ce73867c32b71da02cafdb7a15f73b1de0e294d372f13ce7e95.png",
+            "extraShadow": "360f3436e6c1540ad944b9b0b823f198d45cff9b30d68b04e924e12929f86510.png",
+            "extraEdgeShadow": "b5367053c246df2cadc943ac502c3c6d1d63a3c8515e81051c6172e71ca3f7d1.png"
+          },
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ],
+          "maskLinen": "331b11ccb30fe4e27dd7400b3450ce2fa7fa0ec8ce32048fd1d99eac9ba50976.png"
         }
       }
     },
@@ -2887,6 +3134,54 @@
             "linenShadow": "43a2382b16a18c476a887f0a661a2894903e1565a5c39a4ee86153b9d601a8b1.png",
             "linen": "eaed72c2b0c090fcba1a5570c257fbae31e21d7718fadcc09880607b5e882856.png"
           }
+        }
+      }
+    },
+    "presidium-drape--aqua": {
+      "role": "extra",
+      "views": {
+        "default": {
+          "linenLayout": "plain",
+          "layers": {
+            "extra": "441a6002e080fde7f604bd0790b2aff695ce49b1af7ee9546d70c644f1bba5e7.png",
+            "extraShadow": "1b16fd112b75e8f2b56b11aedb43003df717ea455fc6463ef6e15b75aaed4c68.webp",
+            "extraEdgeShadow": "699d1bc56fb6ca7ad0f631e6f1c9459be0a26eb47a1c5682ac0f5112b5f1b881.webp"
+          },
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ],
+          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png"
+        }
+      }
+    },
+    "presidium-drape-left-velvet--aqua": {
+      "role": "extra",
+      "views": {
+        "right": {
+          "linenLayout": "plain",
+          "layers": {
+            "extra": "d81cf2f12dfdf3d3a14630f5f6e04affec50dd9d353bbb4b57507101f1f8ae45.png",
+            "extraShadow": "e16f7cb2fd882fbd34765c7fa33ff18ee97951f9653f642132530ab180abd014.png",
+            "extraEdgeShadow": "da1e8ea839ef84932ba92bd1cef3a842f8fac7af9227bafafe8768fcab821336.png"
+          },
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ],
+          "maskLinen": "331b11ccb30fe4e27dd7400b3450ce2fa7fa0ec8ce32048fd1d99eac9ba50976.png"
+        },
+        "left": {
+          "linenLayout": "plain",
+          "layers": {
+            "extra": "275fbacfdfaa6dad386f30ea3660d1e9b651f81dbc2fcf6806c32533540b8f01.png",
+            "extraShadow": "b296c4435edbf73bbfb3445d0b251c9294d60f2b6e6b6fa59095b29f3107fc8a.webp",
+            "extraEdgeShadow": "7087ea65da31693684aae1d03e514479ec063d5b301d070cbc95360bf287dafe.webp"
+          },
+          "additionalLinenLayouts": [
+            "monochrome-draped",
+            "vertical-pleated"
+          ]
         }
       }
     }

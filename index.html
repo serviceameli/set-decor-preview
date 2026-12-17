@@ -771,6 +771,7 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 .presidium-comment textarea { min-height: 66px; }
 .presidium-options { min-width: 0; }
 .presidium-panel > :is(.zone-part, .extras-section) { margin-top: 0; }
+.presidium-panel > .extras-section + .extras-section { margin-top: 12px; }
 .presidium-options .card-visual img { object-fit: contain; }
 /* Compact presidium swatches keep the original color-dot diameter. */
 .presidium-fitting .card .shade-list:not(.serving-swatches) {
@@ -1227,7 +1228,7 @@ const eventDecorParts = [
 const presidiumParts = ["presidiumBackdrops", "presidiumLinens", "presidiumFlorals"];
 const presidiumDraperyIds = new Set(catalog.extras.presidium
   .filter(group => group.id.startsWith("presidium-drape"))
-  .flatMap(group => [group.id, ...group.variants.map(option => option.id)]));
+  .flatMap(group => [group.id, ...(group.variants || []).map(option => option.id)]));
 const sectionNames = {
   ceremony: "Церемония", presidiumBackdrops: "Задник", presidiumLinens: "Скатерть президиума",
   presidiumFlorals: "Цветочная композиция",
@@ -1386,7 +1387,11 @@ try {
   if (saved.extras) {
     for (const [key, options] of Object.entries(saved.extras)) {
       const list = catalog.extras[key];
-      if (list) state.extras[key] = options.filter(id => list.some(item => item.id === id || item.variants?.some(variant => variant.id === id)));
+      if (!list || !Array.isArray(options)) continue;
+      const available = options.filter(id => list.some(item => item.id === id || item.variants?.some(variant => variant.id === id)));
+      const draperyIndex = key === "presidium" ? available.findLastIndex(id => presidiumDraperyIds.has(id)) : -1;
+      state.extras[key] = draperyIndex < 0 ? available :
+        available.filter((id, index) => !presidiumDraperyIds.has(id) || index === draperyIndex);
     }
   }
   for (const id of drapeGroups.keys()) {
@@ -1747,15 +1752,25 @@ function noteInput(key, label, placeholder = "") {
 
 function extras(key) {
   const list = catalog.extras[key] || [];
+  if (key === "presidium") {
+    const draperies = list.filter(item => presidiumDraperyIds.has(item.id));
+    const decor = list.filter(item => !presidiumDraperyIds.has(item.id));
+    return `<section class="subsection extras-section" aria-labelledby="part-extras-presidium">
+      <h2 class="subsection-title" id="part-extras-presidium" tabindex="-1">Драпировки стола</h2>
+      <p class="hint">Можно выбрать одну драпировку стола.</p>
+      ${collectionGrid(draperies, item => extraCard(key, item))}
+    </section>
+    <section class="subsection extras-section" aria-labelledby="part-other-presidium-decor">
+      <h2 class="subsection-title" id="part-other-presidium-decor">Дополнительный декор</h2>
+      ${collectionGrid(decor, item => extraCard(key, item))}
+    </section>`;
+  }
   const title = key === "tables" ? "Дополнительная сервировка" : "Дополнительный декор";
-  const description = key === "presidium"
-    ? "Драпировку стола можно добавить к выбранной скатерти. Цвет и детали согласуем отдельно."
-    : "Дополнительные позиции рассчитываются отдельно от комплекта.";
   return `<section class="subsection extras-section" aria-labelledby="part-extras-${key}">
     <h2 class="subsection-title" id="part-extras-${key}" tabindex="-1">${title}</h2>
-    <p class="hint">${description}</p>
+    <p class="hint">Дополнительные позиции рассчитываются отдельно от комплекта.</p>
     ${list.length ? `<div class="card-grid">${list.map(item => extraCard(key, item)).join("")}</div>` : ""}
-    ${key === "presidium" ? "" : noteInput("extras-" + key, "Что ещё добавить?", "Название, количество или пожелание")}
+    ${noteInput("extras-" + key, "Что ещё добавить?", "Название, количество или пожелание")}
   </section>`;
 }
 function extraCard(key, item) {
