@@ -4,6 +4,9 @@ const presidiumTabs = [
   ["presidiumBackdrops", "Задник"], ["presidiumLinens", "Скатерть"],
   ["presidiumFlorals", "Флористика"], ["extras-presidium", "Доп. декор"],
 ];
+const presidiumRoles = {
+  presidiumBackdrops: "backdrop", presidiumLinens: "linen", presidiumFlorals: "floral", presidium: "extra",
+};
 const mobilePresidium = matchMedia("(max-width: 900px)");
 let presidiumTab = presidiumTabs[0][0];
 let presidiumDependencies;
@@ -15,17 +18,29 @@ function initialisePresidium() {
     presidiumLinens: "presidium-linen-6548",
     presidiumFlorals: "presidium-floral-lower-upper-set",
   };
-  // A started selection keeps its own choices, including an intentionally absent detail.
-  if (presidiumParts.some(key => selected(key).length)) return;
   for (const [key, id] of Object.entries(defaults)) {
-    if (items.has(id)) setChoice(key, [id]);
+    if (!Object.hasOwn(state.choices, key) && items.has(id)) setChoice(key, [id]);
   }
+}
+
+function presidiumHasLayer(key, item) {
+  return window.setDecorPresidiumScene.hasLayer(visibleDrape(item), presidiumRoles[key]);
+}
+
+function orderPresidiumCards(key, groups) {
+  const ready = item => (item.variants || [item]).some(option => presidiumHasLayer(key, option) === true);
+  return groups.slice().sort((first, second) => Number(ready(second)) - Number(ready(first)));
 }
 
 function choosePresidiumSwatch(groupId, id) {
   const target = { variant: id, group: groupId };
   const extra = catalog.extras.presidium.find(group => group.id === groupId);
   state.active[groupId] = id;
+  const key = extra ? "presidium" : presidiumTab;
+  if (presidiumHasLayer(key, items.get(id)) === false) {
+    render({ target, preservePosition: true });
+    return;
+  }
   if (extra) {
     const previous = state.extras.presidium || [];
     if (previous.includes(id)) return;
@@ -55,20 +70,25 @@ function presidiumSceneMarkup() {
   </div>`;
 }
 
-function presidiumCapture(selection) {
-  if (!selection.backdrop || !selection.linen) return Promise.resolve(null);
+function preparePresidiumLayers() {
   if (!presidiumDependencies) {
     presidiumDependencies = window.setDecorPresidiumScene.configure()
       .catch(error => { presidiumDependencies = undefined; throw error; });
   }
+  return presidiumDependencies;
+}
 
+function presidiumCapture(selection) {
+  if (!selection.backdrop && !selection.linen && !selection.floral && !selection.extras.length) {
+    return Promise.resolve(null);
+  }
   const key = JSON.stringify([
-    selection.backdrop.id, selection.linen.id, selection.floral?.id,
+    selection.backdrop?.id, selection.linen?.id, selection.floral?.id,
     ...selection.extras.map(item => [item.id, item.drapeSide]),
   ]);
   if (lastPresidiumCapture?.key === key) return lastPresidiumCapture.promise;
 
-  const promise = presidiumDependencies.then(() => window.setDecorPresidiumScene.capture(selection));
+  const promise = preparePresidiumLayers().then(() => window.setDecorPresidiumScene.capture(selection));
   lastPresidiumCapture = { key, promise };
   void promise.catch(() => {
     if (lastPresidiumCapture?.promise === promise) lastPresidiumCapture = undefined;
@@ -79,36 +99,28 @@ function presidiumCapture(selection) {
 async function mountPresidiumScene(host, selection, previousScene) {
   const status = host.querySelector('[role="status"]');
   const previous = previousScene?.querySelector("img");
-  const fallback = selection.backdrop || selection.linen || selection.floral || selection.extras[0];
   if (previous) host.prepend(previous);
-  if (!fallback) {
-    status.textContent = "Выберите детали президиума.";
-    status.hidden = false;
-    return;
-  }
 
   host.setAttribute("aria-busy", "true");
   try {
     const preview = await presidiumCapture(selection);
     if (!host.isConnected) return;
-    const photo = new Image();
-    const reference = preview?.fallback || fallback;
-    photo.src = preview?.image || reference.image;
-    photo.alt = preview?.image ? "Общий вид: " + preview.parts.join(", ") : reference.alt || reference.title;
-    await photo.decode();
-    if (!host.isConnected) return;
-    host.replaceChildren(photo, status);
-    if (!preview?.image || !preview.complete) {
-      status.textContent = preview?.reason || "Добавьте задник и скатерть для примерки.";
-      status.hidden = false;
+    if (preview?.image) {
+      const photo = new Image();
+      photo.src = preview.image;
+      photo.alt = (preview.complete ? "Общий вид: " : "Доступные фотослои: ") + preview.parts.join(", ");
+      await photo.decode();
+      if (!host.isConnected) return;
+      host.replaceChildren(photo, status);
+    } else {
+      host.replaceChildren(status);
     }
+    status.textContent = preview?.reason || (preview ? "" : "Выберите детали президиума.");
+    status.hidden = !status.textContent;
   } catch {
     if (!host.isConnected) return;
-    const photo = new Image();
-    photo.src = fallback.image;
-    photo.alt = fallback.alt || fallback.title;
-    host.replaceChildren(photo, status);
-    status.textContent = "Примерка не загрузилась. Показано фото выбранной позиции.";
+    host.replaceChildren(status);
+    status.textContent = "Фотослои не загрузились. Каталожные фото можно открыть в карточках.";
     status.hidden = false;
   } finally {
     host.removeAttribute("aria-busy");
@@ -118,7 +130,8 @@ async function mountPresidiumScene(host, selection, previousScene) {
 function presidium() {
   const panels = {
     presidiumBackdrops: () => zonePart("presidiumBackdrops", groupedCollection("presidiumBackdrops")),
-    presidiumLinens: () => zonePart("presidiumLinens", collectionGrid(presidiumLinenGroups, group => groupedCard("presidiumLinens", group))),
+    presidiumLinens: () => zonePart("presidiumLinens", collectionGrid(
+      orderPresidiumCards("presidiumLinens", presidiumLinenGroups), group => groupedCard("presidiumLinens", group))),
     presidiumFlorals: () => zonePart("presidiumFlorals", `<p class="attention-note">Цвет композиции можно подобрать под вашу палитру.
       Новые формы будут добавляться.</p>
       <button type="button" class="button secondary" data-clear-presidium-floral="" ${pressed(!selected("presidiumFlorals")[0])}>Без цветов</button>

@@ -327,9 +327,10 @@ async function createPersonalPresentation({ jsPDF, selection, terms, tableclothO
     if (extrasInline) groupRows.push(["extra", extras]);
     const preview = zone.key === "presidium" ? selection.presidiumPreview : null;
     if (preview?.image) {
-      page("Подборка оформления", zone.title, "Общий вид");
+      page("Подборка оформления", zone.title, preview.complete === false ? "Доступные фотослои" : "Общий вид");
       sectionPages.push({ title: zone.title, number: pdf.getNumberOfPages() });
       await photo(preview, M, rowTop, CW, rowBottom - rowTop);
+      if (preview.complete === false && preview.reason) note(preview.reason);
     }
     page("Подборка оформления", zone.title, subtitle);
     if (!preview?.image) sectionPages.push({ title: zone.title, number: pdf.getNumberOfPages() });

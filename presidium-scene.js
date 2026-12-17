@@ -23,40 +23,46 @@
   }
 
   function view(item, role) {
-    if (!item || !Object.hasOwn(manifest.items, item.id)) return undefined;
+    if (!manifest || !item || !Object.hasOwn(manifest.items, item.id)) return undefined;
     const entry = manifest.items[item.id];
     return entry.role === role ? entry.views[item.drapeSide || "default"] : undefined;
   }
 
+  function hasLayer(item, role) {
+    return manifest ? Boolean(view(item, role)) : undefined;
+  }
+
   function describe({ backdrop, linen, floral, extras = [] }) {
-    if (!backdrop || !linen) return { reason: "Выберите задник и скатерть." };
     const back = view(backdrop, "backdrop");
     const cloth = view(linen, "linen");
-    if (!back) return { fallback: backdrop, reason: "Для этого задника пока доступно каталожное фото." };
-    if (!cloth) return { fallback: linen, reason: "Для этой скатерти пока доступно каталожное фото." };
+    const unavailable = [!back && backdrop?.title, !cloth && linen?.title].filter(Boolean);
 
     const candidates = [
       ...extras.map(item => ({ item, view: view(item, "extra") })),
       ...(floral ? [{ item: floral, view: view(floral, "floral") }] : []),
     ];
     const overlays = [];
-    const unavailable = [];
     for (const candidate of candidates) {
       const { view: placement, item } = candidate;
-      if (!placement || (placement.linenLayout && placement.linenLayout !== cloth.linenLayout)) {
+      if (!cloth || !placement || (placement.linenLayout && placement.linenLayout !== cloth.linenLayout)) {
         unavailable.push(item.title);
       } else {
         overlays.push(candidate);
       }
     }
 
-    const stages = [manifest.stage, back.layers, cloth.layers, ...overlays.map(entry => entry.view.layers)];
+    const reason = unavailable.length ? "В примерке пока отсутствует: " + unavailable.join(", ") :
+      !backdrop || !linen ? "Для общего вида выберите задник и скатерть." : "";
+    if (!back && !cloth) return { reason };
+
+    const stages = [{ studio: manifest.stage.studio, chairs: cloth && manifest.stage.chairs },
+      back?.layers, cloth?.layers, ...overlays.map(entry => entry.view.layers)].filter(Boolean);
     const layers = order.flatMap(slot => stages.flatMap(stage => stage[slot] ? [{ slot, file: stage[slot] }] : []));
     return {
       layers, mask: overlays.find(entry => entry.view.maskLinen)?.view.maskLinen,
-      parts: [backdrop.title, linen.title, ...overlays.map(entry => entry.item.title)],
-      complete: unavailable.length === 0,
-      reason: unavailable.length ? "В сцене пока отсутствует: " + unavailable.join(", ") : "",
+      parts: [back && backdrop.title, cloth && linen.title, ...overlays.map(entry => entry.item.title)].filter(Boolean),
+      complete: !reason,
+      reason,
     };
   }
 
@@ -111,5 +117,5 @@
     return { image: canvas.toDataURL("image/png"), parts: scene.parts, complete: scene.complete, reason: scene.reason };
   }
 
-  window.setDecorPresidiumScene = { configure, describe, capture };
+  window.setDecorPresidiumScene = { configure, hasLayer, describe, capture };
 })();

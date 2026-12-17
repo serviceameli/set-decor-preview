@@ -704,7 +704,7 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
   border: 1px solid var(--line);
   border-radius: 12px;
 }
-.presidium-scene > img { width: 100%; height: 100%; object-fit: cover; min-height: 0; }
+.presidium-scene > img { width: 100%; height: 100%; object-fit: contain; min-height: 0; background: #c5ae95; }
 .presidium-scene-status {
   position: absolute;
   inset: auto 0 0;
@@ -714,6 +714,7 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
   background: var(--paper);
 }
 .presidium-scene-status[hidden] { display: none; }
+.presidium-scene:not(:has(> img)) .presidium-scene-status { position: static; text-align: center; background: transparent; }
 .presidium-card-photo { position: relative; }
 .presidium-card-photo .photo-open { border: 0; cursor: pointer; padding: 0; }
 .presidium-card-photo > .card-visual { width: 100%; }
@@ -747,6 +748,7 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 .presidium-options { min-width: 0; }
 .presidium-panel > :is(.zone-part, .extras-section) { margin-top: 0; }
 .presidium-options .card-visual img { object-fit: contain; }
+.presidium-catalog-label { margin-block: 4px; font-size: 11px; color: var(--muted); }
 /* Compact presidium swatches keep the original color-dot diameter. */
 .presidium-fitting .card .shade-list:not(.serving-swatches) {
   gap: 0 1px;
@@ -831,8 +833,8 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
     </div>
   </dialog>
   <noscript><p class="wrap">Для работы конструктора включите JavaScript.</p></noscript>
-<script src="presidium-scene.js?v=4"></script>
-<script src="presidium-fitting.js?v=4"></script>
+<script src="presidium-scene.js?v=5"></script>
+<script src="presidium-fitting.js?v=5"></script>
 <script>
 "use strict";
 
@@ -1620,7 +1622,8 @@ function card(item, { key, title = item.title, variantList = "", shadeLine = "",
   const label = tag ? `<small class="visual-label">${escapeHtml(tag)}</small>` : "";
   const photoLabel = `data-photo="${attr(item.id)}" aria-label="Открыть: ${attr(item.title)}"`;
   const fittingCard = state.step === stepIndex.presidium && (key === "presidium" || presidiumParts.includes(key));
-  const visual = fittingCard
+  const catalogOnly = fittingCard && presidiumHasLayer(key, item) === false;
+  const visual = fittingCard && !catalogOnly
     ? `<div class="presidium-card-photo">
       <button type="button" class="image-button card-visual" data-fitting-choice="${attr(item.id)}"
         data-key="${key}" ${pressed(extra ? current : selected(key)[0] === item.id)} aria-label="Примерить: ${attr(item.title)}">
@@ -1636,6 +1639,7 @@ function card(item, { key, title = item.title, variantList = "", shadeLine = "",
     <div class="card-copy">
       <h3>${escapeHtml(title)}</h3>
       ${shadeLine ? `<p class="shade-line">${shadeLine}</p>` : description ? `<p>${escapeHtml(description)}</p>` : ""}
+      ${catalogOnly ? '<p class="presidium-catalog-label">Каталожное фото · можно выбрать для подборки</p>' : ""}
       ${variantList}
       ${controls}
     </div>
@@ -1651,7 +1655,8 @@ const backdropSwatchHexes = {"olive":"#747650","terracotta":"#A4512E","ivory":"#
 function groupedCollection(key, models = catalog[key]) {
   const groups = orderByPalette(models, group => group.variants?.length
     ? Math.max(...group.variants.map(paletteRank)) : paletteRank(group));
-  return collectionGrid(groups, group => groupedCard(key, group));
+  const rows = key === "presidiumBackdrops" ? orderPresidiumCards(key, groups) : groups;
+  return collectionGrid(rows, group => groupedCard(key, group));
 }
 
 function groupedCard(key, group) {
@@ -1698,7 +1703,9 @@ function ceremony() {
 
 function flatCollection(key) {
   const rows = sectionItems[key];
-  return collectionGrid(key === "presidiumLinens" ? rows : orderByPalette(rows), item => card(item, { key }));
+  const ordered = key === "presidiumLinens" ? rows : orderByPalette(rows);
+  return collectionGrid(key === "presidiumFlorals" ? orderPresidiumCards(key, ordered) : ordered,
+    item => card(item, { key }));
 }
 
 function noteInput(key, label, placeholder = "") {
@@ -2502,6 +2509,11 @@ function render({ focusHeading = false, target = null, preservePosition = false 
     presidiumPanel.scrollTop = previousPresidiumPanel?.scrollTop || 0;
   }
   const presidiumPreview = main.querySelector("[data-presidium-scene]");
+  if (presidiumPanel && !presidiumDependencies) {
+    void preparePresidiumLayers().then(() => {
+      if (state.step === stepIndex.presidium) render();
+    }, () => {});
+  }
   if (presidiumPreview) void mountPresidiumScene(presidiumPreview, presidiumSceneSelection(), previousScene);
   initVenuePhotoGalleries();
   const paletteSlots = main.querySelector(".palette-slots");
@@ -2859,7 +2871,7 @@ function loadProposalDependencies() {
       loadPdfScript("vendor/jspdf.umd.min.js", haveJsPdf),
       loadPdfScript("pdf-inflate.local.js", () => typeof window.pako?.inflate === "function"),
       loadPdfScript("pdf-fonts.local.js", haveFonts),
-      loadPdfScript("pdf-selection.local.js?v=presidium-fitting-1", () => Boolean(window.setDecorProposal?.createPersonalPresentation)),
+      loadPdfScript("pdf-selection.local.js?v=presidium-fitting-2", () => Boolean(window.setDecorProposal?.createPersonalPresentation)),
     ]).catch(error => { proposalDependencies = undefined; throw error; });
   }
   return proposalDependencies;
@@ -2973,7 +2985,7 @@ async function download() {
   status.textContent = "Готовим PDF по выбранным вариантам…";
   try {
     const [, preview] = await Promise.all([loadProposalDependencies(), presidiumPreview]);
-    if (preview?.image && preview.complete) selection.presidiumPreview = preview;
+    if (preview?.image) selection.presidiumPreview = preview;
     const pdf = await window.setDecorProposal.createPersonalPresentation({
       jsPDF: window.jspdf.jsPDF, selection, terms: proposalTerms, tableclothOffer: proposalTableclothOffer,
       fontData: {
