@@ -2679,6 +2679,29 @@
           }
         }
       }
+    },
+    "presidium-cassiopeia-aqua": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "cb4aa236ea19449c07ab8962fec79fb0beba1e816fc00d13e2a97c90e6f5adcc.png",
+            "backdrop": "dc7f99e406d770e2c7d119dd0272e246be117cabdc8e6a7c2bb402178c6f7a21.png"
+          }
+        }
+      }
+    },
+    "presidium-linen-draped-pleated-aqua": {
+      "role": "linen",
+      "views": {
+        "default": {
+          "linenLayout": "vertical-pleated",
+          "layers": {
+            "linenShadow": "beb4e023e47c6e70b54da3d5e63989d2f1eeeac4cbb0910df363acf3ad22e7fe.png",
+            "linen": "99ee3bd39171febad1555f62ae5fa12eb9f982d2d207fe03786a9bc4efbe6f76.png"
+          }
+        }
+      }
     }
   }
 }
