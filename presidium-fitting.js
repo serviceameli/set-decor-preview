@@ -33,11 +33,6 @@ function choosePresidiumSwatch(groupId, id) {
   const target = { variant: id, group: groupId };
   const extra = catalog.extras.presidium.find(group => group.id === groupId);
   state.active[groupId] = id;
-  const key = extra ? "presidium" : presidiumTab;
-  if (presidiumHasLayer(key, items.get(id)) === false) {
-    render({ target, preservePosition: true });
-    return;
-  }
   if (extra) {
     const previous = state.extras.presidium || [];
     if (previous.includes(id)) return;
@@ -71,6 +66,9 @@ function presidiumSceneMarkup() {
 function preparePresidiumLayers() {
   if (!presidiumDependencies) {
     presidiumDependencies = window.setDecorPresidiumScene.configure()
+      .then(() => {
+        if (state.step === stepIndex.presidium) render();
+      })
       .catch(error => { presidiumDependencies = undefined; throw error; });
   }
   return presidiumDependencies;
@@ -94,22 +92,72 @@ function presidiumCapture(selection) {
   return promise;
 }
 
+function swapPresidiumPhoto(previous, next) {
+  if (!previous.naturalWidth || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    previous.replaceWith(next);
+    return;
+  }
+  const host = previous.parentElement;
+  next.classList.add("presidium-photo-incoming");
+  next.setAttribute("aria-hidden", "true");
+  previous.after(next);
+  const finish = () => {
+    if (previous.parentElement === host) previous.remove();
+    next.classList.remove("presidium-photo-incoming");
+    next.removeAttribute("aria-hidden");
+  };
+  void next.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: "ease-out" })
+    .finished.then(finish, finish);
+}
+
+function preservePresidiumCardPhotos(previousPanel, panel) {
+  const cards = new Map([...previousPanel.querySelectorAll("[data-presidium-card]")]
+    .map(card => [card.dataset.presidiumCard, card.querySelector(".card-visual > img")]));
+  for (const card of panel.querySelectorAll("[data-presidium-card]")) {
+    const previous = cards.get(card.dataset.presidiumCard);
+    if (!previous?.naturalWidth) continue;
+    const next = card.querySelector(".card-visual > img");
+    next.replaceWith(previous);
+    if (previous.src === next.src) {
+      previous.alt = next.alt;
+      continue;
+    }
+    next.loading = "eager";
+    void next.decode().then(() => {
+      if (card.isConnected) swapPresidiumPhoto(previous, next);
+    }, () => {
+      if (card.isConnected) previous.replaceWith(next);
+    });
+  }
+}
+
 async function mountPresidiumScene(host, selection, previousScene) {
   const status = host.querySelector('[role="status"]');
-  const previous = previousScene?.querySelector("img");
-  if (previous) host.prepend(previous);
+  const previous = previousScene?.querySelector(":scope > img");
+  if (previous) {
+    host.prepend(previous);
+    const priorStatus = previousScene.querySelector('[role="status"]');
+    status.textContent = priorStatus.textContent;
+    status.hidden = priorStatus.hidden;
+  }
 
   host.setAttribute("aria-busy", "true");
   try {
     const preview = await presidiumCapture(selection);
     if (!host.isConnected) return;
     if (preview?.image) {
-      const photo = new Image();
-      photo.src = preview.image;
-      photo.alt = (preview.complete ? "Общий вид: " : "Доступные фотослои: ") + preview.parts.join(", ");
-      await photo.decode();
-      if (!host.isConnected) return;
-      host.replaceChildren(photo, status);
+      const alt = (preview.complete ? "Общий вид: " : "Доступные фотослои: ") + preview.parts.join(", ");
+      if (previous?.src === preview.image) {
+        previous.alt = alt;
+      } else {
+        const photo = new Image();
+        photo.src = preview.image;
+        photo.alt = alt;
+        await photo.decode();
+        if (!host.isConnected) return;
+        if (previous) swapPresidiumPhoto(previous, photo);
+        else host.prepend(photo);
+      }
     } else {
       host.replaceChildren(status);
     }

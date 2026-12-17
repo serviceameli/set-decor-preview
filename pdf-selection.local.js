@@ -319,7 +319,7 @@ async function createPersonalPresentation({ jsPDF, selection, terms, tableclothO
     if (zone.key === "ceremony" && place?.image && main.length === 1) {
       main.push({ title: "Место церемонии", item: place });
     }
-    const groupRows = [["main", main], ["alternate", alternate]].filter(([, rows]) => rows.length);
+    const groupRows = [[zone.key === "presidium" ? "" : "main", main], ["alternate", alternate]].filter(([, rows]) => rows.length);
     const subtitle = zone.key === "tables"
       ? [counts, selection.tableShape].filter(Boolean).join(" · ")
       : place?.title || "";

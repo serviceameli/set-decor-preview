@@ -716,9 +716,11 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 .presidium-scene-status[hidden] { display: none; }
 .presidium-scene:not(:has(> img)) .presidium-scene-status { position: static; text-align: center; background: transparent; }
 .presidium-card-photo { position: relative; }
-.presidium-card-photo .photo-open { border: 0; cursor: pointer; padding: 0; }
-.presidium-card-photo > .card-visual { width: 100%; }
+.presidium-card-photo .photo-open { border: 0; cursor: zoom-in; padding: 0; }
+.presidium-card-photo > .card-visual { width: 100%; cursor: pointer; }
 .presidium-card-photo .card-visual[aria-pressed=true] { outline: 2px solid var(--green); outline-offset: -2px; }
+.presidium-panel .card:has([data-presidium-card]) { cursor: pointer; }
+.presidium-photo-incoming { position: absolute; inset: 0; pointer-events: none; }
 .presidium-tabs {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -748,7 +750,6 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 .presidium-options { min-width: 0; }
 .presidium-panel > :is(.zone-part, .extras-section) { margin-top: 0; }
 .presidium-options .card-visual img { object-fit: contain; }
-.presidium-catalog-label { margin-block: 4px; font-size: 11px; color: var(--muted); }
 /* Compact presidium swatches keep the original color-dot diameter. */
 .presidium-fitting .card .shade-list:not(.serving-swatches) {
   gap: 0 1px;
@@ -834,7 +835,7 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
   </dialog>
   <noscript><p class="wrap">Для работы конструктора включите JavaScript.</p></noscript>
 <script src="presidium-scene.js?v=6"></script>
-<script src="presidium-fitting.js?v=6"></script>
+<script src="presidium-fitting.js?v=7"></script>
 <script>
 "use strict";
 
@@ -1436,7 +1437,10 @@ const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => (
 ));
 const attr = escapeHtml;
 const shadeName = id => shades.get(id)?.label;
-const selected = key => (state.textileChoices[key] ? state.textileChoices[key][state.tableShape] : state.choices[key]) || [];
+function selected(key) {
+  const choices = (state.textileChoices[key] ? state.textileChoices[key][state.tableShape] : state.choices[key]) || [];
+  return presidiumParts.includes(key) ? choices.slice(0, 1) : choices;
+}
 const hasPalette = () => state.colors.length > 0;
 const paletteRole = index => index === 0 ? "Основной" : "Дополнительный";
 const paletteText = () => state.colors.map(shadeName).join(" + ") || "Пока не выбрана";
@@ -1583,6 +1587,13 @@ function selectionControls(key, item, tableclothShape) {
   const [mainId, alternateId] = sameShape ? selected(key) : [];
   const shapeAttribute = tableclothShape ? ` data-tablecloth-shape="${attr(tableclothShape)}"` : "";
   const primary = mainId === item.id;
+  if (presidiumParts.includes(key)) {
+    const label = primary ? "Выбрано" : "Выбрать";
+    return `<div class="choices">
+      <button type="button" class="button secondary choice-button" data-select="${attr(item.id)}"
+        data-key="${key}" ${pressed(primary)} aria-label="${label}: ${attr(item.title)}">${label}</button>
+    </div>`;
+  }
   const alternate = alternateId === item.id;
   const mainLabel = mainId ? "Основной" : "Выбрать";
   return `<div class="choices">
@@ -1607,7 +1618,7 @@ function cardTag(item) {
   return item.visualTag && !/визуализаци/i.test(item.visualTag) ? item.visualTag : "";
 }
 
-function card(item, { key, title = item.title, variantList = "", shadeLine = "", extra = false, tableclothShape, runnerKey } = {}) {
+function card(item, { key, title = item.title, modelId = item.id, variantList = "", shadeLine = "", extra = false, tableclothShape, runnerKey } = {}) {
   const sameShape = !tableclothShape || tableclothShape === state.tableShape;
   const current = runnerKey ? state.tableRunner === runnerKey :
     (sameShape && selected(key).includes(item.id)) || Boolean(extra && state.extras[key]?.includes(item.id));
@@ -1619,14 +1630,15 @@ function card(item, { key, title = item.title, variantList = "", shadeLine = "",
     : extra ? `<button class="button secondary" data-extra="${attr(item.id)}" data-key="${key}" ${pressed(current)}>${current ? "✓ Добавлено" : "Добавить"}</button>`
     : selectionControls(key, item, tableclothShape);
   const photo = image(item, `loading="lazy" decoding="async"${contain ? ' class="contain"' : ""}`);
-  const label = tag ? `<small class="visual-label">${escapeHtml(tag)}</small>` : "";
   const photoLabel = `data-photo="${attr(item.id)}" aria-label="Открыть: ${attr(item.title)}"`;
   const fittingCard = state.step === stepIndex.presidium && (key === "presidium" || presidiumParts.includes(key));
   const catalogOnly = fittingCard && presidiumHasLayer(key, item) === false;
-  const visual = fittingCard && !catalogOnly
-    ? `<div class="presidium-card-photo">
+  const photoTag = catalogOnly ? "Каталожное фото" : tag;
+  const label = photoTag ? `<small class="visual-label">${escapeHtml(photoTag)}</small>` : "";
+  const visual = fittingCard
+    ? `<div class="presidium-card-photo" data-presidium-card="${attr(modelId)}">
       <button type="button" class="image-button card-visual" data-fitting-choice="${attr(item.id)}"
-        data-key="${key}" ${pressed(extra ? current : selected(key)[0] === item.id)} aria-label="Примерить: ${attr(item.title)}">
+        data-key="${key}" ${pressed(current)} aria-label="${catalogOnly ? "Выбрать по фото" : "Примерить"}: ${attr(item.title)}">
         ${photo}${label}
       </button>
       <button type="button" class="photo-open" ${photoLabel}>${brandIcon("eye")}</button>
@@ -1639,7 +1651,6 @@ function card(item, { key, title = item.title, variantList = "", shadeLine = "",
     <div class="card-copy">
       <h3>${escapeHtml(title)}</h3>
       ${shadeLine ? `<p class="shade-line">${shadeLine}</p>` : description ? `<p>${escapeHtml(description)}</p>` : ""}
-      ${catalogOnly ? '<p class="presidium-catalog-label">Каталожное фото · можно выбрать для подборки</p>' : ""}
       ${variantList}
       ${controls}
     </div>
@@ -1690,7 +1701,7 @@ function groupedCard(key, group) {
   }).join("")}</div>` : "";
   const activeLabel = swatchLabel(item);
   const shadeLine = activeLabel ? shadeSwatch(item) + escapeHtml(activeLabel) : "";
-  return card(item, { key, title: group.title, variantList, shadeLine });
+  return card(item, { key, title: group.title, modelId: group.id, variantList, shadeLine });
 }
 
 function ceremony() {
@@ -1749,13 +1760,14 @@ function extraCard(key, item) {
     `<button class="swatch" data-variant="${attr(variant.id)}" data-group="${attr(item.id)}" ${pressed(active.id === variant.id)} aria-label="${attr(variant.colorLabel)}" title="${attr(variant.colorLabel)}">${dot(visibleName(variant))}</button>`
   ).join("")}</div>`;
   const drape = drapeGroups.get(item.id);
-  if (!drape) return card(active, { key, title: item.title, variantList, shadeLine, extra: true });
+  if (!drape) return card(active, { key, title: item.title, modelId: item.id, variantList, shadeLine, extra: true });
   const side = state.drapeSides[item.id] || drape.defaultDrapeSide;
   const sidePicker = `<div class="choices" role="group" aria-label="Сторона драпировки при взгляде спереди">
     ${Object.entries(drapeSideLabels).map(([value, label]) => `<button type="button" class="choice-button"
       data-drape-side="${value}" data-group="${attr(item.id)}" ${pressed(side === value)}>${label}</button>`).join("")}
   </div>`;
-  return card(visibleDrape(active), { key, title: active.drapeFamilyTitle || item.title, variantList: variantList + sidePicker, shadeLine, extra: true });
+  return card(visibleDrape(active), { key, title: active.drapeFamilyTitle || item.title, modelId: item.id,
+    variantList: variantList + sidePicker, shadeLine, extra: true });
 }
 
 function zoneLinks(parts) {
@@ -1932,7 +1944,7 @@ function recapChoice(key, step) {
   return `<section class="recap-choice${primary ? "" : " recap-choice-empty"}${reserve ? " recap-paired" : ""}">
     <h3>${escapeHtml(title)}</h3>
     ${primary ? `<div class="recap-tiles">
-      ${recapTile(primary, "Основной", reserve ? "" : edit)}
+      ${recapTile(primary, presidiumParts.includes(key) ? "" : "Основной", reserve ? "" : edit)}
       ${reserve ? recapTile(reserve, "На замену") : ""}
     </div>${reserve ? edit : ""}` :
     `<button class="button recap-choose" type="button" data-go="${step}" data-part="${attr(key)}">${recapChooseLabels[key] || "Выбрать"}</button>`}
@@ -2507,13 +2519,9 @@ function render({ focusHeading = false, target = null, preservePosition = false 
   if (presidiumPanel?.firstElementChild?.getAttribute("aria-labelledby") ===
       previousPresidiumPanel?.firstElementChild?.getAttribute("aria-labelledby") && presidiumPanel) {
     presidiumPanel.scrollTop = previousPresidiumPanel?.scrollTop || 0;
+    if (previousPresidiumPanel) preservePresidiumCardPhotos(previousPresidiumPanel, presidiumPanel);
   }
   const presidiumPreview = main.querySelector("[data-presidium-scene]");
-  if (presidiumPanel && !presidiumDependencies) {
-    void preparePresidiumLayers().then(() => {
-      if (state.step === stepIndex.presidium) render();
-    }, () => {});
-  }
   if (presidiumPreview) void mountPresidiumScene(presidiumPreview, presidiumSceneSelection(), previousScene);
   initVenuePhotoGalleries();
   const paletteSlots = main.querySelector(".palette-slots");
@@ -2589,6 +2597,7 @@ function transition(action, part = "") {
   }
   state.step = next;
   state.reached = Math.max(next, state.reached);
+  if (next === stepIndex.venue) void preparePresidiumLayers().catch(() => {});
   const opensPresidiumPart = next === stepIndex.presidium && presidiumTabs.some(([key]) => key === part);
   if (next === stepIndex.presidium) initialisePresidium();
   if (opensPresidiumPart) presidiumTab = part;
@@ -2639,7 +2648,10 @@ function selectPrimary(key, id, tableclothShape, target = { select: id, key, ...
   if (tableclothShape && (tableclothShape !== state.tableShape ||
     !tableShapeItems(key, tableclothShape)?.some(option => option.id === id))) return;
   const [primary, alternate] = selected(key);
-  if (id === primary) setChoice(key, alternate ? [alternate] : []);
+  const singleChoice = presidiumParts.includes(key);
+  if (singleChoice && id === primary) return;
+  if (singleChoice) setChoice(key, [id]);
+  else if (id === primary) setChoice(key, alternate ? [alternate] : []);
   else if (id === alternate) setChoice(key, [alternate, primary]);
   else setChoice(key, alternate ? [id, alternate] : [id]);
   save();
@@ -2648,10 +2660,12 @@ function selectPrimary(key, id, tableclothShape, target = { select: id, key, ...
     preservePosition: state.step === stepIndex.tables || state.step === stepIndex.presidium,
   });
   const [main, reserve] = formatChoice(key);
-  notify((main ? "Основной вариант: " + main : "Основной вариант убран.") + (reserve ? ". На замену: " + reserve : ""));
+  notify(singleChoice ? "Выбрано: " + main :
+    (main ? "Основной вариант: " + main : "Основной вариант убран.") + (reserve ? ". На замену: " + reserve : ""));
 }
 
 function selectReserve(key, id, tableclothShape) {
+  if (presidiumParts.includes(key)) return;
   if (tableclothShape && (tableclothShape !== state.tableShape ||
     !tableShapeItems(key, tableclothShape)?.some(option => option.id === id))) return;
   const [primary, alternate] = selected(key);
@@ -2871,7 +2885,7 @@ function loadProposalDependencies() {
       loadPdfScript("vendor/jspdf.umd.min.js", haveJsPdf),
       loadPdfScript("pdf-inflate.local.js", () => typeof window.pako?.inflate === "function"),
       loadPdfScript("pdf-fonts.local.js", haveFonts),
-      loadPdfScript("pdf-selection.local.js?v=presidium-fitting-2", () => Boolean(window.setDecorProposal?.createPersonalPresentation)),
+      loadPdfScript("pdf-selection.local.js?v=presidium-fitting-3", () => Boolean(window.setDecorProposal?.createPersonalPresentation)),
     ]).catch(error => { proposalDependencies = undefined; throw error; });
   }
   return proposalDependencies;
@@ -3149,7 +3163,8 @@ document.addEventListener("click", event => {
     }
     return;
   }
-  const button = event.target.closest("button");
+  const button = event.target.closest("button") ||
+    event.target.closest(".presidium-panel .card")?.querySelector("[data-fitting-choice]");
   if (!button) return;
   const data = button.dataset;
   if (data.venuePhotoStep !== undefined || data.venuePhotoSlide !== undefined) {
@@ -3235,12 +3250,10 @@ document.addEventListener("click", event => {
   if (data.fittingChoice) {
     const target = { key: data.key, fittingChoice: data.fittingChoice };
     if (data.key === "presidium") toggleExtra(data.key, data.fittingChoice, target);
-    else if (selected(data.key)[0] !== data.fittingChoice) selectPrimary(data.key, data.fittingChoice, undefined, target);
+    else selectPrimary(data.key, data.fittingChoice, undefined, target);
     return;
   }
-  if (data.select && !(presidiumParts.includes(data.key) && selected(data.key)[0] === data.select)) {
-    selectPrimary(data.key, data.select, data.tableclothShape);
-  }
+  if (data.select) selectPrimary(data.key, data.select, data.tableclothShape);
   if (data.reserve) selectReserve(data.key, data.reserve, data.tableclothShape);
   if (data.extra) toggleExtra(data.key, data.extra);
   if (data.photo) showImage(data.photo, Number(data.venuePhotoIndex) || 0);
