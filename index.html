@@ -678,6 +678,118 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 .venue-photo-dot[aria-pressed=true]::after{background:var(--green)}
 @media(prefers-reduced-motion:reduce){.venue-photo-track{scroll-behavior:auto}}
 
+
+.wizard-layout.presidium-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+.presidium-fitting {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 40px);
+  align-items: start;
+}
+.presidium-side {
+  position: sticky;
+  top: calc(var(--wizard-header-height, 0px) + 8px);
+  min-width: 0;
+}
+.presidium-dock { min-width: 0; }
+.presidium-scene {
+  position: relative;
+  aspect-ratio: 1024 / 826;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--sage);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.presidium-scene > img { width: 100%; height: 100%; object-fit: cover; min-height: 0; }
+.presidium-scene-status {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 7px 10px;
+  margin: 0;
+  font-size: 11px;
+  background: var(--paper);
+}
+.presidium-scene-status[hidden] { display: none; }
+.presidium-card-photo { position: relative; }
+.presidium-card-photo .photo-open { border: 0; cursor: pointer; padding: 0; }
+.presidium-card-photo > .card-visual { width: 100%; }
+.presidium-card-photo .card-visual[aria-pressed=true] { outline: 2px solid var(--green); outline-offset: -2px; }
+.presidium-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0 0 12px;
+}
+.presidium-options > .presidium-tabs {
+  position: sticky;
+  top: var(--wizard-header-height, 0px);
+  padding-block: 5px 7px;
+  background: var(--paper);
+  z-index: 2;
+}
+.presidium-tabs button {
+  min-height: 44px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: clamp(10px, 1.3vw, 13px);
+  line-height: 1.15;
+}
+.presidium-tabs button[aria-pressed="true"] { background: var(--sage); border-color: var(--green); }
+.presidium-comment { margin-top: 12px; }
+.presidium-comment textarea { min-height: 66px; }
+.presidium-options { min-width: 0; }
+.presidium-panel > :is(.zone-part, .extras-section) { margin-top: 0; }
+.presidium-options .card-visual img { object-fit: contain; }
+/* Compact presidium swatches keep the original color-dot diameter. */
+.presidium-fitting .card .shade-list:not(.serving-swatches) {
+  gap: 0 1px;
+  margin-inline: 0;
+}
+.presidium-fitting .card .shade-list:not(.serving-swatches) .swatch {
+  width: 30px;
+  height: 32px;
+  min-height: 32px;
+}
+.recap-zone > .presidium-scene { max-width: 560px; margin-bottom: 12px; }
+
+@media (min-width: 901px) {
+  .presidium-panel {
+    max-height: clamp(290px, calc(100dvh - var(--wizard-header-height, 0px) - 90px), 840px);
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding: 4px 7px 4px 3px;
+  }
+}
+@media (max-width: 900px) {
+  .presidium-fitting { display: block; }
+  .presidium-side { display: contents; }
+  .presidium-dock {
+    position: sticky;
+    top: var(--wizard-header-height, 0px);
+    z-index: 2;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding-block: 5px 6px;
+  }
+  .presidium-dock .presidium-scene { height: clamp(100px, 27dvh, 280px); aspect-ratio: auto; }
+  .presidium-dock .presidium-scene > img { object-fit: contain; background: #c5ae95; }
+  .presidium-tabs { margin: 4px 0 0; }
+  .presidium-comment { margin-bottom: 14px; }
+  .presidium-options .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .presidium-options .card-visual { min-height: 0; }
+}
+@media (min-width: 600px) and (max-width: 900px) and (max-height: 500px) {
+  .presidium-dock { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  .presidium-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
+  .presidium-dock .presidium-scene { height: clamp(90px, 26dvh, 140px); }
+}
 </style>
   <script src="catalog.js?v=234a4539c7a4"></script>
   <script src="guest-textile-pairs.local.js"></script>
@@ -719,6 +831,8 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
     </div>
   </dialog>
   <noscript><p class="wrap">Для работы конструктора включите JavaScript.</p></noscript>
+<script src="presidium-scene.js?v=4"></script>
+<script src="presidium-fitting.js?v=4"></script>
 <script>
 "use strict";
 
@@ -1086,6 +1200,9 @@ const eventDecorParts = [
   },
 ];
 const presidiumParts = ["presidiumBackdrops", "presidiumLinens", "presidiumFlorals"];
+const presidiumDraperyIds = new Set(catalog.extras.presidium
+  .filter(group => group.id.startsWith("presidium-drape"))
+  .flatMap(group => [group.id, ...group.variants.map(option => option.id)]));
 const sectionNames = {
   ceremony: "Церемония", presidiumBackdrops: "Задник", presidiumLinens: "Скатерть президиума",
   presidiumFlorals: "Цветочная композиция",
@@ -1099,7 +1216,7 @@ const venueCounts = {
   tables: { label: "Столы", noun: "столов", max: 10 },
 };
 const formKeys = ["names", "date", "venue", "venueOther", "venueComment", "layout", "presidium", "ceremony",
-  "guests", "tables", "comment", "layoutNote", "presidiumNote", "ceremonyNote", ...textilePrintBackdrops.map(option => option.id)];
+  "guests", "tables", "comment", "presidiumComment", "layoutNote", "presidiumNote", "ceremonyNote", ...textilePrintBackdrops.map(option => option.id)];
 const paletteLimit = 3;
 const storeKey = "set-decor-local-preview-v1";
 const state = {
@@ -1215,7 +1332,7 @@ function visibleDrape(item) {
   const sideLabel = drapeSideLabels[side];
   const title = (item.drapeFamilyTitle || group.title) + " · " + item.colorLabel + " · " + sideLabel;
   const image = item.drapeImages[side];
-  return { ...item, image, full: image, title, alt: title };
+  return { ...item, image, full: image, title, alt: title, drapeSide: side };
 }
 const venuePhotos = Object.values(venueAssets).flatMap(({ layout = [], presidium = [], ceremony = [] }) =>
   [...layout, ...presidium, ...ceremony]);
@@ -1499,12 +1616,23 @@ function card(item, { key, title = item.title, variantList = "", shadeLine = "",
     ? `<button type="button" class="button secondary" data-table-runner="${attr(runnerKey)}" ${pressed(current)}>${current ? "Выбрано" : "Выбрать"}</button>`
     : extra ? `<button class="button secondary" data-extra="${attr(item.id)}" data-key="${key}" ${pressed(current)}>${current ? "✓ Добавлено" : "Добавить"}</button>`
     : selectionControls(key, item, tableclothShape);
+  const photo = image(item, `loading="lazy" decoding="async"${contain ? ' class="contain"' : ""}`);
+  const label = tag ? `<small class="visual-label">${escapeHtml(tag)}</small>` : "";
+  const photoLabel = `data-photo="${attr(item.id)}" aria-label="Открыть: ${attr(item.title)}"`;
+  const fittingCard = state.step === stepIndex.presidium && (key === "presidium" || presidiumParts.includes(key));
+  const visual = fittingCard
+    ? `<div class="presidium-card-photo">
+      <button type="button" class="image-button card-visual" data-fitting-choice="${attr(item.id)}"
+        data-key="${key}" ${pressed(extra ? current : selected(key)[0] === item.id)} aria-label="Примерить: ${attr(item.title)}">
+        ${photo}${label}
+      </button>
+      <button type="button" class="photo-open" ${photoLabel}>${brandIcon("eye")}</button>
+    </div>`
+    : `<button class="image-button card-visual" ${photoLabel}>
+      ${photo}<span class="photo-open">${brandIcon("eye")}</span>${label}
+    </button>`;
   return `<article class="card${current ? " selected" : ""}">
-    <button class="image-button card-visual" data-photo="${attr(item.id)}" aria-label="Открыть: ${attr(item.title)}">
-      ${image(item, `loading="lazy" decoding="async"${contain ? ' class="contain"' : ""}`)}
-      <span class="photo-open">${brandIcon("eye")}</span>
-      ${tag ? `<small class="visual-label">${escapeHtml(tag)}</small>` : ""}
-    </button>
+    ${visual}
     <div class="card-copy">
       <h3>${escapeHtml(title)}</h3>
       ${shadeLine ? `<p class="shade-line">${shadeLine}</p>` : description ? `<p>${escapeHtml(description)}</p>` : ""}
@@ -1587,8 +1715,7 @@ function extras(key) {
     <h2 class="subsection-title" id="part-extras-${key}" tabindex="-1">${title}</h2>
     <p class="hint">${description}</p>
     ${list.length ? `<div class="card-grid">${list.map(item => extraCard(key, item)).join("")}</div>` : ""}
-    ${key === "presidium" ? noteInput("drape", "Драпировка стола", "Опишите ткань, цвет или форму") : ""}
-    ${noteInput("extras-" + key, "Что ещё добавить?", "Название, количество или пожелание")}
+    ${key === "presidium" ? "" : noteInput("extras-" + key, "Что ещё добавить?", "Название, количество или пожелание")}
   </section>`;
 }
 function extraCard(key, item) {
@@ -1636,14 +1763,6 @@ function zonePart(key, body, heading = "h2", title = sectionNames[key]) {
     <${heading} id="part-${key}" class="subsection-title" tabindex="-1">${escapeHtml(title)}</${heading}>
     ${body}
   </section>`;
-}
-
-function presidium() {
-  return `${zonePart("presidiumBackdrops", groupedCollection("presidiumBackdrops"))}
-    ${zonePart("presidiumLinens", collectionGrid(presidiumLinenGroups, group => groupedCard("presidiumLinens", group)))}
-    ${zonePart("presidiumFlorals", `<p class="attention-note"><strong>Раздел в процессе доработки.</strong> Цвета композиций подберём под палитру вашей свадьбы.</p>
-      ${flatCollection("presidiumFlorals")}`)}
-    ${extras("presidium")}`;
 }
 
 function selectedPairRunner(item) {
@@ -1817,12 +1936,15 @@ function recapZone(key, title, step, parts) {
   const addons = (state.extras[key] || []).map(id => visibleDrape(items.get(id))).filter(Boolean);
   const { pair, runner, runnerLabel } = key === "tables" ? currentTableTextile() : {};
   const attendance = key === "tables" ? guestCountsLabel() : "";
+  const selection = key === "presidium" ? presidiumSceneSelection() : null;
   const notes = [
     state.notes["extras-" + key]?.trim(),
+    selection && state.form.presidiumComment?.trim() && "Что хотелось бы изменить: " + state.form.presidiumComment.trim(),
     key === "presidium" && state.notes.drape?.trim() && "Драпировка: " + state.notes.drape.trim(),
   ].filter(Boolean);
   return `<section class="recap-zone" aria-labelledby="part-recap-${key}">
     <h2 id="part-recap-${key}" tabindex="-1">${escapeHtml(title)}</h2>
+    ${selection && (selection.backdrop || selection.linen || selection.floral || selection.extras.length) ? presidiumSceneMarkup(selection) : ""}
     ${attendance ? `<p class="hint">${escapeHtml(attendance)} ${recapEdit("Гости и столы", stepIndex.venue, "venue-choice")}</p>` : ""}
     ${key === "tables" && state.tableShape ? `<p class="hint recap-table-shape">${escapeHtml(tableShapes[state.tableShape])}</p>` : ""}
     <div class="recap-components">${parts.map(part => recapChoice(part, step)).join("")}</div>
@@ -2218,7 +2340,7 @@ const screens = [
   ["Площадка", "", venueSetup],
   ["Выберите палитру", "Выберите до трёх оттенков. Первый цвет станет основным, а второй и третий будут дополнительными.", palette],
   ["Зона церемонии", "Выберите форму и оттенок в карточке. При желании добавьте вариант на замену.", ceremony],
-  ["Президиум", "", presidium],
+  ["Президиум", "Выберите наиболее подходящий вариант. Если хотите что-то изменить, напишите об этом в комментарии.", presidium],
   ["Гостевые столы", "", tables],
   ["Дополнительный декор", "", eventDecorScreen],
   ["Ваше оформление", "Проверьте оформление по зонам перед скачиванием PDF.", recap],
@@ -2233,7 +2355,7 @@ const wizardParts = [
   ],
   [],
   [["ceremony", "Варианты церемонии"], ["extras-ceremony", "Дополнительный декор"]],
-  [...presidiumParts.map(key => [key]), ["extras-presidium", "Дополнительный декор"]],
+  [],
   [
     ["table-textile", "Текстиль"],
     ["compositions"],
@@ -2285,7 +2407,7 @@ function wizard() {
         <h1 id="view-title" tabindex="-1">${title}</h1></div>
       ${showParts ? zoneLinks(parts) : ""}
     </div>
-    <div class="wizard-layout">
+    <div class="wizard-layout${state.step === stepIndex.presidium ? " presidium-layout" : ""}">
       <section class="step-panel" aria-labelledby="view-title">
         ${lead && !(skipCeremony && state.step === stepIndex.ceremony) ? `<p class="step-lead">${lead}</p>` : ""}
         ${section()}
@@ -2294,7 +2416,7 @@ function wizard() {
           <button class="button" data-go="next" ${state.step === stepIndex.palette && !hasPalette() ? "disabled" : ""}>${nextLabel()} ${brandIcon("right")}</button>
         </div>` : ""}
       </section>
-      ${state.step < stepIndex.summary ? aside() : ""}
+      ${state.step < stepIndex.summary && state.step !== stepIndex.presidium ? aside() : ""}
     </div>
   </div>`;
 }
@@ -2368,9 +2490,19 @@ function render({ focusHeading = false, target = null, preservePosition = false 
     Object.entries(target).every(([key, value]) => button.dataset[key] === value)
   ));
   const previousTop = preservePosition ? findTarget()?.getBoundingClientRect().top : undefined;
+  const previousScene = main.querySelector(".presidium-dock [data-presidium-scene]");
+  const previousPresidiumPanel = main.querySelector(".presidium-panel");
   wizardHeaderObserver.disconnect();
   paletteCaptionObserver.disconnect();
   main.innerHTML = state.step < 0 ? home() : wizard();
+  layoutPresidiumTabs();
+  const presidiumPanel = main.querySelector(".presidium-panel");
+  if (presidiumPanel?.firstElementChild?.getAttribute("aria-labelledby") ===
+      previousPresidiumPanel?.firstElementChild?.getAttribute("aria-labelledby") && presidiumPanel) {
+    presidiumPanel.scrollTop = previousPresidiumPanel?.scrollTop || 0;
+  }
+  const presidiumPreview = main.querySelector("[data-presidium-scene]");
+  if (presidiumPreview) void mountPresidiumScene(presidiumPreview, presidiumSceneSelection(), previousScene);
   initVenuePhotoGalleries();
   const paletteSlots = main.querySelector(".palette-slots");
   if (paletteSlots) {
@@ -2400,7 +2532,8 @@ function render({ focusHeading = false, target = null, preservePosition = false 
     const focusTarget = findTarget();
     if (focusTarget && previousTop !== undefined) {
       const offset = focusTarget.getBoundingClientRect().top - previousTop;
-      if (offset) window.scrollBy({ top: offset, behavior: "instant" });
+      if (offset && presidiumPanel && !mobilePresidium.matches) presidiumPanel.scrollTop += offset;
+      else if (offset) window.scrollBy({ top: offset, behavior: "instant" });
     }
     focusTarget?.focus({ preventScroll: true });
   }
@@ -2444,6 +2577,9 @@ function transition(action, part = "") {
   }
   state.step = next;
   state.reached = Math.max(next, state.reached);
+  const opensPresidiumPart = next === stepIndex.presidium && presidiumTabs.some(([key]) => key === part);
+  if (next === stepIndex.presidium) initialisePresidium();
+  if (opensPresidiumPart) presidiumTab = part;
   if (next === stepIndex.tables) {
     if (["tablecloths", "napkins", "table-runner"].includes(part)) state.textileMode = "individual";
     if (part === "tableTextilePairs") state.textileMode = "pairs";
@@ -2455,7 +2591,9 @@ function transition(action, part = "") {
   }
   save();
   render({ focusHeading: true });
-  if (part) scrollToPart(document.getElementById("part-" + part));
+  if (opensPresidiumPart) scrollPresidiumPart();
+  else if (next === stepIndex.presidium && !mobilePresidium.matches) alignPresidium();
+  else if (part) scrollToPart(document.getElementById("part-" + part));
 }
 function selectTone(id) {
   const index = state.colors.indexOf(id);
@@ -2485,7 +2623,7 @@ function setChoice(key, ids) {
   else state.choices[key] = ids;
 }
 
-function selectPrimary(key, id, tableclothShape) {
+function selectPrimary(key, id, tableclothShape, target = { select: id, key, ...(tableclothShape && { tableclothShape }) }) {
   if (tableclothShape && (tableclothShape !== state.tableShape ||
     !tableShapeItems(key, tableclothShape)?.some(option => option.id === id))) return;
   const [primary, alternate] = selected(key);
@@ -2494,8 +2632,8 @@ function selectPrimary(key, id, tableclothShape) {
   else setChoice(key, alternate ? [id, alternate] : [id]);
   save();
   render({
-    target: { select: id, key, ...(tableclothShape && { tableclothShape }) },
-    preservePosition: state.step === stepIndex.tables,
+    target,
+    preservePosition: state.step === stepIndex.tables || state.step === stepIndex.presidium,
   });
   const [main, reserve] = formatChoice(key);
   notify((main ? "Основной вариант: " + main : "Основной вариант убран.") + (reserve ? ". На замену: " + reserve : ""));
@@ -2510,7 +2648,7 @@ function selectReserve(key, id, tableclothShape) {
   save();
   render({
     target: { reserve: id, key, ...(tableclothShape && { tableclothShape }) },
-    preservePosition: state.step === stepIndex.tables,
+    preservePosition: state.step === stepIndex.tables || state.step === stepIndex.presidium,
   });
   notify(id === alternate ? "Вариант на замену убран." : "На замену: " + items.get(id).title);
 }
@@ -2680,6 +2818,7 @@ function snapshotProposal() {
     }
     return { key: group.key, title: group.title, rows: [...main, ...alternates, ...extras] };
   }).filter(zone => zone.rows.length);
+  if (state.form.presidiumComment?.trim()) notes.push("Президиум: " + state.form.presidiumComment.trim());
   if (state.notes.drape?.trim()) notes.push("Драпировка стола: " + state.notes.drape.trim());
   return {
     guests, tableCount, coupleNames: state.form.names?.trim(), weddingDate: state.form.date,
@@ -2720,7 +2859,7 @@ function loadProposalDependencies() {
       loadPdfScript("vendor/jspdf.umd.min.js", haveJsPdf),
       loadPdfScript("pdf-inflate.local.js", () => typeof window.pako?.inflate === "function"),
       loadPdfScript("pdf-fonts.local.js", haveFonts),
-      loadPdfScript("pdf-selection.local.js?v=palette-roles", () => Boolean(window.setDecorProposal?.createPersonalPresentation)),
+      loadPdfScript("pdf-selection.local.js?v=presidium-fitting-1", () => Boolean(window.setDecorProposal?.createPersonalPresentation)),
     ]).catch(error => { proposalDependencies = undefined; throw error; });
   }
   return proposalDependencies;
@@ -2830,9 +2969,11 @@ async function download() {
   }
   button.disabled = true;
   const selection = snapshotProposal();
+  const presidiumPreview = presidiumCapture(presidiumSceneSelection()).catch(() => null);
   status.textContent = "Готовим PDF по выбранным вариантам…";
   try {
-    await loadProposalDependencies();
+    const [, preview] = await Promise.all([loadProposalDependencies(), presidiumPreview]);
+    if (preview?.image && preview.complete) selection.presidiumPreview = preview;
     const pdf = await window.setDecorProposal.createPersonalPresentation({
       jsPDF: window.jspdf.jsPDF, selection, terms: proposalTerms, tableclothOffer: proposalTableclothOffer,
       fontData: {
@@ -2916,12 +3057,6 @@ function selectEventDecor(id) {
 
 const variantPreviewRequests = new WeakMap();
 
-function selectBackdropVariant(button) {
-  const group = catalog.presidiumBackdrops.find(model => model.id === button.dataset.group);
-  const option = group?.variants.find(variant => variant.id === button.dataset.variant);
-  return selectPreviewVariant(button, group, option, () => groupedCard("presidiumBackdrops", group));
-}
-
 async function selectPreviewVariant(control, group, option, renderCard) {
   const card = control.closest(".card");
   if (!option || !card) return;
@@ -2975,6 +3110,23 @@ async function selectPreviewVariant(control, group, option, renderCard) {
   }
 }
 
+function toggleExtra(key, id, target = { key, extra: id }) {
+  const options = new Set(state.extras[key] || []);
+  if (options.has(id)) options.delete(id);
+  else {
+    const model = catalog.extras[key]?.find(item => item.variants?.some(option => option.id === id));
+    for (const option of model?.variants || []) options.delete(option.id);
+    if (model) options.delete(model.id);
+    if (key === "presidium" && presidiumDraperyIds.has(id)) {
+      for (const id of options) if (presidiumDraperyIds.has(id)) options.delete(id);
+    }
+    options.add(id);
+  }
+  state.extras[key] = [...options];
+  save();
+  render({ target, preservePosition: key === "presidium" });
+}
+
 document.addEventListener("click", event => {
   const link = event.target.closest(".zone-links a");
   if (link && !event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
@@ -3001,6 +3153,13 @@ document.addEventListener("click", event => {
     if (data.countStep === "up") input.stepUp();
     else input.stepDown();
     updateVenueCount(input);
+    return;
+  }
+  if (data.presidiumTab) {
+    if (data.presidiumTab === presidiumTab) return;
+    presidiumTab = data.presidiumTab;
+    render();
+    scrollPresidiumPart();
     return;
   }
   if (data.go !== undefined) transition(data.go, data.part);
@@ -3038,9 +3197,7 @@ document.addEventListener("click", event => {
   if (data.drapeSide && drapeGroups.has(data.group) && Object.hasOwn(drapeSideLabels, data.drapeSide)) {
     state.drapeSides[data.group] = data.drapeSide;
     save();
-    render({ preservePosition: true });
-    [...document.querySelectorAll("[data-drape-side]")].find(control =>
-      control.dataset.group === data.group && control.dataset.drapeSide === data.drapeSide)?.focus({ preventScroll: true });
+    render({ target: { group: data.group, drapeSide: data.drapeSide }, preservePosition: true });
     return;
   }
   if (data.variant) {
@@ -3050,28 +3207,30 @@ document.addEventListener("click", event => {
       void selectPreviewVariant(button, servingGroup, option, () => extraCard("tables", servingGroup));
       return;
     }
-    if (button.closest('section[aria-labelledby="part-presidiumBackdrops"]')) {
-      void selectBackdropVariant(button);
+    if (button.closest(".presidium-panel")) {
+      choosePresidiumSwatch(data.group, data.variant);
       return;
     }
     state.active[data.group] = data.variant;
     render({ target: { variant: data.variant, group: data.group } });
   }
-  if (data.select) selectPrimary(data.key, data.select, data.tableclothShape);
-  if (data.reserve) selectReserve(data.key, data.reserve, data.tableclothShape);
-  if (data.extra) {
-    const options = new Set(state.extras[data.key] || []);
-    if (options.has(data.extra)) options.delete(data.extra);
-    else {
-      const model = catalog.extras[data.key]?.find(item => item.variants?.some(option => option.id === data.extra));
-      for (const option of model?.variants || []) options.delete(option.id);
-      if (model) options.delete(model.id);
-      options.add(data.extra);
-    }
-    state.extras[data.key] = [...options];
+  if (data.clearPresidiumFloral !== undefined) {
+    setChoice("presidiumFlorals", []);
     save();
-    render({ target: { extra: data.extra, key: data.key } });
+    render({ target: { clearPresidiumFloral: "" }, preservePosition: true });
+    return;
   }
+  if (data.fittingChoice) {
+    const target = { key: data.key, fittingChoice: data.fittingChoice };
+    if (data.key === "presidium") toggleExtra(data.key, data.fittingChoice, target);
+    else if (selected(data.key)[0] !== data.fittingChoice) selectPrimary(data.key, data.fittingChoice, undefined, target);
+    return;
+  }
+  if (data.select && !(presidiumParts.includes(data.key) && selected(data.key)[0] === data.select)) {
+    selectPrimary(data.key, data.select, data.tableclothShape);
+  }
+  if (data.reserve) selectReserve(data.key, data.reserve, data.tableclothShape);
+  if (data.extra) toggleExtra(data.key, data.extra);
   if (data.photo) showImage(data.photo, Number(data.venuePhotoIndex) || 0);
   if (data.download !== undefined) void download();
 });

@@ -1,0 +1,178 @@
+"use strict";
+
+const presidiumTabs = [
+  ["presidiumBackdrops", "Задник"], ["presidiumLinens", "Скатерть"],
+  ["presidiumFlorals", "Флористика"], ["extras-presidium", "Доп. декор"],
+];
+const mobilePresidium = matchMedia("(max-width: 900px)");
+let presidiumTab = presidiumTabs[0][0];
+let presidiumDependencies;
+let lastPresidiumCapture;
+
+function initialisePresidium() {
+  const defaults = {
+    presidiumBackdrops: "backdrop-34215",
+    presidiumLinens: "presidium-linen-6548",
+    presidiumFlorals: "presidium-floral-lower-upper-set",
+  };
+  // A started selection keeps its own choices, including an intentionally absent detail.
+  if (presidiumParts.some(key => selected(key).length)) return;
+  for (const [key, id] of Object.entries(defaults)) {
+    if (items.has(id)) setChoice(key, [id]);
+  }
+}
+
+function choosePresidiumSwatch(groupId, id) {
+  const target = { variant: id, group: groupId };
+  const extra = catalog.extras.presidium.find(group => group.id === groupId);
+  state.active[groupId] = id;
+  if (extra) {
+    const previous = state.extras.presidium || [];
+    if (previous.includes(id)) return;
+    if (extra.variants.some(option => previous.includes(option.id))) {
+      toggleExtra("presidium", id, target);
+      return;
+    }
+  } else if (selected(presidiumTab)[0] !== id) {
+    selectPrimary(presidiumTab, id, undefined, target);
+    return;
+  }
+  render({ target, preservePosition: true });
+}
+
+function presidiumSceneSelection() {
+  return {
+    backdrop: items.get(selected("presidiumBackdrops")[0]),
+    linen: items.get(selected("presidiumLinens")[0]),
+    floral: items.get(selected("presidiumFlorals")[0]),
+    extras: (state.extras.presidium || []).map(id => visibleDrape(items.get(id))).filter(Boolean),
+  };
+}
+
+function presidiumSceneMarkup() {
+  return `<div class="presidium-scene" data-presidium-scene aria-label="Примерка президиума">
+    <p class="presidium-scene-status" role="status" hidden></p>
+  </div>`;
+}
+
+function presidiumCapture(selection) {
+  if (!selection.backdrop || !selection.linen) return Promise.resolve(null);
+  if (!presidiumDependencies) {
+    presidiumDependencies = window.setDecorPresidiumScene.configure()
+      .catch(error => { presidiumDependencies = undefined; throw error; });
+  }
+
+  const key = JSON.stringify([
+    selection.backdrop.id, selection.linen.id, selection.floral?.id,
+    ...selection.extras.map(item => [item.id, item.drapeSide]),
+  ]);
+  if (lastPresidiumCapture?.key === key) return lastPresidiumCapture.promise;
+
+  const promise = presidiumDependencies.then(() => window.setDecorPresidiumScene.capture(selection));
+  lastPresidiumCapture = { key, promise };
+  void promise.catch(() => {
+    if (lastPresidiumCapture?.promise === promise) lastPresidiumCapture = undefined;
+  });
+  return promise;
+}
+
+async function mountPresidiumScene(host, selection, previousScene) {
+  const status = host.querySelector('[role="status"]');
+  const previous = previousScene?.querySelector("img");
+  const fallback = selection.backdrop || selection.linen || selection.floral || selection.extras[0];
+  if (previous) host.prepend(previous);
+  if (!fallback) {
+    status.textContent = "Выберите детали президиума.";
+    status.hidden = false;
+    return;
+  }
+
+  host.setAttribute("aria-busy", "true");
+  try {
+    const preview = await presidiumCapture(selection);
+    if (!host.isConnected) return;
+    const photo = new Image();
+    const reference = preview?.fallback || fallback;
+    photo.src = preview?.image || reference.image;
+    photo.alt = preview?.image ? "Общий вид: " + preview.parts.join(", ") : reference.alt || reference.title;
+    await photo.decode();
+    if (!host.isConnected) return;
+    host.replaceChildren(photo, status);
+    if (!preview?.image || !preview.complete) {
+      status.textContent = preview?.reason || "Добавьте задник и скатерть для примерки.";
+      status.hidden = false;
+    }
+  } catch {
+    if (!host.isConnected) return;
+    const photo = new Image();
+    photo.src = fallback.image;
+    photo.alt = fallback.alt || fallback.title;
+    host.replaceChildren(photo, status);
+    status.textContent = "Примерка не загрузилась. Показано фото выбранной позиции.";
+    status.hidden = false;
+  } finally {
+    host.removeAttribute("aria-busy");
+  }
+}
+
+function presidium() {
+  const panels = {
+    presidiumBackdrops: () => zonePart("presidiumBackdrops", groupedCollection("presidiumBackdrops")),
+    presidiumLinens: () => zonePart("presidiumLinens", collectionGrid(presidiumLinenGroups, group => groupedCard("presidiumLinens", group))),
+    presidiumFlorals: () => zonePart("presidiumFlorals", `<p class="attention-note">Цвет композиции можно подобрать под вашу палитру.
+      Новые формы будут добавляться.</p>
+      <button type="button" class="button secondary" data-clear-presidium-floral="" ${pressed(!selected("presidiumFlorals")[0])}>Без цветов</button>
+      ${flatCollection("presidiumFlorals")}`),
+    "extras-presidium": () => extras("presidium"),
+  };
+  return `<div class="presidium-fitting">
+    <div class="presidium-side">
+      <div class="presidium-dock">${presidiumSceneMarkup()}</div>
+      <div class="presidium-comment">
+        ${field("presidiumComment", "Что хотелось бы изменить?", {
+          multiline: true, placeholder: "Например, изменить цвет композиции или добавить драпировку",
+        })}
+      </div>
+    </div>
+    <div class="presidium-options">
+      <nav class="presidium-tabs" aria-label="Элементы президиума">
+        ${presidiumTabs.map(([key, label]) => `<button type="button" data-presidium-tab="${key}"
+          ${pressed(presidiumTab === key)} aria-controls="presidium-panel">${label}</button>`).join("")}
+      </nav>
+      <div class="presidium-panel" id="presidium-panel">${panels[presidiumTab]()}</div>
+    </div>
+  </div>`;
+}
+
+function layoutPresidiumTabs() {
+  const tabs = main.querySelector(".presidium-tabs");
+  if (!tabs) return;
+  const parent = main.querySelector(mobilePresidium.matches ? ".presidium-dock" : ".presidium-options");
+  if (tabs.parentElement === parent) return;
+  if (mobilePresidium.matches) parent.append(tabs);
+  else parent.prepend(tabs);
+}
+mobilePresidium.addEventListener("change", layoutPresidiumTabs);
+
+function alignPresidium() {
+  const fitting = main.querySelector(".presidium-fitting");
+  const header = main.querySelector(".wizard-header");
+  const position = window.scrollY + fitting.getBoundingClientRect().top - header.offsetHeight - 8;
+  window.scrollTo({ top: Math.max(0, position), behavior: "instant" });
+}
+
+function scrollPresidiumPart() {
+  const heading = document.getElementById("part-" + presidiumTab);
+  if (!mobilePresidium.matches) {
+    alignPresidium();
+    heading.focus({ preventScroll: true });
+    return;
+  }
+  const sticky = main.querySelector(".presidium-dock");
+  const top = main.querySelector(".wizard-header").offsetHeight + sticky.offsetHeight + 8;
+  const rect = heading.getBoundingClientRect();
+  if (rect.top < top || rect.bottom > window.innerHeight - 54) {
+    window.scrollTo({ top: window.scrollY + rect.top - top, behavior: "instant" });
+  }
+  heading.focus({ preventScroll: true });
+}

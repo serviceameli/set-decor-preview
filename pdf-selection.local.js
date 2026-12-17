@@ -151,7 +151,8 @@ async function createPersonalPresentation({ jsPDF, selection, terms, tableclothO
     return imageCache.get(path);
   }
   async function photo(item, x, y, w, h) {
-    const bytes = item.image ? await imageData(item.image) : null;
+    const bytes = item.image?.startsWith("data:image/png;base64,") ? item.image :
+      item.image ? await imageData(item.image) : null;
     if (bytes) {
       try {
         const props = pdf.getImageProperties(bytes);
@@ -324,8 +325,14 @@ async function createPersonalPresentation({ jsPDF, selection, terms, tableclothO
       : place?.title || "";
     const extrasInline = extras.length > 0 && extras.length <= 4;
     if (extrasInline) groupRows.push(["extra", extras]);
+    const preview = zone.key === "presidium" ? selection.presidiumPreview : null;
+    if (preview?.image) {
+      page("Подборка оформления", zone.title, "Общий вид");
+      sectionPages.push({ title: zone.title, number: pdf.getNumberOfPages() });
+      await photo(preview, M, rowTop, CW, rowBottom - rowTop);
+    }
     page("Подборка оформления", zone.title, subtitle);
-    sectionPages.push({ title: zone.title, number: pdf.getNumberOfPages() });
+    if (!preview?.image) sectionPages.push({ title: zone.title, number: pdf.getNumberOfPages() });
     if (groupRows.length) {
       const columns = Math.max(...groupRows.map(([, rows]) => rows.length));
       const height = Math.min(340, (rowBottom - rowTop - (groupRows.length - 1) * rowGap) / groupRows.length);

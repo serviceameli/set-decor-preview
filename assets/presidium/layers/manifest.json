@@ -1,0 +1,819 @@
+{
+  "schema": 1,
+  "canvas": {
+    "width": 1024,
+    "height": 1024
+  },
+  "stage": {
+    "studio": "c9c1c210e5a19af6f8a0ae266a5624a5a9bd1c04382261c991fe6073ad7f7beb.webp",
+    "chairs": "f7837d558ecbc4fcad42058ee0f06f460938dbc2e75eea06fc7b6cbe5590da81.webp"
+  },
+  "items": {
+    "backdrop-34211": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "2c757aa3eec568f3d1c2116359f02363bb6040fe7d8dca49d8f7c3fd0969f330.webp",
+            "backdrop": "eb059d7d293bc5511b9e91080e7d27d195e3a135fdeb9e80e3ab3008b762c658.webp"
+          }
+        }
+      }
+    },
+    "backdrop-34215": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "2c757aa3eec568f3d1c2116359f02363bb6040fe7d8dca49d8f7c3fd0969f330.webp",
+            "backdrop": "863efd3c2f4abdf8c1a61a33f149e3dc5e7b46f287c8dd453d47ce57e6b08f29.webp"
+          }
+        }
+      }
+    },
+    "backdrop-cassiopeia-waves-pale-pink": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "2c757aa3eec568f3d1c2116359f02363bb6040fe7d8dca49d8f7c3fd0969f330.webp",
+            "backdrop": "b6c2dc21dc29fe20022d92592dfb95662eb9e8eaf827492dde9011d8c4eb111e.webp"
+          }
+        }
+      }
+    },
+    "backdrop-34216": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "2c757aa3eec568f3d1c2116359f02363bb6040fe7d8dca49d8f7c3fd0969f330.webp",
+            "backdrop": "e6887aee7871f5bdf7814848d9b2a78c60ad653b4a575193cfcad5e5ec886ee8.webp"
+          }
+        }
+      }
+    },
+    "backdrop-cassiopeia-waves-van-gogh-blue": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "2c757aa3eec568f3d1c2116359f02363bb6040fe7d8dca49d8f7c3fd0969f330.webp",
+            "backdrop": "3c45e84c7c34b48d0f9c26adceceefe46f00b1d59b6b0914e9c923d095c14520.webp"
+          }
+        }
+      }
+    },
+    "backdrop-34214": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "2c757aa3eec568f3d1c2116359f02363bb6040fe7d8dca49d8f7c3fd0969f330.webp",
+            "backdrop": "eeb696a340e13ff91c1897377bee7ec60d7e2d99cdd0a2c8f0d32b9d627c5d13.webp"
+          }
+        }
+      }
+    },
+    "backdrop-34213": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "2c757aa3eec568f3d1c2116359f02363bb6040fe7d8dca49d8f7c3fd0969f330.webp",
+            "backdrop": "0d37b05befb13092d0c439ed25c74e37c0d97be11b7e0181fd14f50a136d2bab.webp"
+          }
+        }
+      }
+    },
+    "backdrop-34212": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "2c757aa3eec568f3d1c2116359f02363bb6040fe7d8dca49d8f7c3fd0969f330.webp",
+            "backdrop": "e7fa0fba68501db20404b132417e1d69af784231fe2e24721a3a01130f539d92.webp"
+          }
+        }
+      }
+    },
+    "backdrop-34210": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "2c757aa3eec568f3d1c2116359f02363bb6040fe7d8dca49d8f7c3fd0969f330.webp",
+            "backdrop": "76685f889e919216bbb7eb80ded146f5caea88e065a27f6ade107e25efe07974.webp"
+          }
+        }
+      }
+    },
+    "backdrop-cassiopeia-waves-dark-night": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "2c757aa3eec568f3d1c2116359f02363bb6040fe7d8dca49d8f7c3fd0969f330.webp",
+            "backdrop": "b671923dcf9ba1643ce78c6ae8f9086260b71223a94fb0d98aa367f27e2f10d5.webp"
+          }
+        }
+      }
+    },
+    "backdrop-pulsar-classic-6eb81db8a0c0": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "ccfd03d51a7b57ce5f8403a345327f2d74e1cb7d796e989af497b327efa9adb9.webp",
+            "backdrop": "5d44360b6afe26129c805c9c6c4b3e335717e3cf3b0dd887e6105c1f8e4c950d.webp"
+          }
+        }
+      }
+    },
+    "backdrop-pulsar-classic-22b96f30fb69": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "ccfd03d51a7b57ce5f8403a345327f2d74e1cb7d796e989af497b327efa9adb9.webp",
+            "backdrop": "726f1e64a03827527652e5005a2e2209e833224c3ab6ec4ddb527a8251da5348.webp"
+          }
+        }
+      }
+    },
+    "backdrop-pulsar-classic-6dbc44748768": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "ccfd03d51a7b57ce5f8403a345327f2d74e1cb7d796e989af497b327efa9adb9.webp",
+            "backdrop": "2714658f148ab895686b7ee974c2b0490cece7c06ca7924595fa0d7b73cb0afb.webp"
+          }
+        }
+      }
+    },
+    "backdrop-pulsar-classic-7f10f487460d": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "ccfd03d51a7b57ce5f8403a345327f2d74e1cb7d796e989af497b327efa9adb9.webp",
+            "backdrop": "afd66e7720565378f50998ef2c1a3cd149ed2a6382a73ef5a65cfb9f4d3a9550.webp"
+          }
+        }
+      }
+    },
+    "backdrop-pulsar-classic-54ad7ceaaf02": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "ccfd03d51a7b57ce5f8403a345327f2d74e1cb7d796e989af497b327efa9adb9.webp",
+            "backdrop": "134677ff365b0fd0c2d0cd5e929901ec89b872a5b474a74a45ce5abd0c5b1a53.webp"
+          }
+        }
+      }
+    },
+    "backdrop-pulsar-classic-09df2c196e9e": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "ccfd03d51a7b57ce5f8403a345327f2d74e1cb7d796e989af497b327efa9adb9.webp",
+            "backdrop": "e4f7bde542f09ac46ea4234b4f383e54df952b22710a35fd1029e0420963d5da.webp"
+          }
+        }
+      }
+    },
+    "backdrop-pulsar-classic-ac6434f65e41": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "ccfd03d51a7b57ce5f8403a345327f2d74e1cb7d796e989af497b327efa9adb9.webp",
+            "backdrop": "7bae0731a631c123f9d53da096df1adc039e0993295d058adbf4c67991d60e18.webp"
+          }
+        }
+      }
+    },
+    "backdrop-pulsar-classic-702fda3f9611": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "ccfd03d51a7b57ce5f8403a345327f2d74e1cb7d796e989af497b327efa9adb9.webp",
+            "backdrop": "787e046f504e54d2b9b2be4593fc0b4dc35c77281fc3e8b35ff57d6d738d3c90.webp"
+          }
+        }
+      }
+    },
+    "backdrop-pulsar-classic-83929e659d0a": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "ccfd03d51a7b57ce5f8403a345327f2d74e1cb7d796e989af497b327efa9adb9.webp",
+            "backdrop": "fb99f635ee46c5c63709864f412b7d8bbc2eba88ccf1d2bbd1b814a9df311979.webp"
+          }
+        }
+      }
+    },
+    "backdrop-pulsar-classic-28d88b21528b": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "ccfd03d51a7b57ce5f8403a345327f2d74e1cb7d796e989af497b327efa9adb9.webp",
+            "backdrop": "7c0788cf470cdbb138c3fb92035b2201af61408773b03817742c07cb561a5305.webp"
+          }
+        }
+      }
+    },
+    "presidium-linen-6548": {
+      "role": "linen",
+      "views": {
+        "default": {
+          "layers": {
+            "linenShadow": "1d342d57d090321eb6c592c22d99713d2a8a504532a7ecf56bfc0c1acff43227.webp",
+            "linen": "d4de7ea4daeee8bd5f667558b3ad93d06da49bbad886a724ba9d8d24c65c9191.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-linen-27618": {
+      "role": "linen",
+      "views": {
+        "default": {
+          "layers": {
+            "linenShadow": "88ed518fc4c38a20f86f425696a13be09786e57df3a39a84c9f9ab16afefd263.webp",
+            "linen": "75bf12a74b931663a17b4f8cde062357b242c6febcb1bf7138411e25bfa42de7.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-linen-27734": {
+      "role": "linen",
+      "views": {
+        "default": {
+          "layers": {
+            "linenShadow": "8731add6ac2440ca241869be059f616169eeda2b7c66efa60a899d39bb919425.webp",
+            "linen": "6dd1defb4fb49f08f5d1bd955c2ee599802d20a91560d038392467bf9a695e63.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-linen-5842": {
+      "role": "linen",
+      "views": {
+        "default": {
+          "layers": {
+            "linenShadow": "f654aacb8ee8996b5fe7461d6d97c53dc19d509f98d54049580b8b0424266156.webp",
+            "linen": "f03820ae25a0caded2141e3a7e96ddda2ce7d2df7faea5f9238b632190b4288d.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-linen-9982": {
+      "role": "linen",
+      "views": {
+        "default": {
+          "layers": {
+            "linenShadow": "1d342d57d090321eb6c592c22d99713d2a8a504532a7ecf56bfc0c1acff43227.webp",
+            "linen": "514731eeb18c0c51cee843d08b53a7d9f713f518af382adf335a3cb33e8eb526.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-linen-2852": {
+      "role": "linen",
+      "views": {
+        "default": {
+          "layers": {
+            "linenShadow": "1d342d57d090321eb6c592c22d99713d2a8a504532a7ecf56bfc0c1acff43227.webp",
+            "linen": "0216a627b4ed98e12cc81a192b5e8163f7f6738ffef867f74c7aebfbc930f2cc.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-linen-27620": {
+      "role": "linen",
+      "views": {
+        "default": {
+          "layers": {
+            "linenShadow": "8731add6ac2440ca241869be059f616169eeda2b7c66efa60a899d39bb919425.webp",
+            "linen": "7fa2a08c12be133acd5122951219bb4d45fea9658d50c5cde4475df180664566.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-linen-6636": {
+      "role": "linen",
+      "views": {
+        "default": {
+          "layers": {
+            "linenShadow": "1d342d57d090321eb6c592c22d99713d2a8a504532a7ecf56bfc0c1acff43227.webp",
+            "linen": "c3989dd01d7cfb84cc2efd0c447992844d480077508080d534e5f8bee36db686.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-linen-6543": {
+      "role": "linen",
+      "views": {
+        "default": {
+          "layers": {
+            "linenShadow": "ac106d34278d2db33f7ae6e8b68144d3af49aea473d2386dfc7dd201270c8939.webp",
+            "linen": "3e39c201a43581c17030354d910f6f6563a0155e4ede38f3ff53920e0ecfe999.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-linen-3623": {
+      "role": "linen",
+      "views": {
+        "default": {
+          "layers": {
+            "linenShadow": "1d342d57d090321eb6c592c22d99713d2a8a504532a7ecf56bfc0c1acff43227.webp",
+            "linen": "c65458035f9f802e0169e711712b06033e635a8af0706fd15842ef2bd3c947ed.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-linen-6619": {
+      "role": "linen",
+      "views": {
+        "default": {
+          "layers": {
+            "linenShadow": "6096e495b8a7bcd27c30f40193ac9d4e7dba60d978008a2ba3edaad1c71e5fa1.webp",
+            "linen": "33fee1ce5d62391b650023c283a3c5a6d14210d33cb49352f312f4d487607315.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-linen-2879": {
+      "role": "linen",
+      "views": {
+        "default": {
+          "layers": {
+            "linenShadow": "892816cd83941b9f81af86ab2b8af9c6c0d2ce7cdf8aec389b995a01acb43423.webp",
+            "linen": "780348a141e238453dc15b7c3fbadddbbe802cad18d8ee1c3dbf611a4a8148aa.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-linen-29152": {
+      "role": "linen",
+      "views": {
+        "default": {
+          "layers": {
+            "linenShadow": "1d342d57d090321eb6c592c22d99713d2a8a504532a7ecf56bfc0c1acff43227.webp",
+            "linen": "852f29ff6e4b9c2c07da890c269a21c3eb9a2f279a2daf2e815f0f5d273dabe4.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-linen-6267": {
+      "role": "linen",
+      "views": {
+        "default": {
+          "layers": {
+            "linenShadow": "45c14a2d78757ff5bdb926b02dfaac0cfd3866b64d55eec32603a17ca922cb00.webp",
+            "linen": "283abc5eddb180b9acc3ca3deae16bfce325ac0a46cb7a112f502ceceb441387.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-floral-lower-upper-set": {
+      "role": "floral",
+      "views": {
+        "default": {
+          "layers": {
+            "tableFlowersShadow": "ba0c18fc200ea702d31c08f516ba0b8a3e837a1cd6c8e31fad681c72bd2590fb.webp",
+            "tableFlowers": "853f0ec2825beb5a825b3dcf67a6503bad5b4a24963e05fed42f51f147b63a04.webp",
+            "floorFlowersShadow": "f810d05eaed0aeda0d65c7570830a5352a9734a112ac9eb840b21a46cad74ba4.webp",
+            "floorFlowers": "d3e30f51ab0361ef888737f6a444b9bf16a8d130a1f43d9960af0a635c623d5f.webp"
+          }
+        }
+      }
+    },
+    "presidium-drape--pearl": {
+      "role": "extra",
+      "views": {
+        "default": {
+          "layers": {
+            "extraShadow": "1b16fd112b75e8f2b56b11aedb43003df717ea455fc6463ef6e15b75aaed4c68.webp",
+            "extraEdgeShadow": "699d1bc56fb6ca7ad0f631e6f1c9459be0a26eb47a1c5682ac0f5112b5f1b881.webp",
+            "extra": "cdb650545dfdf248c1f698cb6030eb1a7dcb2deda4277f651b83b1eaf18c0516.webp"
+          },
+          "linenLayout": "plain",
+          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png"
+        }
+      }
+    },
+    "presidium-drape--coconut-raff": {
+      "role": "extra",
+      "views": {
+        "default": {
+          "layers": {
+            "extraShadow": "1b16fd112b75e8f2b56b11aedb43003df717ea455fc6463ef6e15b75aaed4c68.webp",
+            "extraEdgeShadow": "699d1bc56fb6ca7ad0f631e6f1c9459be0a26eb47a1c5682ac0f5112b5f1b881.webp",
+            "extra": "4f0e55a87561e957606db9181f94f629e45d1038b5644facb33bba04c3c35b0d.webp"
+          },
+          "linenLayout": "plain",
+          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png"
+        }
+      }
+    },
+    "presidium-drape--pale-pink": {
+      "role": "extra",
+      "views": {
+        "default": {
+          "layers": {
+            "extraShadow": "1b16fd112b75e8f2b56b11aedb43003df717ea455fc6463ef6e15b75aaed4c68.webp",
+            "extraEdgeShadow": "699d1bc56fb6ca7ad0f631e6f1c9459be0a26eb47a1c5682ac0f5112b5f1b881.webp",
+            "extra": "3edd60f8bc449198873df24eaf32e0cb4064790648557089409aecd107e3161e.webp"
+          },
+          "linenLayout": "plain",
+          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png"
+        }
+      }
+    },
+    "presidium-drape--sapphire-blue": {
+      "role": "extra",
+      "views": {
+        "default": {
+          "layers": {
+            "extraShadow": "1b16fd112b75e8f2b56b11aedb43003df717ea455fc6463ef6e15b75aaed4c68.webp",
+            "extraEdgeShadow": "699d1bc56fb6ca7ad0f631e6f1c9459be0a26eb47a1c5682ac0f5112b5f1b881.webp",
+            "extra": "b6b64a750e61d2aecd3c735600f5f5ec5b7c7b234733b095e3e498e9f3024247.webp"
+          },
+          "linenLayout": "plain",
+          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png"
+        }
+      }
+    },
+    "presidium-drape--van-gogh-blue": {
+      "role": "extra",
+      "views": {
+        "default": {
+          "layers": {
+            "extraShadow": "1b16fd112b75e8f2b56b11aedb43003df717ea455fc6463ef6e15b75aaed4c68.webp",
+            "extraEdgeShadow": "699d1bc56fb6ca7ad0f631e6f1c9459be0a26eb47a1c5682ac0f5112b5f1b881.webp",
+            "extra": "b1049f3d0554a8ee7c5a1d1766a604e07e1361644089cb1b10e777b5ef01bb0b.webp"
+          },
+          "linenLayout": "plain",
+          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png"
+        }
+      }
+    },
+    "presidium-drape--sakura-pink": {
+      "role": "extra",
+      "views": {
+        "default": {
+          "layers": {
+            "extraShadow": "1b16fd112b75e8f2b56b11aedb43003df717ea455fc6463ef6e15b75aaed4c68.webp",
+            "extraEdgeShadow": "699d1bc56fb6ca7ad0f631e6f1c9459be0a26eb47a1c5682ac0f5112b5f1b881.webp",
+            "extra": "50d2ee83fcc284017a94393a5c60dda2af638d9f85428d7717afb959b38ae3b6.webp"
+          },
+          "linenLayout": "plain",
+          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png"
+        }
+      }
+    },
+    "presidium-drape--ginger-fox": {
+      "role": "extra",
+      "views": {
+        "default": {
+          "layers": {
+            "extraShadow": "1b16fd112b75e8f2b56b11aedb43003df717ea455fc6463ef6e15b75aaed4c68.webp",
+            "extraEdgeShadow": "699d1bc56fb6ca7ad0f631e6f1c9459be0a26eb47a1c5682ac0f5112b5f1b881.webp",
+            "extra": "0d527491f963c8d73266822a8173629cb90a6476acc7f77240602a30d6af7ca1.webp"
+          },
+          "linenLayout": "plain",
+          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png"
+        }
+      }
+    },
+    "presidium-drape--light-green": {
+      "role": "extra",
+      "views": {
+        "default": {
+          "layers": {
+            "extraShadow": "1b16fd112b75e8f2b56b11aedb43003df717ea455fc6463ef6e15b75aaed4c68.webp",
+            "extraEdgeShadow": "699d1bc56fb6ca7ad0f631e6f1c9459be0a26eb47a1c5682ac0f5112b5f1b881.webp",
+            "extra": "d1888aa40c6bb39ac3bfb91b95cecb99a5a2bb61079adf455b7bf04404c3d194.webp"
+          },
+          "linenLayout": "plain",
+          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png"
+        }
+      }
+    },
+    "presidium-drape--garnet": {
+      "role": "extra",
+      "views": {
+        "default": {
+          "layers": {
+            "extraShadow": "1b16fd112b75e8f2b56b11aedb43003df717ea455fc6463ef6e15b75aaed4c68.webp",
+            "extraEdgeShadow": "699d1bc56fb6ca7ad0f631e6f1c9459be0a26eb47a1c5682ac0f5112b5f1b881.webp",
+            "extra": "466d5a4abebea26d5bcea448d6bd6e3fe772a3e1f534cb2dc4ce8dc83371cc61.webp"
+          },
+          "linenLayout": "plain",
+          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png"
+        }
+      }
+    },
+    "presidium-drape--dark-night": {
+      "role": "extra",
+      "views": {
+        "default": {
+          "layers": {
+            "extraShadow": "1b16fd112b75e8f2b56b11aedb43003df717ea455fc6463ef6e15b75aaed4c68.webp",
+            "extraEdgeShadow": "699d1bc56fb6ca7ad0f631e6f1c9459be0a26eb47a1c5682ac0f5112b5f1b881.webp",
+            "extra": "be35dcf05c0d309036ef14759e4c0e5e5d12f879b0e66c6b4f896243c1ab2a73.webp"
+          },
+          "linenLayout": "plain",
+          "maskLinen": "ce46b3d6661547e01af1c39b7715ff939f718087ebe12cfaa715c6e0a23d8a2f.png"
+        }
+      }
+    },
+    "presidium-drape-chiffon--soft-pearl": {
+      "role": "extra",
+      "views": {
+        "left": {
+          "layers": {
+            "extraShadow": "42c3ac260fc72a2d14c4b2f8993f08b5d249db2dd20bcda968cdbae911bd6204.webp",
+            "extraEdgeShadow": "e0435c1d378c1f0d670f6b5c6b13843d1ef3f3e4ac31e641809231d7c0f74f30.webp",
+            "extra": "bb2ac97990282d60e94f4bdb9f8d11359711b0c31ce938836d84ba917befaac6.webp"
+          },
+          "linenLayout": "plain",
+          "maskLinen": "7971f9eea91493720d336bb2898a8660fc8b26694219bae1d64ef026b4eabf15.png"
+        }
+      }
+    },
+    "presidium-drape-chiffon--dusty-pink": {
+      "role": "extra",
+      "views": {
+        "left": {
+          "layers": {
+            "extraShadow": "42c3ac260fc72a2d14c4b2f8993f08b5d249db2dd20bcda968cdbae911bd6204.webp",
+            "extraEdgeShadow": "e0435c1d378c1f0d670f6b5c6b13843d1ef3f3e4ac31e641809231d7c0f74f30.webp",
+            "extra": "ff2fd1fc396bc39303acf348dbcbf571494a940d9f4c90cae3e3e89b2352c94e.webp"
+          },
+          "linenLayout": "plain",
+          "maskLinen": "7971f9eea91493720d336bb2898a8660fc8b26694219bae1d64ef026b4eabf15.png"
+        }
+      }
+    },
+    "presidium-drape-chiffon--light-green": {
+      "role": "extra",
+      "views": {
+        "left": {
+          "layers": {
+            "extraShadow": "42c3ac260fc72a2d14c4b2f8993f08b5d249db2dd20bcda968cdbae911bd6204.webp",
+            "extraEdgeShadow": "e0435c1d378c1f0d670f6b5c6b13843d1ef3f3e4ac31e641809231d7c0f74f30.webp",
+            "extra": "c2664daf76beaab912fa9a0430c6690c239ff1bae865e18a7d13b5e3d2bfd25e.webp"
+          },
+          "linenLayout": "plain",
+          "maskLinen": "7971f9eea91493720d336bb2898a8660fc8b26694219bae1d64ef026b4eabf15.png"
+        }
+      }
+    },
+    "presidium-drape-chiffon--terracotta": {
+      "role": "extra",
+      "views": {
+        "left": {
+          "layers": {
+            "extraShadow": "42c3ac260fc72a2d14c4b2f8993f08b5d249db2dd20bcda968cdbae911bd6204.webp",
+            "extraEdgeShadow": "e0435c1d378c1f0d670f6b5c6b13843d1ef3f3e4ac31e641809231d7c0f74f30.webp",
+            "extra": "17b4de7683a012fb634b24d4364a70f1d59a832cc00582c3d950c973dafb0fe9.webp"
+          },
+          "linenLayout": "plain",
+          "maskLinen": "7971f9eea91493720d336bb2898a8660fc8b26694219bae1d64ef026b4eabf15.png"
+        }
+      }
+    },
+    "presidium-drape-chiffon--burgundy": {
+      "role": "extra",
+      "views": {
+        "left": {
+          "layers": {
+            "extraShadow": "42c3ac260fc72a2d14c4b2f8993f08b5d249db2dd20bcda968cdbae911bd6204.webp",
+            "extraEdgeShadow": "e0435c1d378c1f0d670f6b5c6b13843d1ef3f3e4ac31e641809231d7c0f74f30.webp",
+            "extra": "618e0ef4dd56439613bf4f685f69e2b9e89477def9fb717ae2c140cfcb80f5f0.webp"
+          },
+          "linenLayout": "plain",
+          "maskLinen": "7971f9eea91493720d336bb2898a8660fc8b26694219bae1d64ef026b4eabf15.png"
+        }
+      }
+    },
+    "presidium-drape-left-velvet--pearl": {
+      "role": "extra",
+      "views": {
+        "left": {
+          "layers": {
+            "extraShadow": "b296c4435edbf73bbfb3445d0b251c9294d60f2b6e6b6fa59095b29f3107fc8a.webp",
+            "extraEdgeShadow": "7087ea65da31693684aae1d03e514479ec063d5b301d070cbc95360bf287dafe.webp",
+            "extra": "a2b448f5eabfff63916db655b7a949a55da2b6a2a1ae40fc7b468d6bbb31c062.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-drape-left-velvet--coconut-raff": {
+      "role": "extra",
+      "views": {
+        "left": {
+          "layers": {
+            "extraShadow": "b296c4435edbf73bbfb3445d0b251c9294d60f2b6e6b6fa59095b29f3107fc8a.webp",
+            "extraEdgeShadow": "7087ea65da31693684aae1d03e514479ec063d5b301d070cbc95360bf287dafe.webp",
+            "extra": "4ee4e74e5324bff611379321aa5a7c893e3d98c6e750a03a85e2f2ca5b275d54.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-drape-left-velvet--pale-pink": {
+      "role": "extra",
+      "views": {
+        "left": {
+          "layers": {
+            "extraShadow": "b296c4435edbf73bbfb3445d0b251c9294d60f2b6e6b6fa59095b29f3107fc8a.webp",
+            "extraEdgeShadow": "7087ea65da31693684aae1d03e514479ec063d5b301d070cbc95360bf287dafe.webp",
+            "extra": "4e2fd410c16b8a68fb8576de6dac490234deb83e32b1052b344ac6b6adcf6c9a.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-drape-left-velvet--sapphire-blue": {
+      "role": "extra",
+      "views": {
+        "left": {
+          "layers": {
+            "extraShadow": "b296c4435edbf73bbfb3445d0b251c9294d60f2b6e6b6fa59095b29f3107fc8a.webp",
+            "extraEdgeShadow": "7087ea65da31693684aae1d03e514479ec063d5b301d070cbc95360bf287dafe.webp",
+            "extra": "4b436af32b2027efcf4e85f1394deea92e4b1f2a04f36f3893729fd77eb45b96.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-drape-left-velvet--van-gogh-blue": {
+      "role": "extra",
+      "views": {
+        "left": {
+          "layers": {
+            "extraShadow": "b296c4435edbf73bbfb3445d0b251c9294d60f2b6e6b6fa59095b29f3107fc8a.webp",
+            "extraEdgeShadow": "7087ea65da31693684aae1d03e514479ec063d5b301d070cbc95360bf287dafe.webp",
+            "extra": "fb7aee3eaf0ffcd9b88a4243b7b6ad612a72067aef98bb271690997a872df079.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-drape-left-velvet--sakura-pink": {
+      "role": "extra",
+      "views": {
+        "left": {
+          "layers": {
+            "extraShadow": "b296c4435edbf73bbfb3445d0b251c9294d60f2b6e6b6fa59095b29f3107fc8a.webp",
+            "extraEdgeShadow": "7087ea65da31693684aae1d03e514479ec063d5b301d070cbc95360bf287dafe.webp",
+            "extra": "af9ace80a3db0ae8460d2f3129e0db96c69542d81accca2eff6b384aed995b86.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-drape-left-velvet--ginger-fox": {
+      "role": "extra",
+      "views": {
+        "left": {
+          "layers": {
+            "extraShadow": "b296c4435edbf73bbfb3445d0b251c9294d60f2b6e6b6fa59095b29f3107fc8a.webp",
+            "extraEdgeShadow": "7087ea65da31693684aae1d03e514479ec063d5b301d070cbc95360bf287dafe.webp",
+            "extra": "1b3521b7774559214d7acb224b2e461f88c4ee3c576cbbe3f32f01763cabf7a5.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-drape-left-velvet--light-green": {
+      "role": "extra",
+      "views": {
+        "left": {
+          "layers": {
+            "extraShadow": "b296c4435edbf73bbfb3445d0b251c9294d60f2b6e6b6fa59095b29f3107fc8a.webp",
+            "extraEdgeShadow": "7087ea65da31693684aae1d03e514479ec063d5b301d070cbc95360bf287dafe.webp",
+            "extra": "d3f44e16273507f80e1b7afedd449d21e693b30e6a7f6283155ee00834e744ff.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-drape-left-velvet--garnet": {
+      "role": "extra",
+      "views": {
+        "left": {
+          "layers": {
+            "extraShadow": "b296c4435edbf73bbfb3445d0b251c9294d60f2b6e6b6fa59095b29f3107fc8a.webp",
+            "extraEdgeShadow": "7087ea65da31693684aae1d03e514479ec063d5b301d070cbc95360bf287dafe.webp",
+            "extra": "b2c484b13455529f8928f5d4af9b9cd27108c535084018d9aead0e75178c5e40.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-drape-left-velvet--dark-night": {
+      "role": "extra",
+      "views": {
+        "left": {
+          "layers": {
+            "extraShadow": "b296c4435edbf73bbfb3445d0b251c9294d60f2b6e6b6fa59095b29f3107fc8a.webp",
+            "extraEdgeShadow": "7087ea65da31693684aae1d03e514479ec063d5b301d070cbc95360bf287dafe.webp",
+            "extra": "3299f3ed4f0839130a7979e6cb1af37ee69b6e594fbf88a293f282f69323894b.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-drape-left-chiffon--soft-pearl": {
+      "role": "extra",
+      "views": {
+        "left": {
+          "layers": {
+            "extraShadow": "3c96e73b1a73401ff9e7f421498fe2d30fbc317069028943a48c37467870a99e.webp",
+            "extraEdgeShadow": "4897ce7c8115294c8be173b43a689f5fbba301967d1b037e76f1ef9f29d05eb8.webp",
+            "extra": "20038c5b305d21180577dcfd1cd6643095ce8d6451f576f8d8608edcc86fbecd.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-drape-left-chiffon--dusty-pink": {
+      "role": "extra",
+      "views": {
+        "left": {
+          "layers": {
+            "extraShadow": "3c96e73b1a73401ff9e7f421498fe2d30fbc317069028943a48c37467870a99e.webp",
+            "extraEdgeShadow": "4897ce7c8115294c8be173b43a689f5fbba301967d1b037e76f1ef9f29d05eb8.webp",
+            "extra": "cffb10578014844cba8ac00fa8ca8df5c54a069cb7d4118d6a25a954d9ae0631.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-drape-left-chiffon--light-green": {
+      "role": "extra",
+      "views": {
+        "left": {
+          "layers": {
+            "extraShadow": "3c96e73b1a73401ff9e7f421498fe2d30fbc317069028943a48c37467870a99e.webp",
+            "extraEdgeShadow": "4897ce7c8115294c8be173b43a689f5fbba301967d1b037e76f1ef9f29d05eb8.webp",
+            "extra": "e89586aa642390414a7c86e86cf048633f91dac5ea7cac3fe6218f4f35761015.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-drape-left-chiffon--terracotta": {
+      "role": "extra",
+      "views": {
+        "left": {
+          "layers": {
+            "extraShadow": "3c96e73b1a73401ff9e7f421498fe2d30fbc317069028943a48c37467870a99e.webp",
+            "extraEdgeShadow": "4897ce7c8115294c8be173b43a689f5fbba301967d1b037e76f1ef9f29d05eb8.webp",
+            "extra": "22530808f5bbef9b1ca625ca5a241ef9af434e45baa16f15ceff7934152d816b.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    },
+    "presidium-drape-left-chiffon--burgundy": {
+      "role": "extra",
+      "views": {
+        "left": {
+          "layers": {
+            "extraShadow": "3c96e73b1a73401ff9e7f421498fe2d30fbc317069028943a48c37467870a99e.webp",
+            "extraEdgeShadow": "4897ce7c8115294c8be173b43a689f5fbba301967d1b037e76f1ef9f29d05eb8.webp",
+            "extra": "39c8d360d703369bd60feb6cd4d65e59b861b044e25c2c42024171007a656a6a.webp"
+          },
+          "linenLayout": "plain"
+        }
+      }
+    }
+  }
+}
