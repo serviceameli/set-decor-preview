@@ -32,9 +32,10 @@
     return manifest ? Boolean(view(item, role)) : undefined;
   }
 
-  function describe({ backdrop, linen, floral, extras = [] }) {
+  function describe({ backdrop, neutralTable, linen, floral, extras = [] }) {
     const back = view(backdrop, "backdrop");
     const cloth = view(linen, "linen");
+    const table = cloth || view(neutralTable, "linen");
     const unavailable = [!back && backdrop?.title, !cloth && linen?.title].filter(Boolean);
 
     const candidates = [
@@ -44,24 +45,27 @@
     const overlays = [];
     for (const candidate of candidates) {
       const { view: placement, item } = candidate;
-      if (!cloth || !placement || (placement.linenLayout && placement.linenLayout !== cloth.linenLayout)) {
+      if (!table || !placement || (placement.linenLayout && placement.linenLayout !== table.linenLayout)) {
         unavailable.push(item.title);
       } else {
         overlays.push(candidate);
       }
     }
 
-    const reason = unavailable.length ? "В примерке пока отсутствует: " + unavailable.join(", ") :
-      !backdrop || !linen ? "Для общего вида выберите задник и скатерть." : "";
-    if (!back && !cloth) return { reason };
+    const reason = [
+      unavailable.length ? "В примерке пока отсутствует: " + unavailable.join(", ") + "." : "",
+      !cloth && table ? (linen ? "На сцене показан базовый стол." : "Базовый стол. Выберите скатерть.") : "",
+      !backdrop ? "Выберите задник." : "",
+    ].filter(Boolean).join(" ");
+    if (!back && !table) return { reason };
 
-    const stages = [{ studio: manifest.stage.studio, chairs: cloth && manifest.stage.chairs },
-      back?.layers, cloth?.layers, ...overlays.map(entry => entry.view.layers)].filter(Boolean);
+    const stages = [{ studio: manifest.stage.studio, chairs: table && manifest.stage.chairs },
+      back?.layers, table?.layers, ...overlays.map(entry => entry.view.layers)].filter(Boolean);
     const layers = order.flatMap(slot => stages.flatMap(stage => stage[slot] ? [{ slot, file: stage[slot] }] : []));
     return {
       layers, mask: overlays.find(entry => entry.view.maskLinen)?.view.maskLinen,
       parts: [back && backdrop.title, cloth && linen.title, ...overlays.map(entry => entry.item.title)].filter(Boolean),
-      complete: !reason,
+      complete: Boolean(back && cloth && !unavailable.length),
       reason,
     };
   }

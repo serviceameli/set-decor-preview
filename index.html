@@ -833,8 +833,8 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
     </div>
   </dialog>
   <noscript><p class="wrap">Для работы конструктора включите JavaScript.</p></noscript>
-<script src="presidium-scene.js?v=5"></script>
-<script src="presidium-fitting.js?v=5"></script>
+<script src="presidium-scene.js?v=6"></script>
+<script src="presidium-fitting.js?v=6"></script>
 <script>
 "use strict";
 
@@ -3226,10 +3226,10 @@ document.addEventListener("click", event => {
     state.active[data.group] = data.variant;
     render({ target: { variant: data.variant, group: data.group } });
   }
-  if (data.clearPresidiumFloral !== undefined) {
-    setChoice("presidiumFlorals", []);
+  if (["presidiumLinens", "presidiumFlorals"].includes(data.clearPresidiumPart)) {
+    setChoice(data.clearPresidiumPart, []);
     save();
-    render({ target: { clearPresidiumFloral: "" }, preservePosition: true });
+    render({ target: { clearPresidiumPart: data.clearPresidiumPart }, preservePosition: true });
     return;
   }
   if (data.fittingChoice) {

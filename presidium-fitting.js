@@ -7,19 +7,16 @@ const presidiumTabs = [
 const presidiumRoles = {
   presidiumBackdrops: "backdrop", presidiumLinens: "linen", presidiumFlorals: "floral", presidium: "extra",
 };
+const presidiumDefaultBackdrop = "backdrop-34215";
+const presidiumNeutralTable = "presidium-linen-6548";
 const mobilePresidium = matchMedia("(max-width: 900px)");
 let presidiumTab = presidiumTabs[0][0];
 let presidiumDependencies;
 let lastPresidiumCapture;
 
 function initialisePresidium() {
-  const defaults = {
-    presidiumBackdrops: "backdrop-34215",
-    presidiumLinens: "presidium-linen-6548",
-    presidiumFlorals: "presidium-floral-lower-upper-set",
-  };
-  for (const [key, id] of Object.entries(defaults)) {
-    if (!Object.hasOwn(state.choices, key) && items.has(id)) setChoice(key, [id]);
+  if (!Object.hasOwn(state.choices, "presidiumBackdrops") && items.has(presidiumDefaultBackdrop)) {
+    setChoice("presidiumBackdrops", [presidiumDefaultBackdrop]);
   }
 }
 
@@ -58,6 +55,7 @@ function choosePresidiumSwatch(groupId, id) {
 function presidiumSceneSelection() {
   return {
     backdrop: items.get(selected("presidiumBackdrops")[0]),
+    neutralTable: items.get(presidiumNeutralTable),
     linen: items.get(selected("presidiumLinens")[0]),
     floral: items.get(selected("presidiumFlorals")[0]),
     extras: (state.extras.presidium || []).map(id => visibleDrape(items.get(id))).filter(Boolean),
@@ -130,11 +128,13 @@ async function mountPresidiumScene(host, selection, previousScene) {
 function presidium() {
   const panels = {
     presidiumBackdrops: () => zonePart("presidiumBackdrops", groupedCollection("presidiumBackdrops")),
-    presidiumLinens: () => zonePart("presidiumLinens", collectionGrid(
-      orderPresidiumCards("presidiumLinens", presidiumLinenGroups), group => groupedCard("presidiumLinens", group))),
+    presidiumLinens: () => zonePart("presidiumLinens",
+      `<div class="hint"><button type="button" class="button secondary" data-clear-presidium-part="presidiumLinens"
+        ${pressed(!selected("presidiumLinens")[0])}>Базовый стол</button></div>
+        ${collectionGrid(orderPresidiumCards("presidiumLinens", presidiumLinenGroups), group => groupedCard("presidiumLinens", group))}`),
     presidiumFlorals: () => zonePart("presidiumFlorals", `<p class="attention-note">Цвет композиции можно подобрать под вашу палитру.
       Новые формы будут добавляться.</p>
-      <button type="button" class="button secondary" data-clear-presidium-floral="" ${pressed(!selected("presidiumFlorals")[0])}>Без цветов</button>
+      <button type="button" class="button secondary" data-clear-presidium-part="presidiumFlorals" ${pressed(!selected("presidiumFlorals")[0])}>Без цветов</button>
       ${flatCollection("presidiumFlorals")}`),
     "extras-presidium": () => extras("presidium"),
   };
