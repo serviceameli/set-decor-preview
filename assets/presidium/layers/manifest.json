@@ -2711,6 +2711,100 @@
           }
         }
       }
+    },
+    "presidium-cassiopeia-waves-aqua": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "f83ae90b348fa68339f2ff4f75997346046c3c8037ae8a8b241b24d0b5bf734e.png",
+            "backdrop": "61a2e888b8ef0f3e603e83a174db83faa43122c52259355e48604252ce12aaef.png"
+          }
+        }
+      }
+    },
+    "presidium-pulsar-classic-aqua": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "82feab0d4cb276482a83923fd751fd71a2a9d6dfc6362c4a904f284fa9e184ae.png",
+            "backdrop": "a684f265ae0d01cf17645c64dc8d8a20b8c8c5a9873534e1b68fc8906c9cd37d.png"
+          }
+        }
+      }
+    },
+    "presidium-garden-arch-velvet-aqua": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "bbf6abc6e52b7ce8e7ddbb13e724a83be852729865245fe0ed722c0b69312700.png",
+            "backdrop": "25b1c95481e9b8062c2a3bb0a1190bf61382ce8727e64199a029e2e92df3320b.png"
+          }
+        }
+      }
+    },
+    "presidium-deep-drape-aqua": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdropShadow": "7c764e5667f7b6a2518aaaceb32cbb4adc5f15dcbe662f971d5d55f52b610c27.png",
+            "backdrop": "6c935214c4f0a5bf23473245fc70d4abb305669605dc0a7cf5e10e0c35e906e0.png"
+          }
+        }
+      }
+    },
+    "presidium-high-opening-aqua-pearl": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdrop": "aded4c95376919a0c8a158d6ef434d2b3aca813c24d89be36b231e6493bbc22a.png"
+          }
+        }
+      }
+    },
+    "presidium-pearl-sides-aqua": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdrop": "94e6eed53fca2d9f9774a8ce433d040bf4abc07a6603be9bbd6e5d02c093e50a.png"
+          }
+        }
+      }
+    },
+    "presidium-two-layer-p09-aqua-pearl": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdrop": "c52d60e4808f3f2d99a9c62abffc35ebfb95c8734d560a19d0df40425b7215ba.png"
+          }
+        }
+      }
+    },
+    "backdrop-two-layer-p11-aqua-pearl": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdrop": "b02644eb537bc5dd5d38a4ab0eb3ceebc062e250054dafe160981cca54677f74.png"
+          }
+        }
+      }
+    },
+    "presidium-double-drape-aqua-pearl": {
+      "role": "backdrop",
+      "views": {
+        "default": {
+          "layers": {
+            "backdrop": "a2c0bd8839880e503cfe36deddd1192bbdd8d1731a3feb70140c4a816826a27d.png"
+          }
+        }
+      }
     }
   }
 }

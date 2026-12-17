@@ -682,6 +682,28 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 .wizard-layout.presidium-layout {
   grid-template-columns: minmax(0, 1fr);
 }
+.presidium-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  align-items: center;
+}
+.presidium-heading > .kicker { grid-area: 1 / 1; }
+.presidium-heading > h1 { grid-area: 2 / 1; }
+.presidium-heading .presidium-step-nav {
+  grid-area: 1 / 2 / span 2;
+  position: static;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+}
+@media (max-width: 540px) {
+  .presidium-heading { grid-template-columns: minmax(0, 1fr); }
+  .presidium-heading .presidium-step-nav { grid-area: 3 / 1; justify-content: space-between; }
+}
 .presidium-fitting {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -2414,28 +2436,32 @@ function aside() {
 function wizard() {
   const [title, lead, section] = screens[state.step];
   const skipCeremony = ceremonySkipped();
+  const isPresidium = state.step === stepIndex.presidium;
   const back = state.step === stepIndex.venue ? "home" :
-    state.step === stepIndex.presidium && skipCeremony ? stepIndex.palette : state.step - 1;
+    isPresidium && skipCeremony ? stepIndex.palette : state.step - 1;
   const showParts = state.step !== stepIndex.venue || Boolean(state.form.venue);
   const parts = skipCeremony && state.step === stepIndex.ceremony ? [] : wizardParts[state.step].filter(([key]) =>
     (key !== "recap-extra-decor" || state.eventDecor.length) && (key !== "recap-ceremony" || !skipCeremony));
+  const navigation = state.step < stepIndex.summary ? `<div class="step-actions step-nav-actions${isPresidium ? " presidium-step-nav" : ""}">
+    <button class="plain" data-go="${back}">${brandIcon("right", "icon-back")} Назад</button>
+    <button class="button" data-go="next" ${state.step === stepIndex.palette && !hasPalette() ? "disabled" : ""}>${nextLabel()} ${brandIcon("right")}</button>
+  </div>` : "";
   return `<div class="wrap">
     <div class="wizard-header">
       <nav class="step-bar" aria-label="Шаги конструктора">${steps.map((label, index) => `<button class="step-tab${index < state.reached && index !== state.step ? " visited" : ""}" data-go="${index}" ${index === state.step ? 'aria-current="step"' : ""} ${index > state.reached ? "disabled" : ""}><span class="step-number">${index + 1}</span>${label}</button>`).join("")}</nav>
-      <div class="step-heading"><p class="kicker">Шаг ${state.step + 1} из ${steps.length}</p>
-        <h1 id="view-title" tabindex="-1">${title}</h1></div>
+      <div class="step-heading${isPresidium ? " presidium-heading" : ""}"><p class="kicker">Шаг ${state.step + 1} из ${steps.length}</p>
+        <h1 id="view-title" tabindex="-1">${title}</h1>
+        ${isPresidium ? navigation : ""}
+      </div>
       ${showParts ? zoneLinks(parts) : ""}
     </div>
-    <div class="wizard-layout${state.step === stepIndex.presidium ? " presidium-layout" : ""}">
+    <div class="wizard-layout${isPresidium ? " presidium-layout" : ""}">
       <section class="step-panel" aria-labelledby="view-title">
         ${lead && !(skipCeremony && state.step === stepIndex.ceremony) ? `<p class="step-lead">${lead}</p>` : ""}
         ${section()}
-        ${state.step < stepIndex.summary ? `<div class="step-actions step-nav-actions">
-          <button class="plain" data-go="${back}">${brandIcon("right", "icon-back")} Назад</button>
-          <button class="button" data-go="next" ${state.step === stepIndex.palette && !hasPalette() ? "disabled" : ""}>${nextLabel()} ${brandIcon("right")}</button>
-        </div>` : ""}
+        ${isPresidium ? "" : navigation}
       </section>
-      ${state.step < stepIndex.summary && state.step !== stepIndex.presidium ? aside() : ""}
+      ${state.step < stepIndex.summary && !isPresidium ? aside() : ""}
     </div>
   </div>`;
 }
