@@ -110,6 +110,30 @@ window.SET_DECOR_VENUE_ASSETS = {
         "alt": "Столы полукругом · президиум сбоку",
         "shape": "snake",
         "tables": 1
+      },
+      {
+        "id": "03-layout-3d-seven-rounds-center",
+        "title": "Вариант · Семь круглых столов · 3 + 3 и один по оси",
+        "image": "assets/venues/layout-3d/03-variant-seven-rounds-center-preview-fb0484d2772b.jpg",
+        "full": "assets/venues/layout-3d/03-variant-seven-rounds-center-full-71089648e79b.jpg",
+        "alt": "Вариант · Семь круглых столов · 3 + 3 и один по оси",
+        "tables": 7
+      },
+      {
+        "id": "03-layout-3d-five-rounds-side",
+        "title": "Вариант · Пять круглых столов · президиум у длинной стены",
+        "image": "assets/venues/layout-3d/03-variant-five-rounds-side-preview-1a0baf67f58f.jpg",
+        "full": "assets/venues/layout-3d/03-variant-five-rounds-side-full-8068f8a7889a.jpg",
+        "alt": "Вариант · Пять круглых столов · президиум у длинной стены",
+        "tables": 5
+      },
+      {
+        "id": "03-layout-3d-ten-rounds-center",
+        "title": "Вариант · Десять круглых столов · по пять в ряду",
+        "image": "assets/venues/layout-3d/03-variant-ten-rounds-center-preview-4ec4363e3c20.jpg",
+        "full": "assets/venues/layout-3d/03-variant-ten-rounds-center-full-0a76fc14703d.jpg",
+        "alt": "Вариант · Десять круглых столов · по пять в ряду",
+        "tables": 10
       }
     ],
     "presidium": [
@@ -144,6 +168,70 @@ window.SET_DECOR_VENUE_ASSETS = {
         "image": "assets/venues/04/layout-01.svg",
         "alt": "Два длинных стола с выходом к торцу",
         "shape": "rectangle",
+        "tables": 2
+      },
+      {
+        "id": "04-layout-3d-four-rounds",
+        "title": "Вариант · Четыре круглых стола и президиум",
+        "image": "assets/venues/layout-3d/04-variant-four-rounds-preview-224c24cc3177.jpg",
+        "full": "assets/venues/layout-3d/04-variant-four-rounds-full-eda2efe82ca8.jpg",
+        "alt": "Вариант · Четыре круглых стола и президиум",
+        "tables": 4
+      },
+      {
+        "id": "04-layout-3d-six-rounds",
+        "title": "Вариант · Шесть круглых столов и президиум",
+        "image": "assets/venues/layout-3d/04-variant-six-rounds-preview-89cad2c3305d.jpg",
+        "full": "assets/venues/layout-3d/04-variant-six-rounds-full-98dc41be36f7.jpg",
+        "alt": "Вариант · Шесть круглых столов и президиум",
+        "tables": 6
+      },
+      {
+        "id": "04-layout-3d-three-rounds-left-snake",
+        "title": "Вариант · Три круглых стола и змейка слева",
+        "image": "assets/venues/layout-3d/04-variant-three-rounds-left-snake-preview-c304f8a741fc.jpg",
+        "full": "assets/venues/layout-3d/04-variant-three-rounds-left-snake-full-b86eca78a81c.jpg",
+        "alt": "Вариант · Три круглых стола и змейка слева",
+        "tables": 4
+      },
+      {
+        "id": "04-layout-3d-two-rounds-right-snake",
+        "title": "Вариант · Два круглых стола и змейка справа",
+        "image": "assets/venues/layout-3d/04-variant-two-rounds-right-snake-preview-efdea3e40057.jpg",
+        "full": "assets/venues/layout-3d/04-variant-two-rounds-right-snake-full-6779b0bc024b.jpg",
+        "alt": "Вариант · Два круглых стола и змейка справа",
+        "tables": 3
+      },
+      {
+        "id": "04-layout-3d-two-c-shaped-snakes",
+        "title": "Вариант · Две С-образные змейки",
+        "image": "assets/venues/layout-3d/04-variant-two-c-shaped-snakes-preview-9856898ed504.jpg",
+        "full": "assets/venues/layout-3d/04-variant-two-c-shaped-snakes-full-204871d1a3fb.jpg",
+        "alt": "Вариант · Две С-образные змейки",
+        "tables": 2
+      },
+      {
+        "id": "04-layout-3d-connected-u-shape",
+        "title": "Вариант · Единая П-образная змейка",
+        "image": "assets/venues/layout-3d/04-variant-connected-u-shape-preview-a8a5462ed2e0.jpg",
+        "full": "assets/venues/layout-3d/04-variant-connected-u-shape-full-6312b0e12e70.jpg",
+        "alt": "Вариант · Единая П-образная змейка",
+        "tables": 1
+      },
+      {
+        "id": "04-layout-3d-two-s-shaped-snakes",
+        "title": "Вариант · Две отдельные S-образные змейки",
+        "image": "assets/venues/layout-3d/04-variant-two-s-shaped-snakes-preview-9dee1c809424.jpg",
+        "full": "assets/venues/layout-3d/04-variant-two-s-shaped-snakes-full-cdd0496e91d3.jpg",
+        "alt": "Вариант · Две отдельные S-образные змейки",
+        "tables": 2
+      },
+      {
+        "id": "04-layout-3d-two-diagonal-rings",
+        "title": "Вариант · Два кольцевых стола по диагонали",
+        "image": "assets/venues/layout-3d/04-variant-two-diagonal-rings-preview-b8d137735fb9.jpg",
+        "full": "assets/venues/layout-3d/04-variant-two-diagonal-rings-full-b8941a32507e.jpg",
+        "alt": "Вариант · Два кольцевых стола по диагонали",
         "tables": 2
       }
     ],
@@ -185,6 +273,22 @@ window.SET_DECOR_VENUE_ASSETS = {
         "alt": "Четыре круглых и президиум",
         "shape": "round",
         "tables": 4
+      },
+      {
+        "id": "05-layout-3d-u-shape",
+        "title": "Вариант · П-образный общий стол",
+        "image": "assets/venues/layout-3d/05-variant-u-shape-preview-761e605b5ec9.jpg",
+        "full": "assets/venues/layout-3d/05-variant-u-shape-full-cc075df89efa.jpg",
+        "alt": "Вариант · П-образный общий стол",
+        "tables": 1
+      },
+      {
+        "id": "05-layout-3d-t-shape",
+        "title": "Вариант · Т-образный общий стол",
+        "image": "assets/venues/layout-3d/05-variant-t-shape-preview-49c39954f0a8.jpg",
+        "full": "assets/venues/layout-3d/05-variant-t-shape-full-18a881eeaa00.jpg",
+        "alt": "Вариант · Т-образный общий стол",
+        "tables": 1
       }
     ],
     "presidium": [
@@ -482,6 +586,14 @@ window.SET_DECOR_VENUE_ASSETS = {
         "alt": "Одна змейка · президиум у стены ёлочкой",
         "shape": "snake",
         "tables": 1
+      },
+      {
+        "id": "08-layout-3d-four-rounds-end",
+        "title": "Вариант · Четыре круглых стола · президиум у торца",
+        "image": "assets/venues/layout-3d/08-variant-four-rounds-end-preview-81518b8207c2.jpg",
+        "full": "assets/venues/layout-3d/08-variant-four-rounds-end-full-775af5d597b2.jpg",
+        "alt": "Вариант · Четыре круглых стола · президиум у торца",
+        "tables": 4
       }
     ],
     "presidium": [
@@ -530,6 +642,50 @@ window.SET_DECOR_VENUE_ASSETS = {
         "image": "assets/venues/09/layout-02.svg",
         "alt": "13 кругов и длинный стол · чертёж",
         "tables": 14
+      },
+      {
+        "id": "09-layout-3d-two-extended-serpentine",
+        "title": "Вариант · Две змейки с круглыми секциями и президиум",
+        "image": "assets/venues/layout-3d/panorama-two-extended-serpentine-preview-1df5cf0d15d0.jpg",
+        "full": "assets/venues/layout-3d/panorama-two-extended-serpentine-full-b52b2a4cdbef.jpg",
+        "alt": "Вариант · Две змейки с круглыми секциями и президиум",
+        "shape": "serpentine"
+      },
+      {
+        "id": "09-layout-3d-two-compact-serpentine",
+        "title": "Вариант · Две короткие змейки и отдельный президиум",
+        "image": "assets/venues/layout-3d/panorama-two-compact-serpentine-preview-70d4ae11984e.jpg",
+        "full": "assets/venues/layout-3d/panorama-two-compact-serpentine-full-f443b2d71135.jpg",
+        "alt": "Вариант · Две короткие змейки и отдельный президиум",
+        "shape": "serpentine",
+        "tables": 2
+      },
+      {
+        "id": "09-layout-3d-one-double-sided-serpentine",
+        "title": "Вариант · Одна змейка по центру",
+        "image": "assets/venues/layout-3d/panorama-one-double-sided-serpentine-preview-9b7d537df1e4.jpg",
+        "full": "assets/venues/layout-3d/panorama-one-double-sided-serpentine-full-4212f71d00c2.jpg",
+        "alt": "Вариант · Одна змейка по центру",
+        "shape": "serpentine",
+        "tables": 1
+      },
+      {
+        "id": "09-layout-3d-closed-eight",
+        "title": "Вариант · Замкнутая змейка восьмёркой",
+        "image": "assets/venues/layout-3d/panorama-closed-eight-preview-7c24ef415377.jpg",
+        "full": "assets/venues/layout-3d/panorama-closed-eight-full-b27ce69f68d5.jpg",
+        "alt": "Вариант · Замкнутая змейка восьмёркой",
+        "shape": "serpentine",
+        "tables": 1
+      },
+      {
+        "id": "09-layout-3d-open-u-serpentine",
+        "title": "Вариант · Открытая П-образная змейка",
+        "image": "assets/venues/layout-3d/panorama-open-u-serpentine-preview-aa02d355e671.jpg",
+        "full": "assets/venues/layout-3d/panorama-open-u-serpentine-full-9aff8baf4f69.jpg",
+        "alt": "Вариант · Открытая П-образная змейка",
+        "shape": "serpentine",
+        "tables": 1
       }
     ],
     "presidium": [
@@ -695,6 +851,70 @@ window.SET_DECOR_VENUE_ASSETS = {
         "full": "assets/venues/layout-3d/11-layout-11-full-e9b8e9ea654d.webp",
         "alt": "Кольцо в центре и четыре круглых",
         "tables": 5
+      },
+      {
+        "id": "11-layout-3d-six-rounds-wavy-rows",
+        "title": "Вариант · Шесть круглых секций · две волнистые линии",
+        "image": "assets/venues/layout-3d/11-variant-six-rounds-wavy-rows-preview-c0aba2249ffd.jpg",
+        "full": "assets/venues/layout-3d/11-variant-six-rounds-wavy-rows-full-ca8d52fb479e.jpg",
+        "alt": "Вариант · Шесть круглых секций · две волнистые линии",
+        "tables": 6
+      },
+      {
+        "id": "11-layout-3d-three-rounds-triangle",
+        "title": "Вариант · Три круглых стола треугольником",
+        "image": "assets/venues/layout-3d/11-variant-three-rounds-triangle-preview-d47182790b74.jpg",
+        "full": "assets/venues/layout-3d/11-variant-three-rounds-triangle-full-20c2e4778a33.jpg",
+        "alt": "Вариант · Три круглых стола треугольником",
+        "tables": 3
+      },
+      {
+        "id": "11-layout-3d-five-rounds-center",
+        "title": "Вариант · Пять круглых столов · 2 + 2 и один по оси",
+        "image": "assets/venues/layout-3d/11-variant-five-rounds-center-preview-28c355ebe0b3.jpg",
+        "full": "assets/venues/layout-3d/11-variant-five-rounds-center-full-00b1aad0993e.jpg",
+        "alt": "Вариант · Пять круглых столов · 2 + 2 и один по оси",
+        "tables": 5
+      },
+      {
+        "id": "11-layout-3d-seven-rounds-center",
+        "title": "Вариант · Семь круглых столов · 3 + 3 и один по оси",
+        "image": "assets/venues/layout-3d/11-variant-seven-rounds-center-preview-3bb2387daa5b.jpg",
+        "full": "assets/venues/layout-3d/11-variant-seven-rounds-center-full-06d4db397ebc.jpg",
+        "alt": "Вариант · Семь круглых столов · 3 + 3 и один по оси",
+        "tables": 7
+      },
+      {
+        "id": "11-layout-3d-eight-rounds-perimeter",
+        "title": "Вариант · Восемь круглых столов по периметру",
+        "image": "assets/venues/layout-3d/11-variant-eight-rounds-perimeter-preview-5785ac8561eb.jpg",
+        "full": "assets/venues/layout-3d/11-variant-eight-rounds-perimeter-full-fc401da3f966.jpg",
+        "alt": "Вариант · Восемь круглых столов по периметру",
+        "tables": 8
+      },
+      {
+        "id": "11-layout-3d-six-rounds-close-rows",
+        "title": "Вариант · Шесть круглых столов вплотную · две линии",
+        "image": "assets/venues/layout-3d/11-variant-six-rounds-close-rows-preview-d30379e140fe.jpg",
+        "full": "assets/venues/layout-3d/11-variant-six-rounds-close-rows-full-38d84527e1b0.jpg",
+        "alt": "Вариант · Шесть круглых столов вплотную · две линии",
+        "tables": 6
+      },
+      {
+        "id": "11-layout-3d-eight-rounds-wavy-rows",
+        "title": "Вариант · Восемь круглых секций · две волнистые линии",
+        "image": "assets/venues/layout-3d/11-variant-eight-rounds-wavy-rows-preview-f8034b78135a.jpg",
+        "full": "assets/venues/layout-3d/11-variant-eight-rounds-wavy-rows-full-588c9d5603f5.jpg",
+        "alt": "Вариант · Восемь круглых секций · две волнистые линии",
+        "tables": 8
+      },
+      {
+        "id": "11-layout-3d-four-rounds-one-row",
+        "title": "Вариант · Четыре круглых стола в одной линии",
+        "image": "assets/venues/layout-3d/11-variant-four-rounds-one-row-preview-32dcff790139.jpg",
+        "full": "assets/venues/layout-3d/11-variant-four-rounds-one-row-full-814b85909ec6.jpg",
+        "alt": "Вариант · Четыре круглых стола в одной линии",
+        "tables": 4
       }
     ],
     "presidium": [
@@ -771,6 +991,14 @@ window.SET_DECOR_VENUE_ASSETS = {
         "alt": "Два полукруга с разрывом",
         "shape": "snake",
         "tables": 2
+      },
+      {
+        "id": "12-layout-3d-five-rounds-diagonal",
+        "title": "Вариант · Пять круглых столов по диагонали",
+        "image": "assets/venues/layout-3d/12-variant-five-rounds-diagonal-preview-5ca93d9c9b9b.jpg",
+        "full": "assets/venues/layout-3d/12-variant-five-rounds-diagonal-full-ceb8189e0b09.jpg",
+        "alt": "Вариант · Пять круглых столов по диагонали",
+        "tables": 5
       }
     ],
     "presidium": [
