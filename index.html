@@ -679,7 +679,7 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 @media(prefers-reduced-motion:reduce){.venue-photo-track{scroll-behavior:auto}}
 
 </style>
-  <script src="catalog.js?v=c1a3bab54574"></script>
+  <script src="catalog.js?v=234a4539c7a4"></script>
   <script src="guest-textile-pairs.local.js"></script>
   <script src="venues.local.js?v=e139e19fd28c"></script>
   <script src="venue-sketches.local.js"></script>
@@ -863,7 +863,7 @@ const compositionCards = catalog.compositions.flatMap(item => {
   return group ? (group.ids[0] === item.id ? [group] : []) : [item];
 });
 catalog.tableTextilePairs = window.SET_DECOR_GUEST_TEXTILE_PAIRS || [];
-const tableRunners = new Map(Object.entries(window.SET_DECOR_TABLE_RUNNERS || {}).map(([key, item]) => [
+const tableRunners = new Map(Object.entries({ ...window.SET_DECOR_TABLE_RUNNERS, ...catalog.shapeAwareTableRunners }).map(([key, item]) => [
   key, { ...item, id: `table-runner-${key}`, title: `Раннер · ${item.name}`, catalogId: item.sku },
 ]));
 catalog.palette = [
@@ -1110,6 +1110,11 @@ const state = {
 };
 const shades = new Map(catalog.palette.flatMap(group => group.colors.map(color => [color.id, color])));
 const tableShapes = { round: "Круглый", rectangle: "Прямоугольный", snake: "Змейка" };
+function runnerForShape(runner) {
+  if (!runner?.imagesByShape) return runner;
+  const image = runner.imagesByShape[state.tableShape];
+  return image ? { ...runner, image } : undefined;
+}
 const pairLinenColors = ["Ландыш", ...Array.from(shades.values(), shade => shade.label)];
 const pairLinenOrder = new Map(pairLinenColors.map((color, index) => [color, index]));
 
@@ -1208,7 +1213,7 @@ function visibleDrape(item) {
   if (!group) return item;
   const side = state.drapeSides[group.id] || group.defaultDrapeSide;
   const sideLabel = drapeSideLabels[side];
-  const title = group.title + " · " + item.colorLabel + " · " + sideLabel;
+  const title = (item.drapeFamilyTitle || group.title) + " · " + item.colorLabel + " · " + sideLabel;
   const image = item.drapeImages[side];
   return { ...item, image, full: image, title, alt: title };
 }
@@ -1263,7 +1268,7 @@ try {
     }
     delete state.choices[key];
   }
-  if (saved.tableRunner === "match" || tableRunners.has(saved.tableRunner) || shades.has(saved.tableRunner)) {
+  if (saved.tableRunner === "match" || runnerForShape(tableRunners.get(saved.tableRunner)) || shades.has(saved.tableRunner)) {
     state.tableRunner = saved.tableRunner;
   }
   if (Array.isArray(saved.pairRunners)) {
@@ -1541,6 +1546,7 @@ function groupedCard(key, group) {
     return dot(primary);
   };
   const swatchLabel = option => {
+    if (option.color === "aqua" && option.colorLabel) return option.colorLabel;
     const color = group.variantLabels?.[option.id] || option.colorLabel || shadeName(option.color);
     const fixed = group.fixedSwatchColor !== option.color && shadeName(group.fixedSwatchColor);
     return color && fixed ? fixed + " + " + color : color;
@@ -1615,7 +1621,7 @@ function extraCard(key, item) {
     ${Object.entries(drapeSideLabels).map(([value, label]) => `<button type="button" class="choice-button"
       data-drape-side="${value}" data-group="${attr(item.id)}" ${pressed(side === value)}>${label}</button>`).join("")}
   </div>`;
-  return card(visibleDrape(active), { key, title: item.title, variantList: variantList + sidePicker, shadeLine, extra: true });
+  return card(visibleDrape(active), { key, title: active.drapeFamilyTitle || item.title, variantList: variantList + sidePicker, shadeLine, extra: true });
 }
 
 function zoneLinks(parts) {
@@ -1679,13 +1685,13 @@ function readyTextilePairs() {
 
 function tableRunnerLabel() {
   return state.tableRunner === "match" ? "Подобрать к текстилю" :
-    tableRunners.get(state.tableRunner)?.name || shadeName(state.tableRunner) || "";
+    runnerForShape(tableRunners.get(state.tableRunner))?.name || shadeName(state.tableRunner) || "";
 }
 
 function currentTableTextile() {
   const pairsMode = state.textileMode === "pairs";
   const pair = pairsMode ? items.get(selected("tableTextilePairs")[0]) : null;
-  const runner = pairsMode ? selectedPairRunner(pair) : tableRunners.get(state.tableRunner);
+  const runner = pairsMode ? selectedPairRunner(pair) : runnerForShape(tableRunners.get(state.tableRunner));
   return { pair, runner, runnerLabel: runner?.name || (pairsMode ? "" : tableRunnerLabel()) };
 }
 
@@ -1697,7 +1703,10 @@ function tableRunnerOptions() {
       <button type="button" class="plain" data-table-runner="">Снять выбор</button>
     </div>` : ""}
     <div class="card-grid">
-      ${[...tableRunners].map(([runnerKey, item]) => card(item, { title: item.name, runnerKey })).join("")}
+      ${[...tableRunners].map(([runnerKey, runner]) => {
+        const item = runnerForShape(runner);
+        return item ? card(item, { title: item.name, runnerKey }) : "";
+      }).join("")}
     </div>`, "h3", "Раннеры · дополнительная позиция");
 }
 
@@ -2551,7 +2560,7 @@ document.querySelector("#image-dialog").addEventListener("keydown", event => {
 });
 
 function showImage(id, photoIndex = 0) {
-  const item = visibleDrape(items.get(id)) || photos.get(id) || [...tableRunners.values()].find(runner => runner.id === id);
+  const item = visibleDrape(items.get(id)) || photos.get(id) || runnerForShape([...tableRunners.values()].find(runner => runner.id === id));
   if (!item) return;
   const dialog = document.querySelector("#image-dialog");
   const img = document.querySelector("#dialog-image");
@@ -3009,7 +3018,7 @@ document.addEventListener("click", event => {
     save();
     render({ target: { tableShape: data.tableShape } });
   }
-  if (data.tableRunner === "" || tableRunners.has(data.tableRunner)) {
+  if (data.tableRunner === "" || runnerForShape(tableRunners.get(data.tableRunner))) {
     const runnerKey = data.tableRunner;
     state.tableRunner = state.tableRunner === runnerKey ? "" : runnerKey;
     save();
