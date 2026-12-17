@@ -679,7 +679,7 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
 @media(prefers-reduced-motion:reduce){.venue-photo-track{scroll-behavior:auto}}
 
 </style>
-  <script src="catalog.js?v=d2c07945d57f"></script>
+  <script src="catalog.js?v=c1a3bab54574"></script>
   <script src="guest-textile-pairs.local.js"></script>
   <script src="venues.local.js?v=df2664c097cc"></script>
   <script src="venue-sketches.local.js"></script>
@@ -1104,7 +1104,7 @@ const paletteLimit = 3;
 const storeKey = "set-decor-local-preview-v1";
 const state = {
   step: -1, reached: 0, colors: [],
-  active: {}, choices: {}, extras: {}, notes: {}, form: {}, expanded: {},
+  active: {}, choices: {}, extras: {}, drapeSides: {}, notes: {}, form: {}, expanded: {},
   tableShape: "round", textileMode: "pairs", textileChoices: { tableTextilePairs: {}, tablecloths: {} },
   tableRunner: "", pairRunners: new Set(), eventDecor: [],
 };
@@ -1195,6 +1195,23 @@ const allItems = [
   ...Object.values(catalog.extras).flatMap(list => list.flatMap(item => [item, ...(item.variants || [])])),
 ];
 const items = new Map(allItems.map(item => [item.id, item]));
+const drapeGroups = new Map(catalog.extras.presidium
+  .filter(group => group.defaultDrapeSide && group.variants.every(variant =>
+    variant.drapeImages?.left && variant.drapeImages?.right))
+  .map(group => [group.id, group]));
+const drapeGroupByVariant = new Map([...drapeGroups.values()].flatMap(group =>
+  group.variants.map(variant => [variant.id, group])));
+const drapeSideLabels = { left: "Слева", right: "Справа" };
+
+function visibleDrape(item) {
+  const group = drapeGroupByVariant.get(item?.id);
+  if (!group) return item;
+  const side = state.drapeSides[group.id] || group.defaultDrapeSide;
+  const sideLabel = drapeSideLabels[side];
+  const title = group.title + " · " + item.colorLabel + " · " + sideLabel;
+  const image = item.drapeImages[side];
+  return { ...item, image, full: image, title, alt: title };
+}
 const venuePhotos = Object.values(venueAssets).flatMap(({ layout = [], presidium = [], ceremony = [] }) =>
   [...layout, ...presidium, ...ceremony]);
 guestPdfAssets.venues = new Set(venuePhotos.map(item => item.image));
@@ -1224,6 +1241,10 @@ try {
       const list = catalog.extras[key];
       if (list) state.extras[key] = options.filter(id => list.some(item => item.id === id || item.variants?.some(variant => variant.id === id)));
     }
+  }
+  for (const id of drapeGroups.keys()) {
+    const side = saved.drapeSides?.[id];
+    if (side === "left" || side === "right") state.drapeSides[id] = side;
   }
   const rememberedCloth = state.choices.tablecloths?.[0];
   const legacyPairs = state.choices.tableTextilePairs || [];
@@ -1276,9 +1297,9 @@ try {
 
 function save() {
   try {
-    const { colors, choices, extras, reached, form, tableShape, textileMode, textileChoices, tableRunner, pairRunners, eventDecor } = state;
+    const { colors, choices, extras, drapeSides, reached, form, tableShape, textileMode, textileChoices, tableRunner, pairRunners, eventDecor } = state;
     sessionStorage.setItem(storeKey, JSON.stringify({
-      version: 4, colors, choices, extras, reached, form, tableShape, textileMode, textileChoices,
+      version: 4, colors, choices, extras, drapeSides, reached, form, tableShape, textileMode, textileChoices,
       tableRunner, pairRunners: [...pairRunners], eventDecor,
     }));
   } catch {
@@ -1300,7 +1321,7 @@ const dot = (color, secondTone) => color ? `<span class="dot${secondTone ? " two
 const image = (item, extra = "") => `<img src="${attr(item.image)}" alt="${attr(item.alt || item.title)}" ${extra}>`;
 const pressed = value => `aria-pressed="${Boolean(value)}"`;
 const notice = text => `<p class="notice">${escapeHtml(text)}</p>`;
-const extrasText = key => (state.extras[key] || []).map(id => items.get(id)?.title).filter(Boolean).join(", ");
+const extrasText = key => (state.extras[key] || []).map(id => visibleDrape(items.get(id))?.title).filter(Boolean).join(", ");
 
 function home() {
   return `<section class="wrap hero" aria-labelledby="view-title">
@@ -1587,7 +1608,14 @@ function extraCard(key, item) {
   const variantList = `<div class="shade-list${shadeClass}" role="group" aria-label="Оттенки: ${attr(item.title)}">${variants.map(variant =>
     `<button class="swatch" data-variant="${attr(variant.id)}" data-group="${attr(item.id)}" ${pressed(active.id === variant.id)} aria-label="${attr(variant.colorLabel)}" title="${attr(variant.colorLabel)}">${dot(visibleName(variant))}</button>`
   ).join("")}</div>`;
-  return card(active, { key, title: item.title, variantList, shadeLine, extra: true });
+  const drape = drapeGroups.get(item.id);
+  if (!drape) return card(active, { key, title: item.title, variantList, shadeLine, extra: true });
+  const side = state.drapeSides[item.id] || drape.defaultDrapeSide;
+  const sidePicker = `<div class="choices" role="group" aria-label="Сторона драпировки при взгляде спереди">
+    ${Object.entries(drapeSideLabels).map(([value, label]) => `<button type="button" class="choice-button"
+      data-drape-side="${value}" data-group="${attr(item.id)}" ${pressed(side === value)}>${label}</button>`).join("")}
+  </div>`;
+  return card(visibleDrape(active), { key, title: item.title, variantList: variantList + sidePicker, shadeLine, extra: true });
 }
 
 function zoneLinks(parts) {
@@ -1777,7 +1805,7 @@ function recapChoice(key, step) {
 }
 
 function recapZone(key, title, step, parts) {
-  const addons = (state.extras[key] || []).map(id => items.get(id)).filter(Boolean);
+  const addons = (state.extras[key] || []).map(id => visibleDrape(items.get(id))).filter(Boolean);
   const { pair, runner, runnerLabel } = key === "tables" ? currentTableTextile() : {};
   const attendance = key === "tables" ? guestCountsLabel() : "";
   const notes = [
@@ -2523,7 +2551,7 @@ document.querySelector("#image-dialog").addEventListener("keydown", event => {
 });
 
 function showImage(id, photoIndex = 0) {
-  const item = items.get(id) || photos.get(id) || [...tableRunners.values()].find(runner => runner.id === id);
+  const item = visibleDrape(items.get(id)) || photos.get(id) || [...tableRunners.values()].find(runner => runner.id === id);
   if (!item) return;
   const dialog = document.querySelector("#image-dialog");
   const img = document.querySelector("#dialog-image");
@@ -2631,7 +2659,7 @@ function snapshotProposal() {
       }
     }
     for (const id of state.extras[group.key] || []) {
-      const item = items.get(id);
+      const item = visibleDrape(items.get(id));
       if (item) extras.push({ key: group.key, status: "extra", item });
     }
     const note = state.notes["extras-" + group.key]?.trim();
@@ -2997,6 +3025,14 @@ document.addEventListener("click", event => {
   if (data.pairSlide !== undefined) {
     const track = document.querySelector(".pair-gallery-track");
     if (track) track.scrollTo({ left: Number(data.pairSlide) * track.clientWidth });
+  }
+  if (data.drapeSide && drapeGroups.has(data.group) && Object.hasOwn(drapeSideLabels, data.drapeSide)) {
+    state.drapeSides[data.group] = data.drapeSide;
+    save();
+    render({ preservePosition: true });
+    [...document.querySelectorAll("[data-drape-side]")].find(control =>
+      control.dataset.group === data.group && control.dataset.drapeSide === data.drapeSide)?.focus({ preventScroll: true });
+    return;
   }
   if (data.variant) {
     const servingGroup = servingModelGroups.get(data.servingModel);
