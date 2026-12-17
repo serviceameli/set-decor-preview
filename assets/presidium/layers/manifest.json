@@ -603,6 +603,15 @@
           },
           "linenLayout": "plain",
           "maskLinen": "7971f9eea91493720d336bb2898a8660fc8b26694219bae1d64ef026b4eabf15.png"
+        },
+        "right": {
+          "linenLayout": "plain",
+          "layers": {
+            "extraShadow": "5aaae7469d8be2f19b9c92cfe0e69551570112ede027107e289534f87e92ed5c.png",
+            "extraEdgeShadow": "d6d5c78866aa298f1b2c46b25dbbebe22dcc8c15000531ee169d95d464b3e457.png",
+            "extra": "137be778314eed0a0d81b8574d9ede419a550bfd75151c9fbeb13affbcb0bc0b.png"
+          },
+          "maskLinen": "ee1c972d6996ae9324bafc0b197b2bcb72f72e3cec77d119b914986c0c363653.png"
         }
       }
     },
