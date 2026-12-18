@@ -816,6 +816,26 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
   .presidium-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; }
   .presidium-dock .presidium-scene { height: clamp(90px, 26dvh, 140px); }
 }
+
+.pick-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.pick-actions .button{min-height:48px}
+.pick-help{margin:10px 0;overflow-wrap:anywhere}
+.pick-help .hint{margin-top:5px}
+#link-status{color:var(--green);font-weight:500}
+#link-status.link-warning{color:#8d341c}
+#manual-link{max-width:100%;width:100%;font:inherit;font-size:16px;padding:10px}
+.pick-message{padding-block:clamp(45px,10vw,120px);max-width:650px}
+.pick-message h1{font-size:clamp(30px,4vw,56px)}
+.pick-message p{margin-block:20px}
+.pick-message .button{margin:5px}
+@media(max-width:820px){
+  .pick-footer{flex-direction:column-reverse;align-items:stretch}
+  .pick-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .pick-actions .button:first-child,.pick-actions .button:last-child:nth-child(2){grid-column:1/-1}
+  .pick-actions .button{padding-inline:6px;font-size:12px;gap:5px}
+  .pick-footer>.plain{align-self:flex-start;min-height:44px}
+}
+@media(max-width:380px){.pick-actions{grid-template-columns:1fr}}
 </style>
   <script src="catalog.js?v=234a4539c7a4"></script>
   <script src="guest-textile-pairs.local.js"></script>
@@ -857,6 +877,8 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
     </div>
   </dialog>
   <noscript><p class="wrap">Для работы конструктора включите JavaScript.</p></noscript>
+<script src="vendor/pako-2.2.0.min.js"></script>
+<script src="picks.js?v=1"></script>
 <script src="presidium-scene.js?v=7"></script>
 <script src="presidium-fitting.js?v=7"></script>
 <script>
@@ -1375,19 +1397,21 @@ const sectionItems = {
   ...Object.fromEntries(guestTabs.map(key => [key, key === "tablecloths" ? allGuestLinens : catalog[key] || []])),
 };
 
-try {
-  const saved = JSON.parse(sessionStorage.getItem(storeKey) || "{}");
+function restoreSelection(saved) {
+  for (const key of ["extras-ceremony","extras-presidium","extras-tables","drape"]) {
+    if (typeof saved.notes?.[key] === "string") state.notes[key] = saved.notes[key].slice(0,120);
+  }
   if (Array.isArray(saved.colors)) state.colors = saved.colors.filter(id => shades.has(id)).slice(0, paletteLimit);
   if (saved.choices) {
     for (const [key, options] of Object.entries(saved.choices)) {
       const list = sectionItems[key];
-      if (list && Array.isArray(options)) state.choices[key] = options.filter(id => list.some(item => item.id === id)).slice(0, 2);
+      if (Array.isArray(list) && Array.isArray(options)) state.choices[key] = options.filter(id => list.some(item => item.id === id)).slice(0, 2);
     }
   }
   if (saved.extras) {
     for (const [key, options] of Object.entries(saved.extras)) {
       const list = catalog.extras[key];
-      if (!list || !Array.isArray(options)) continue;
+      if (!Array.isArray(list) || !Array.isArray(options)) continue;
       const available = options.filter(id => list.some(item => item.id === id || item.variants?.some(variant => variant.id === id)));
       const draperyIndex = key === "presidium" ? available.findLastIndex(id => presidiumDraperyIds.has(id)) : -1;
       state.extras[key] = draperyIndex < 0 ? available :
@@ -1427,7 +1451,7 @@ try {
   else if (!legacyPairs.length && (rememberedCloth || state.choices.napkins?.length || state.tableRunner)) state.textileMode = "individual";
   for (const key of formKeys) {
     const value = saved.form?.[key];
-    if (typeof value === "string") {
+    if (typeof value === "string" && (key !== "venue" || !Object.hasOwn(Object.prototype,value))) {
       state.form[key] = Object.hasOwn(venueCounts, key) ? normalizeVenueCount(key, value) : value;
     }
   }
@@ -1443,20 +1467,19 @@ try {
   } else {
     state.reached = [stepIndex.venue, stepIndex.ceremony, stepIndex.presidium, stepIndex.tables, stepIndex.summary][Math.min(4, reached)];
   }
-} catch {
-  // The preview remains usable when session storage is unavailable.
 }
 
-function save() {
-  try {
-    const { colors, choices, extras, drapeSides, reached, form, tableShape, textileMode, textileChoices, tableRunner, pairRunners, eventDecor } = state;
-    sessionStorage.setItem(storeKey, JSON.stringify({
-      version: 4, colors, choices, extras, drapeSides, reached, form, tableShape, textileMode, textileChoices,
-      tableRunner, pairRunners: [...pairRunners], eventDecor,
-    }));
-  } catch {
-    // Selections remain available in memory until this tab closes.
-  }
+function selectionData() {
+  const { colors, choices, extras, notes, drapeSides, reached, form, tableShape, textileMode, textileChoices, tableRunner, pairRunners, eventDecor } = state;
+  return {
+    version: 5, colors, choices, extras, notes, drapeSides, reached, form, tableShape, textileMode, textileChoices,
+    tableRunner, pairRunners: [...pairRunners], eventDecor,
+  };
+}
+function save(typing = false) {
+  const data = selectionData();
+  try { sessionStorage.setItem(storeKey, JSON.stringify(data)); } catch {}
+  pickLinks.sync(data, false, typing);
 }
 
 const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => (
@@ -1498,7 +1521,7 @@ function home() {
       <ol>
         <li><img src="assets/how/01-venue.webp" alt="" width="480" height="480" loading="lazy"><div><strong>Выберите площадку</strong><p>Посмотрите доступные эскизы. Выберите схему столов и места для церемонии и президиума.</p></div></li>
         <li><img src="assets/how/02-decor.webp" alt="" width="480" height="480" loading="lazy"><div><strong>Соберите оформление</strong><p>Выберите палитру, декор для каждой зоны и дополнения.</p></div></li>
-        <li><img src="assets/how/03-send.webp" alt="" width="480" height="480" loading="lazy"><div><strong>Отправьте подборку менеджеру по декору</strong><p>Впишите дату и пожелания на шаге «Итог», скачайте PDF и отправьте его менеджеру.</p></div></li>
+        <li><img src="assets/how/03-send.webp" alt="" width="480" height="480" loading="lazy"><div><strong>Отправьте подборку менеджеру по декору</strong><p>На шаге «Итог» укажите дату и пожелания. Отправьте менеджеру ссылку на подборку или скачайте PDF.</p></div></li>
         <li><img src="assets/how/04-visualization.webp" alt="" width="480" height="480" loading="lazy"><div><strong>Подготовим визуализацию</strong><p>Покажем, как выбранный декор будет выглядеть на вашей площадке.</p></div></li>
       </ol>
     </div>
@@ -2275,6 +2298,7 @@ function venueSetup() {
       ${venueCountField("tables")}
     </div>
     ${venueFeedback("choice")}
+    <p class="hint">Ссылка обновляется автоматически. По ней будут видны ваш выбор и заполненные поля.</p>
     <p class="hint venue-lead">${value ? "Выберите схему столов и места для президиума и церемонии." :
       "После выбора площадки здесь появятся схемы столов и варианты мест для президиума и церемонии."}</p>
     ${value === "other" ? field("venueOther", "Название или адрес") : ""}
@@ -2355,6 +2379,7 @@ function recap() {
   const eventExtras = eventDecorSelection();
   const venue = venueName();
   return `<div class="recap-preview">
+    ${pickLinks.changes()}
     <div class="recap-overview">
       <section class="recap-palette" aria-labelledby="part-recap-venue">
         <div class="recap-choice-header"><h2 id="part-recap-venue" tabindex="-1">Площадка</h2>${recapEdit("Площадка", stepIndex.venue)}</div>
@@ -2384,10 +2409,14 @@ function recap() {
     </section>
   </div>
   <p class="hint">Доставка, монтаж и демонтаж входят в оформление под ключ. Наличие, состав и стоимость уточняются при согласовании.</p>
-  <p class="hint">Тестовая подборка сохраняется у вас.</p>
-  <div class="step-actions">
+  <div class="step-actions pick-footer">
     <button class="plain" data-go="${stepIndex.extraDecor}">${brandIcon("right", "icon-back")} Назад</button>
-    <button class="button" data-download>Скачать PDF ${brandIcon("right", "icon-download")}</button>
+    ${pickLinks.controls()}
+  </div>
+  <div class="pick-help">
+    <p id="link-status" class="hint" role="status"></p>
+    <input id="manual-link" type="text" aria-label="Ссылка на подборку" readonly hidden>
+    <p class="hint">По ссылке видны все выбранные позиции, имена, дата и пожелания. После изменений отправьте новую ссылку.</p>
   </div>
   <p class="hint" id="export-status" role="status"></p>`;
 }
@@ -2399,7 +2428,7 @@ const screens = [
   ["Президиум", "Выберите наиболее подходящий вариант. Если хотите что-то изменить, напишите об этом в комментарии.", presidium],
   ["Гостевые столы", "", tables],
   ["Дополнительный декор", "", eventDecorScreen],
-  ["Ваше оформление", "Проверьте оформление по зонам перед скачиванием PDF.", recap],
+  ["Ваше оформление", "Проверьте оформление по зонам. Поделитесь ссылкой или скачайте PDF.", recap],
 ];
 const wizardParts = [
   [
@@ -2555,6 +2584,7 @@ function render({ focusHeading = false, target = null, preservePosition = false 
   wizardHeaderObserver.disconnect();
   paletteCaptionObserver.disconnect();
   main.innerHTML = state.step < 0 ? home() : wizard();
+  pickLinks.updateView();
   layoutPresidiumTabs();
   const presidiumPanel = main.querySelector(".presidium-panel");
   if (presidiumPanel?.firstElementChild?.getAttribute("aria-labelledby") ===
@@ -3036,6 +3066,7 @@ async function download() {
   }
   button.disabled = true;
   const selection = snapshotProposal();
+  for (const label of pickLinks.missing()) selection.notes.push("Уточнить по сохранённой подборке: " + label);
   const presidiumPreview = presidiumCapture(presidiumSceneSelection()).catch(() => null);
   status.textContent = "Готовим PDF по выбранным вариантам…";
   try {
@@ -3195,7 +3226,7 @@ function toggleExtra(key, id, target = { key, extra: id }) {
 }
 
 document.addEventListener("click", event => {
-  const link = event.target.closest(".zone-links a");
+  const link = event.target.closest(".zone-links a, .skip-link");
   if (link && !event.defaultPrevented && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
     const heading = document.getElementById(link.hash.slice(1));
     if (heading) {
@@ -3298,6 +3329,7 @@ document.addEventListener("click", event => {
   if (data.reserve) selectReserve(data.key, data.reserve, data.tableclothShape);
   if (data.extra) toggleExtra(data.key, data.extra);
   if (data.photo) showImage(data.photo, Number(data.venuePhotoIndex) || 0);
+  if (data.sendPick) void pickLinks.send(data.sendPick);
   if (data.download !== undefined) void download();
 });
 
@@ -3325,7 +3357,7 @@ main.addEventListener("change", event => {
 
 main.addEventListener("input", event => {
   const input = event.target;
-  if (input.dataset.note) state.notes[input.dataset.note] = input.value;
+  if (input.dataset.note) { state.notes[input.dataset.note] = input.value; save(true); }
   if (Object.hasOwn(venueCounts, input.dataset.field)) {
     if (input.validity.rangeOverflow) input.value = input.max;
     if (input.validity.valid) updateVenueCount(input);
@@ -3342,11 +3374,38 @@ main.addEventListener("input", event => {
       input.removeAttribute("aria-invalid");
       venueNote.querySelector("[data-venue-feedback]").hidden = true;
     }
-    save();
+    save(true);
   }
 });
 
-render();
+async function startConstructor() {
+  if (!pickLinks.hasLink) {
+    try { restoreSelection(JSON.parse(sessionStorage.getItem(storeKey) || "{}")); } catch {}
+    render();
+    return;
+  }
+  const header = document.querySelector("#header-action");
+  header.disabled = true;
+  main.innerHTML = '<div class="wrap pick-message" role="status">Открываем подборку…</div>';
+  try {
+    const data = await pickLinks.load();
+    restoreSelection(data);
+    state.step = state.reached = stepIndex.summary;
+    pickLinks.savedLabels(data);
+    pickLinks.sync(selectionData(), true);
+    render();
+    header.disabled = false;
+  } catch (error) {
+    main.innerHTML = '<div class="wrap pick-message" role="alert"><h1>Подборка не открылась</h1><p>' +
+      (error.message === "missing" ? "Срок хранения истёк или ссылка неверна. Попросите пару прислать новую ссылку или PDF." :
+        "Проверьте интернет и убедитесь, что ссылка скопирована целиком. Можно попросить пару прислать её ещё раз или отправить PDF.") +
+      '</p><button type="button" class="button" id="retry-pick">Повторить</button><a class="button secondary" id="leave-pick">Вернуться на сайт</a></div>';
+    document.querySelector("#retry-pick").onclick = () => location.reload();
+    document.querySelector("#leave-pick").href = location.href.split("#")[0];
+    document.querySelector("#leave-pick").onclick = event => { event.preventDefault(); history.replaceState(null,"",location.href.split("#")[0]); location.reload(); };
+  }
+}
+void startConstructor();
 
 </script>
 </body>
