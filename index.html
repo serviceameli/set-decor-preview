@@ -2416,7 +2416,7 @@ function recap() {
   <div class="pick-help">
     <p id="link-status" class="hint" role="status"></p>
     <input id="manual-link" type="text" aria-label="Ссылка на подборку" readonly hidden>
-    <p class="hint">По ссылке видны все выбранные позиции, имена, дата и пожелания. После изменений отправьте новую ссылку.</p>
+    <p class="hint">Чтобы отправить подборку, нажмите «Скопировать ссылку». Если нужен PDF, нажмите «Скачать PDF» и отправьте скачанный файл. После изменений скопируйте новую ссылку.</p>
   </div>
   <p class="hint" id="export-status" role="status"></p>`;
 }
@@ -3088,13 +3088,7 @@ async function download() {
     document.body.append(link);
     link.click();
     link.remove();
-    status.replaceChildren("PDF готов. ");
-    const open = document.createElement("a");
-    open.href = url;
-    open.target = "_blank";
-    open.rel = "noopener";
-    open.textContent = "Открыть PDF";
-    status.append(open);
+    status.textContent = "PDF скачивается. Отправьте скачанный файл или нажмите «Скопировать ссылку», чтобы поделиться подборкой.";
     setTimeout(() => URL.revokeObjectURL(url), 300000);
   } catch (error) {
     console.error(error);
