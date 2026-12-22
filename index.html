@@ -878,7 +878,7 @@ h3{font-size:22px;letter-spacing:-.025em;line-height:1.35}
   </dialog>
   <noscript><p class="wrap">Для работы конструктора включите JavaScript.</p></noscript>
 <script src="vendor/pako-2.2.0.min.js"></script>
-<script src="picks.js?v=1"></script>
+<script src="picks.js?v=pdf-https-2"></script>
 <script src="presidium-scene.js?v=7"></script>
 <script src="presidium-fitting.js?v=7"></script>
 <script>
@@ -2414,6 +2414,11 @@ function recap() {
     ${pickLinks.controls()}
   </div>
   <div class="pick-help">
+    <section id="saved-pick" hidden aria-labelledby="saved-pick-title">
+      <h2 id="saved-pick-title">Ссылка на вашу подборку</h2>
+      <input id="saved-pick-link" type="url" readonly aria-label="Постоянная ссылка на сохранённую подборку" style="width:100%;min-width:0">
+      <p class="hint">Подборка сохранена. Ссылка действует два года. Передавайте её только участникам подготовки: по ней видны ваш выбор и заполненные поля.</p>
+    </section>
     <p id="link-status" class="hint" role="status"></p>
     <input id="manual-link" type="text" aria-label="Ссылка на подборку" readonly hidden>
     <p class="hint">Чтобы отправить подборку, нажмите «Скопировать ссылку». Если нужен PDF, нажмите «Скачать PDF» и отправьте скачанный файл. После изменений скопируйте новую ссылку.</p>
@@ -3053,7 +3058,7 @@ function proposalFilename(selection) {
   return components.filter(Boolean).join(" · ") + ".pdf";
 }
 
-async function download() {
+async function download({fromLink = false} = {}) {
   const status = document.querySelector("#export-status");
   const button = document.querySelector("[data-download]");
   if (button.disabled) return;
@@ -3065,12 +3070,27 @@ async function download() {
     return;
   }
   button.disabled = true;
+  // Open under the original click gesture; blocked popups fall back to this tab.
+  const targetName = "SetDecorPDF" + Date.now();
+  const target = fromLink ? null : window.open("", targetName);
+  if (target) {
+    target.opener = null;
+    target.document.title = "Готовим PDF · Set Decor";
+    target.document.body.textContent = "Готовим PDF. Постоянная ссылка остаётся на странице подборки.";
+  }
+  const originalData = JSON.stringify(selectionData());
   const selection = snapshotProposal();
   for (const label of pickLinks.missing()) selection.notes.push("Уточнить по сохранённой подборке: " + label);
   const presidiumPreview = presidiumCapture(presidiumSceneSelection()).catch(() => null);
   status.textContent = "Готовим PDF по выбранным вариантам…";
   try {
-    const [, preview] = await Promise.all([loadProposalDependencies(), presidiumPreview]);
+    const [saved, preview, capacity] = await Promise.all([
+      pickLinks.ensureSaved(selectionData()), presidiumPreview,
+      fetch("/api/setdecor/v1/picks/pdf/health", {cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer",redirect:"error"})
+        .then(async response => { if (!response.ok) throw Error("pdf-service-unavailable"); return response.json(); }),
+      loadProposalDependencies(),
+    ]);
+    if (capacity.version !== 1 || capacity.max_bytes !== 16 * 1024 * 1024) throw Error("pdf-service-unavailable");
     if (preview?.image) selection.presidiumPreview = preview;
     const pdf = await window.setDecorProposal.createPersonalPresentation({
       jsPDF: window.jspdf.jsPDF, selection, terms: proposalTerms, tableclothOffer: proposalTableclothOffer,
@@ -3081,18 +3101,37 @@ async function download() {
       inflate: window.pako.inflate,
       readImage: readPdfPhoto,
     });
-    const url = URL.createObjectURL(pdf.output("blob"));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = proposalFilename(selection);
-    document.body.append(link);
-    link.click();
-    link.remove();
-    status.textContent = "PDF скачивается. Отправьте скачанный файл или нажмите «Скопировать ссылку», чтобы поделиться подборкой.";
-    setTimeout(() => URL.revokeObjectURL(url), 300000);
+    if (JSON.stringify(selectionData()) !== originalData) throw Error("selection-changed");
+    const bytes = pdf.output("arraybuffer");
+    if (bytes.byteLength > capacity.max_bytes) throw Error("pdf-too-large");
+    const transfer = new DataTransfer();
+    transfer.items.add(new File([bytes], "SetDecor.pdf", {type:"application/pdf"}));
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.enctype = "multipart/form-data";
+    form.action = "/api/setdecor/v1/picks/pdf" + saved.fragment;
+    form.target = target ? targetName : "_self";
+    form.hidden = true;
+    const file = document.createElement("input");
+    file.type = "file";
+    file.name = "pdf";
+    file.files = transfer.files;
+    if (file.files.length !== 1) throw Error("pdf-file-input-unavailable");
+    form.append(file);
+    document.body.append(form);
+    form.submit();
+    setTimeout(() => form.remove(), 30000);
+    status.textContent = "PDF передаётся для скачивания по HTTPS. Ссылка на сохранённую подборку указана выше.";
   } catch (error) {
     console.error(error);
-    status.textContent = "Не удалось скачать PDF. Попробуйте ещё раз.";
+    if (target && !target.closed) target.close();
+    status.textContent = error.message === "selection-changed"
+      ? "Выбор изменился во время подготовки PDF. Скачайте обновлённый вариант."
+      : error.message === "selection-save-failed"
+        ? "Не удалось подтвердить сохранение подборки. Выбор остался в этом браузере; проверьте интернет и повторите."
+        : error.message === "pdf-too-large"
+          ? "PDF слишком большой для скачивания. Отправьте менеджеру сохранённую ссылку на подборку."
+          : "Не удалось получить PDF по HTTPS. Выбор сохранён в браузере. Попробуйте ещё раз или отправьте ссылку на подборку.";
   } finally {
     button.disabled = false;
   }
@@ -3373,6 +3412,7 @@ main.addEventListener("input", event => {
 });
 
 async function startConstructor() {
+  const requestedPdf = new URL(location.href).searchParams.get("setdecor-pdf") === "1";
   if (!pickLinks.hasLink) {
     try { restoreSelection(JSON.parse(sessionStorage.getItem(storeKey) || "{}")); } catch {}
     render();
@@ -3389,6 +3429,7 @@ async function startConstructor() {
     pickLinks.sync(selectionData(), true);
     render();
     header.disabled = false;
+    if (requestedPdf) void download({fromLink:true});
   } catch (error) {
     main.innerHTML = '<div class="wrap pick-message" role="alert"><h1>Подборка не открылась</h1><p>' +
       (error.message === "missing" ? "Срок хранения истёк или ссылка неверна. Попросите пару прислать новую ссылку или PDF." :

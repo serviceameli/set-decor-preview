@@ -126,6 +126,11 @@ const pickLinks = (() => {
     if (!node) return;
     const fallback = document.querySelector("#manual-link");
     if (fallback && (text || current?.url !== fallback.value)) fallback.hidden = true;
+    const saved = current?.fragment.startsWith(stored) && !failure;
+    const field = document.querySelector("#saved-pick-link");
+    const panel = document.querySelector("#saved-pick");
+    if (panel) panel.hidden = !saved;
+    if (field) field.value = saved ? current.url : "";
     const big = (current?.fragment.length || 0) > 1900;
     node.textContent = text || (failure ? "Не удалось обновить ссылку. Скачайте PDF или повторите попытку." :
       current?.fragment.startsWith(stored) ? "Подборка сохранена. Ссылка действует два года с момента создания." :
@@ -138,6 +143,7 @@ const pickLinks = (() => {
   function address(revision) {
     if (revision !== current) return;
     const url = new URL(location.href);
+    url.searchParams.delete("setdecor-pdf");
     url.hash = revision.fragment;
     revision.url = url.href;
     try {
@@ -151,6 +157,12 @@ const pickLinks = (() => {
     }
   }
   async function shorten(revision) {
+    if (revision?.promise) return revision.promise;
+    if (current !== revision || !revision?.fragment.startsWith(inline)) return;
+    revision.promise = shortenNow(revision);
+    try { await revision.promise; } finally { delete revision.promise; }
+  }
+  async function shortenNow(revision) {
     if (current !== revision || !revision.bytes || revision.saving || !revision.fragment.startsWith(inline)) return;
     revision.saving = true;
     updateView();
@@ -238,6 +250,15 @@ const pickLinks = (() => {
       }
     }
   }
+  async function ensureSaved(data) {
+    sync(data);
+    const revision = current;
+    if (!revision || failure) throw Error("selection-save-failed");
+    if (revision.fragment.startsWith(inline)) await shorten(revision);
+    if (current !== revision) throw Error("selection-changed");
+    if (failure || !revision.fragment.startsWith(stored)) throw Error("selection-save-failed");
+    return {url:revision.url, fragment:revision.fragment};
+  }
   function controls() {
     const copyIcon = '<svg class="brand-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></svg>';
     return `<div class="pick-actions">
@@ -255,6 +276,6 @@ const pickLinks = (() => {
     else if (current) address(current);
   });
   window.addEventListener("online", () => queue(current));
-  return {hasLink, load, savedLabels, sync, controls, send, updateView, changes,
+  return {hasLink, load, savedLabels, sync, controls, send, updateView, changes, ensureSaved,
     missing:()=>frozen.map(([,name])=>name)};
 })();
