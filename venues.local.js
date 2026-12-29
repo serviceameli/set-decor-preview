@@ -983,16 +983,6 @@ window.SET_DECOR_VENUE_ASSETS = {
         "tables": 2
       },
       {
-        "id": "12-layout-05",
-        "title": "Два полукруга с разрывом",
-        "image": "assets/venues/layout-3d/12-layout-05-image-a2a59a91dd60.webp",
-        "photos": [{"label":"3D-макет","name":"Два полукруга с разрывом","image":"assets/venues/layout-3d/12-layout-05-full-2a3155971482.webp","preview":"assets/venues/layout-3d/12-layout-05-image-a2a59a91dd60.webp"},{"label":"Плоская схема","name":"Два полукруга с разрывом","image":"assets/venues/12/layout-05.svg"}],
-        "full": "assets/venues/layout-3d/12-layout-05-full-2a3155971482.webp",
-        "alt": "Два полукруга с разрывом",
-        "shape": "snake",
-        "tables": 2
-      },
-      {
         "id": "12-layout-3d-five-rounds-diagonal",
         "title": "Вариант · Пять круглых столов по диагонали",
         "image": "assets/venues/layout-3d/12-variant-five-rounds-diagonal-preview-5ca93d9c9b9b.jpg",
