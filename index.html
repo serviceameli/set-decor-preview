@@ -1168,6 +1168,12 @@ function brandIcon(name, className = "") {
 
 const steps = ["Площадка", "Палитра", "Церемония", "Президиум", "Столы", "Дополнения", "Итог"];
 const stepIndex = { venue: 0, palette: 1, ceremony: 2, presidium: 3, tables: 4, extraDecor: 5, summary: 6 };
+// Temporarily hide this step without deleting its content or saved selections.
+// Keep stable step IDs so existing shared selections remain compatible.
+const eventDecorEnabled = false;
+const visibleSteps = steps.map((label, index) => ({ label, index }))
+  .filter(({ index }) => eventDecorEnabled || index !== stepIndex.extraDecor);
+const summaryPreviousStep = eventDecorEnabled ? stepIndex.extraDecor : stepIndex.tables;
 const venueNames = [
   "Английский дом", "Белоснежная веранда и усадьба", "Большой панорамный зал", "Ботаника",
   "Грин хаус", "Дом у Леса", "Дом у Озера", "Малый панорамный зал", "Панорама · Подрезково",
@@ -2313,6 +2319,7 @@ function venueSetup() {
 }
 
 function eventDecorSelection() {
+  if (!eventDecorEnabled) return [];
   return eventDecorParts.map(({ key, title, options }) => ({
     key, title,
     options: options.filter(option => state.eventDecor.includes(option.id)),
@@ -2338,6 +2345,7 @@ function eventDecorPhoto(option, label = option.title) {
 }
 
 function eventDecorScreen() {
+  if (!eventDecorEnabled) return "";
   const venue = venueAssets[state.form.venue];
   const ceilingNote = venue?.ceilingSuspension === "allowed" ? venue.ceilingNote : "Уточним у площадки.";
   return eventDecorParts.map(part => {
@@ -2410,7 +2418,7 @@ function recap() {
   </div>
   <p class="hint">Доставка, монтаж и демонтаж входят в оформление под ключ. Наличие, состав и стоимость уточняются при согласовании.</p>
   <div class="step-actions pick-footer">
-    <button class="plain" data-go="${stepIndex.extraDecor}">${brandIcon("right", "icon-back")} Назад</button>
+    <button class="plain" data-go="${summaryPreviousStep}">${brandIcon("right", "icon-back")} Назад</button>
     ${pickLinks.controls()}
   </div>
   <div class="pick-help">
@@ -2464,7 +2472,7 @@ const wizardParts = [
 ];
 
 function nextLabel() {
-  return state.step === stepIndex.extraDecor ? "Перейти к итогу" : "Продолжить";
+  return state.step === summaryPreviousStep ? "Перейти к итогу" : "Продолжить";
 }
 function aside() {
   const ceremonyTitle = ceremonySkipped() ? noCeremony.title : formatChoice("ceremony")[0];
@@ -2490,15 +2498,15 @@ function wizard() {
     isPresidium && skipCeremony ? stepIndex.palette : state.step - 1;
   const showParts = state.step !== stepIndex.venue || Boolean(state.form.venue);
   const parts = skipCeremony && state.step === stepIndex.ceremony ? [] : wizardParts[state.step].filter(([key]) =>
-    (key !== "recap-extra-decor" || state.eventDecor.length) && (key !== "recap-ceremony" || !skipCeremony));
+    (key !== "recap-extra-decor" || (eventDecorEnabled && state.eventDecor.length)) && (key !== "recap-ceremony" || !skipCeremony));
   const navigation = state.step < stepIndex.summary ? `<div class="step-actions step-nav-actions${isPresidium ? " presidium-step-nav" : ""}">
     <button class="plain" data-go="${back}">${brandIcon("right", "icon-back")} Назад</button>
     <button class="button" data-go="next" ${state.step === stepIndex.palette && !hasPalette() ? "disabled" : ""}>${nextLabel()} ${brandIcon("right")}</button>
   </div>` : "";
   return `<div class="wrap">
     <div class="wizard-header">
-      <nav class="step-bar" aria-label="Шаги конструктора">${steps.map((label, index) => `<button class="step-tab${index < state.reached && index !== state.step ? " visited" : ""}" data-go="${index}" ${index === state.step ? 'aria-current="step"' : ""} ${index > state.reached ? "disabled" : ""}><span class="step-number">${index + 1}</span>${label}</button>`).join("")}</nav>
-      <div class="step-heading${isPresidium ? " presidium-heading" : ""}"><p class="kicker">Шаг ${state.step + 1} из ${steps.length}</p>
+      <nav class="step-bar" aria-label="Шаги конструктора">${visibleSteps.map(({ label, index }, position) => `<button class="step-tab${index < state.reached && index !== state.step ? " visited" : ""}" data-go="${index}" ${index === state.step ? 'aria-current="step"' : ""} ${index > state.reached ? "disabled" : ""}><span class="step-number">${position + 1}</span>${label}</button>`).join("")}</nav>
+      <div class="step-heading${isPresidium ? " presidium-heading" : ""}"><p class="kicker">Шаг ${visibleSteps.findIndex(({ index }) => index === state.step) + 1} из ${visibleSteps.length}</p>
         <h1 id="view-title" tabindex="-1">${title}</h1>
         ${isPresidium ? navigation : ""}
       </div>
@@ -2655,9 +2663,11 @@ function scrollToPart(heading) {
 function transition(action, part = "") {
   if (action === "next" && state.step === stepIndex.palette && !hasPalette()) return;
   if (action === "summary" && !hasPalette()) action = state.reached ? String(stepIndex.palette) : "start";
-  const nextStep = state.step === stepIndex.palette && ceremonySkipped() ? stepIndex.presidium : state.step + 1;
+  const nextStep = state.step === stepIndex.palette && ceremonySkipped() ? stepIndex.presidium :
+    visibleSteps.find(({ index }) => index > state.step)?.index ?? state.step + 1;
   const destinations = { home: -1, start: stepIndex.venue, summary: stepIndex.summary, next: nextStep };
-  const next = destinations[action] ?? Number(action);
+  const requestedStep = destinations[action] ?? Number(action);
+  const next = !eventDecorEnabled && requestedStep === stepIndex.extraDecor ? stepIndex.summary : requestedStep;
   if (!Number.isInteger(next) || next < -1 || next > stepIndex.summary) return;
   if (state.step === stepIndex.venue && next > stepIndex.venue) {
     const missing = missingVenueChoice();
@@ -3176,6 +3186,7 @@ function updateVenueCount(input) {
 }
 
 function selectEventDecor(id) {
+  if (!eventDecorEnabled) return;
   const part = eventDecorParts.find(section => section.options.some(option => option.id === id));
   if (!part) return;
   const active = state.eventDecor.includes(id);
