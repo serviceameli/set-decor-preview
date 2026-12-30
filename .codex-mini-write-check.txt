@@ -1,0 +1,3 @@
+Synthetic GitHub write-access check from the SetDecor mini chat.
+Test only. Do not merge or publish.
+No catalog, asset, workflow, access or deployment configuration changes.
