@@ -1179,7 +1179,27 @@ const venueNames = [
   "Грин хаус", "Дом у Леса", "Дом у Озера", "Малый панорамный зал", "Панорама · Подрезково",
   "Рябина", "Светлица", "Усадьба Шелепаново", "Wood house",
 ];
-const venueAssets = window.SET_DECOR_VENUE_ASSETS || {};
+// Temporary display mode: keep original 3D files and data, show only seating schemes.
+const show3DLayouts = false;
+function visibleVenueAssets(assets) {
+  if (show3DLayouts) return assets;
+  const is3D = path => /(?:^|\/)layout-3d\//i.test(path || "");
+  return Object.fromEntries(Object.entries(assets).map(([name, venue]) => [
+    name, {
+      ...venue,
+      layout: (venue.layout || []).flatMap(plan => {
+        const flat = plan.photos?.find(photo => photo.label === "Плоская схема" && !is3D(photo.image));
+        if (flat) {
+          const { photos, ...rest } = plan;
+          return [{ ...rest, image: flat.preview || flat.image, full: flat.image }];
+        }
+        if (is3D(plan.image) || is3D(plan.full) || /-layout-3d-/i.test(plan.id)) return [];
+        return [plan];
+      })
+    }
+  ]));
+}
+const venueAssets = visibleVenueAssets(window.SET_DECOR_VENUE_ASSETS || {});
 const venueSketches = window.SET_DECOR_VENUE_SKETCHES || {};
 const customVenueChoices = {
   layout: { id: "other-layout", title: "Другая схема столов", prompt: "Опишите вашу рассадку" },
